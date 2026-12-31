@@ -3,6 +3,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { avion, ombre, reflets } from './avion.js?v=2';
 import { voyageur } from './perso.js?v=3';
 import { CREDIT, tuile, couvert } from './orthos.js?v=4';
+import { VEH, TRAJETS, trace, rame, overpass } from './trajets.js?v=1';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -12,18 +13,24 @@ const ranger = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } c
 let tt; const toast = (t, ms = 3200) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), ms); };
 
 /* ───────── Voyage de démo ───────── */
-const TYPES = { hotel: ['#7c3aed', '🛏️', 'Hôtel'], visite: ['#f97316', '🎟️', 'Visite'], resto: ['#e11d48', '🍝', 'Restaurant'] }, VU = '#16a34a';
+// mêmes couleurs que la légende « Ma carte de préparation » de Vezoria
+const COUL = { yes: '#a78bfa', no: '#ef4444', mix: '#ec4899', todo: '#f97316', booked: '#facc15', paid: '#22c55e', hotel: '#3b82f6' }, STATUT = { todo: 'À réserver', booked: 'Réservé', paid: 'Payé' }, TRI = { yes: 'Gardée', mix: 'À discuter', no: 'Écartée' };
 const LIEUX = [
-  { id: 'hotel', type: 'hotel', nom: 'Hôtel de démo', p: [12.4748, 41.8961] },
-  { id: 'pantheon', type: 'visite', nom: 'Panthéon', p: [12.47685, 41.89861] },
-  { id: 'trevi', type: 'visite', nom: 'Fontaine de Trevi', p: [12.48331, 41.90093] },
-  { id: 'resto', type: 'resto', nom: 'Trattoria de démo', p: [12.4774, 41.8999] },
-  { id: 'navona', type: 'visite', nom: 'Place Navone', p: [12.47308, 41.89893] },
-  { id: 'ange', type: 'visite', nom: 'Château Saint-Ange', p: [12.46627, 41.90306] },
-  { id: 'pierre', type: 'visite', nom: 'Basilique Saint-Pierre', p: [12.45334, 41.90216] }
+  { id: 'hotel', type: 'hotel', ic: '🛏️', nom: 'Hôtel de démo', s: 'paid', p: [12.4748, 41.8961] },
+  { id: 'pantheon', type: 'visite', ic: '🎟️', nom: 'Panthéon', s: 'paid', p: [12.47685, 41.89861] },
+  { id: 'trevi', type: 'visite', ic: '⛲', nom: 'Fontaine de Trevi', s: 'yes', p: [12.48331, 41.90093] },
+  { id: 'resto', type: 'resto', ic: '🍝', nom: 'Trattoria de démo', s: 'todo', p: [12.4774, 41.8999] },
+  { id: 'altemps', type: 'visite', ic: '🏛️', nom: 'Palais Altemps', s: 'no', p: [12.4729, 41.9010] },
+  { id: 'navona', type: 'visite', ic: '💬', nom: 'Place Navone', s: 'mix', p: [12.47308, 41.89893] },
+  { id: 'ange', type: 'visite', ic: '🎟️', nom: 'Château Saint-Ange', s: 'booked', p: [12.46627, 41.90306] },
+  { id: 'pierre', type: 'visite', ic: '⛪', nom: 'Basilique Saint-Pierre', s: 'yes', p: [12.45334, 41.90216] }
 ];
+const ETATS = lire('labo-etats-1') || {}, etat = l => ETATS[l.id] || l.s, payant = l => l.type !== 'hotel' && !!STATUT[etat(l)];
+const groupe = l => l.type === 'hotel' ? 'hotel' : payant(l) ? 'act' : etat(l);
+const CACHES = new Set(lire('labo-caches-1') || ['no']), visible = l => !CACHES.has(groupe(l));
+const HOTEL = lire('labo-hotel-1'); if (HOTEL) Object.assign(LIEUX[0], HOTEL);   // l’adresse saisie reste sur ce téléphone
 const vus = new Set(lire('labo-vus') || []);
-const couleur = l => vus.has(l.id) ? VU : TYPES[l.type][0];
+const couleur = l => l.type === 'hotel' ? COUL.hotel : COUL[etat(l)];
 
 /* ───────── Terre à nous : un seul fichier rangé dans l’appli (image NASA Blue Marble) ───────── */
 // Le fichier fait 28 Mo, mais on n’en lit que les morceaux affichés (requêtes « Range ») ; si l’hébergeur ne sait pas faire, on le lit en entier une fois.
@@ -54,7 +61,7 @@ const style = {
     pres: { type: 'raster', tiles: ['pres://{z}/{x}/{y}'], tileSize: 256, minzoom: 11, maxzoom: 19, attribution: CREDIT },
     plan: { type: 'vector', url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' },
     pays: { type: 'geojson', data: 'data/pays.json?v=2', attribution: 'Natural Earth' }, villes: { type: 'geojson', data: vide },
-    bat: { type: 'geojson', data: vide }, trace: { type: 'geojson', data: vide }, vol: { type: 'geojson', data: vide }
+    bat: { type: 'geojson', data: vide }, trace: { type: 'geojson', data: vide }, trajet: { type: 'geojson', data: vide, attribution: 'Véhicules 3D : <a href="https://3dcity.live" target="_blank" rel="noopener">Michael van Bonn, 3dcity.live</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, couleurs changées' }, vol: { type: 'geojson', data: vide }
   },
   layers: [
     { id: 'fond', type: 'background', paint: { 'background-color': Z(8.4, '#0b2a4a', 9.2, '#f2efe8') } },
@@ -78,8 +85,9 @@ const style = {
     { id: 'frontiere2', type: 'line', source: 'plan', 'source-layer': 'boundary', minzoom: 7, metadata: { plan: 1 }, filter: ['all', ['<=', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]], paint: { 'line-color': '#9a8fa8', 'line-width': 1.2 } },
     { id: 'vol-b', type: 'line', source: 'vol', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#0b1a33', 'line-width': 5, 'line-opacity': 0.35 } },
     { id: 'vol', type: 'line', source: 'vol', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffd166', 'line-width': 2.5, 'line-dasharray': [1, 2] } },
-    { id: 'trace-b', type: 'line', source: 'trace', minzoom: 10, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 8 } },
-    { id: 'trace', type: 'line', source: 'trace', minzoom: 10, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#2563eb', 'line-width': 4.5 } },
+    { id: 'trajet', type: 'line', source: 'trajet', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#f97316', 'line-width': 6, 'line-opacity': 0.4 } },
+    { id: 'trace-b', type: 'line', source: 'trace', minzoom: 5, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 8 } },
+    { id: 'trace', type: 'line', source: 'trace', minzoom: 5, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#2563eb', 'line-width': 4.5 } },
     { id: 'n-rue', type: 'symbol', source: 'plan', 'source-layer': 'transportation_name', minzoom: 15, layout: { 'symbol-placement': 'line', 'text-field': NOM, 'text-size': 12, 'text-font': ['sans-serif'] }, paint: { 'text-color': '#5d5a66', 'text-halo-color': '#fff', 'text-halo-width': 1.4 } },
     { id: 'bat-tous', type: 'fill-extrusion', source: 'plan', 'source-layer': 'building', minzoom: 14, filter: ['!=', ['get', 'hide_3d'], true],
       paint: { 'fill-extrusion-color': MUR, 'fill-extrusion-opacity': 1, 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['coalesce', ['get', 'render_height'], 6]], 'fill-extrusion-base': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['coalesce', ['get', 'render_min_height'], 0]] } },
@@ -129,16 +137,19 @@ function cherche() { if (demande || tent > 2 || map.getZoom() < 14 || LIEUX.ever
 async function chercheOSM() {
   const L = LIEUX.filter(l => !FORMES[l.id]), boite = l => { const m = l.type === 'visite' ? 130 : 40, a = m / M, o = m / M / Math.cos(l.p[1] * rad); return [l.p[1] - a, l.p[0] - o, l.p[1] + a, l.p[0] + o].map(x => x.toFixed(6)).join(','); };
   const q = '[out:json][timeout:25];(' + L.map(l => `way["building"](${boite(l)});relation["building"](${boite(l)});` + (l.type === 'visite' ? `way["building:part"](${boite(l)});relation["building:part"](${boite(l)});` : '')).join('') + ');out tags geom;';
-  const une = u => fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: AbortSignal.timeout(30000) }).then(x => { if (!x.ok) throw new Error('osm'); return x.json(); }).then(j => { if (!j.elements || !j.elements.length) throw new Error('vide'); return j; });
-  const j = await Promise.any(['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'].map(une)), B = [], P = [], pt = g => (g || []).filter(Boolean).map(x => [x.lon, x.lat]);
-  for (const e of j.elements) { const t = e.tags || {}, [h, b] = haut(t); let polys = [];
-    if (e.type === 'way') { const a = pt(e.geometry); if (a.length > 3 && eg(a[0], a[a.length - 1])) polys = [[a]]; } else { const de = role => anneaux((e.members || []).filter(m => m.type === 'way' && ((m.role || 'outer') === role || (role === 'outer' && m.role === 'outline')) && m.geometry).map(m => pt(m.geometry))), trous = de('inner'); polys = de('outer').map(o => [o, ...trous.filter(i => dedans(i[0], o))]); }
-    for (const p of polys) (t['building:part'] && !t.building ? P : B).push({ p, h, b }); }
-  for (const l of L) { const C = B.map(x => ({ x, d: dedans(l.p, x.p[0]) ? 0 : bord(l.p, x.p[0]), a: aire(x.p[0]) })).filter(o => o.d <= PRES[l.type] && o.a <= GRAND[l.type] && o.a > 15).sort((a, b) => a.d + (a.a < 150 ? 15 : 0) - b.d - (b.a < 150 ? 15 : 0) || (l.type === 'visite' ? b.a - a.a : a.a - b.a));   // monument : le plus grand contour (il contient les autres) ; hôtel, restaurant : le plus petit, sans prendre un cabanon
-    if (!C.length) { FORMES[l.id] = []; continue; } const o = C[0].x, defaut = o.h || 14, parts = P.filter(x => dedans(centre(x.p[0]), o.p[0])), somme = parts.reduce((s, x) => s + aire(x.p[0]), 0);
-    const T = [...(somme > aire(o.p[0]) * .6 ? [] : [o]), ...parts], arr = r => r.map(q => [+q[0].toFixed(6), +q[1].toFixed(6)]); FORMES[l.id] = T.map(x => ({ p: x.p.map(arr), h: x.h || defaut, b: x.b && x.b < (x.h || defaut) ? x.b : 0 })); FORMES[l.id][0].c = o.p.map(arr); }
+  const { B, P } = lisOSM((await overpass(q)).elements);
+  for (const l of L) FORMES[l.id] = choisis(l, B, P);
   ranger('labo-formes-6', FORMES); peindre(); hauteurs();
 }
+function lisOSM(E) { const B = [], P = [], pt = g => (g || []).filter(Boolean).map(x => [x.lon, x.lat]);
+  for (const e of E) { const t = e.tags || {}, [h, b] = haut(t); let polys = [];
+    if (e.type === 'way') { const a = pt(e.geometry); if (a.length > 3 && eg(a[0], a[a.length - 1])) polys = [[a]]; } else { const de = role => anneaux((e.members || []).filter(m => m.type === 'way' && ((m.role || 'outer') === role || (role === 'outer' && m.role === 'outline')) && m.geometry).map(m => pt(m.geometry))), trous = de('inner'); polys = de('outer').map(o => [o, ...trous.filter(i => dedans(i[0], o))]); }
+    for (const p of polys) (t['building:part'] && !t.building ? P : B).push({ p, h, b, t, ref: e.type[0].toUpperCase() + e.id }); }
+  return { B, P }; }
+function choisis(l, B, P) { const C = B.map(x => ({ x, d: dedans(l.p, x.p[0]) ? 0 : bord(l.p, x.p[0]), a: aire(x.p[0]) })).filter(o => o.d <= PRES[l.type] && o.a <= GRAND[l.type] && o.a > 15).sort((a, b) => a.d + (a.a < 150 ? 15 : 0) - b.d - (b.a < 150 ? 15 : 0) || (l.type === 'visite' ? b.a - a.a : a.a - b.a));   // monument : le plus grand contour (il contient les autres) ; hôtel, restaurant : le plus petit, sans prendre un cabanon
+    return C.length ? enForme(C[0].x, P) : []; }
+function enForme(o, P) { const defaut = o.h || 14, parts = P.filter(x => dedans(centre(x.p[0]), o.p[0])), somme = parts.reduce((s, x) => s + aire(x.p[0]), 0);
+    const T = [...(somme > aire(o.p[0]) * .6 ? [] : [o]), ...parts], arr = r => r.map(q => [+q[0].toFixed(6), +q[1].toFixed(6)]); const R = T.map(x => ({ p: x.p.map(arr), h: x.h || defaut, b: x.b && x.b < (x.h || defaut) ? x.b : 0 })); R[0].c = o.p.map(arr); return R; }
 // Ce qui compte, c’est ce qui est AFFICHÉ : on colorie les volumes du plan qui sont sous le point ou dans le contour du bâtiment, à leur vraie hauteur.
 // (OpenStreetMap et le plan n’ont pas toujours la même hauteur ni le même découpage : sans ça, la couleur reste cachée à l’intérieur.)
 const FINI = lire('labo-fini-6') || {};
@@ -154,32 +165,62 @@ function hauteurs() {
     // le contour OpenStreetMap ne monte à la hauteur du plan que si aucun volume précis n’a été trouvé dedans
     FORMES[l.id] = [...F.map(x => ({ ...x, h: dans.length ? x.h : Math.max(x.h, h) })), ...T]; FINI[l.id] = 1; }
   ranger('labo-formes-6', FORMES); ranger('labo-fini-6', FINI); peindre(); }
+// 40 cm de plus que le bâtiment, pas davantage : la couleur colle à ses murs
+const serre = p => gonfle(p, 1 + .8 / Math.max(4, Math.sqrt(aire(p[0]))));
 function peindre() {
-  const F = []; for (const l of LIEUX) for (const x of FORMES[l.id] || []) {
-    F.push({ type: 'Feature', properties: { id: l.id, c: couleur(l), h: x.h + 1.2, b: x.b }, geometry: { type: 'Polygon', coordinates: gonfle(x.p, 1.015) } }); }
+  const F = []; for (const l of LIEUX) if (visible(l)) for (const x of FORMES[l.id] || []) F.push({ type: 'Feature', properties: { id: l.id, c: couleur(l), h: x.h + 1.2, b: x.b }, geometry: { type: 'Polygon', coordinates: serre(x.p) } });
   map.getSource('bat').setData({ type: 'FeatureCollection', features: F });
-  for (const l of LIEUX) { l.el.style.setProperty('--c', couleur(l)); if (l.type !== 'visite' && forme(l)) l.mk.setLngLat(centre(FORMES[l.id][0].p[0])); } places();
+  for (const l of LIEUX) { l.el.style.setProperty('--c', couleur(l)); l.el.className = l.el.className.replace(/ ?(carre|vue)/g, '') + (payant(l) ? ' carre' : '') + (vus.has(l.id) ? ' vue' : ''); l.mk.setLngLat(l.type !== 'visite' && forme(l) ? centre(FORMES[l.id][0].c ? FORMES[l.id][0].c[0] : FORMES[l.id][0].p[0]) : l.p); } places(); legende();
 }
 // l’icône se pose sur le toit
 const forme = l => FORMES[l.id] && FORMES[l.id].length;
 function places() { const z = map.getZoom(), mpp = 40075016 * Math.cos(map.getCenter().lat * Math.PI / 180) / (512 * 2 ** z), k = Math.max(0, Math.min(1, (z - 14) / .7));
-  for (const l of LIEUX) { l.el.style.visibility = z < 10 || (OBJ.marcheur.vu && metres(OBJ.marcheur.p, l.p) < 45) ? 'hidden' : ''; const h = forme(l) ? Math.max(...FORMES[l.id].map(x => x.h)) : 0; l.mk.setOffset([0, -h * k / mpp * Math.sin(map.getPitch() * Math.PI / 180) - (h ? 14 : 0)]); } }
-function fiche(l) { const e = $('fiche'), v = vus.has(l.id);
-  e.innerHTML = `<button class="x" type="button" aria-label="Fermer">✕</button><h2>${TYPES[l.type][1]} ${esc(l.nom)}</h2><p>${TYPES[l.type][2]}${v ? ' · déjà vue' : ''}${forme(l) ? ` · ${FORMES[l.id].length} volume${FORMES[l.id].length > 1 ? 's' : ''}, ${Math.round(Math.max(...FORMES[l.id].map(x => x.h)))} m de haut` : ''}${FINI[l.id] && !forme(l) ? ' · pas de bâtiment à cet endroit, le point reste' : ''}</p>` + (l.type === 'visite' ? `<button class="act" type="button">${v ? 'Remettre à voir' : 'Marquer comme vue'}</button>` : '');
-  e.hidden = false; e.querySelector('.x').onclick = () => e.hidden = true; const a = e.querySelector('.act'); if (a) a.onclick = () => { v ? vus.delete(l.id) : vus.add(l.id); ranger('labo-vus', [...vus]); peindre(); e.hidden = true; }; }
+  for (const l of LIEUX) { l.el.style.visibility = !visible(l) || z < 11.5 || (OBJ.marcheur.vu && metres(OBJ.marcheur.p, l.p) < 45) ? 'hidden' : ''; const h = forme(l) ? Math.max(...FORMES[l.id].map(x => x.h)) : 0; l.mk.setOffset([0, -h * k / mpp * Math.sin(map.getPitch() * Math.PI / 180) - (h ? 14 : 0)]); } }
+const ouvre = h => { const e = $('fiche'); $('modes').hidden = true; e.innerHTML = `<button class="x" type="button" aria-label="Fermer">✕</button>${h}`; e.hidden = false; e.querySelector('.x').onclick = () => e.hidden = true; return e; };
+const pastilles = (T, s) => `<div class="pas">${Object.entries(T).map(([k, n]) => `<button type="button" data-s="${k}" class="${k === s ? 'on' : ''}" style="--c:${COUL[k]}">${n}</button>`).join('')}</div>`;
+function fiche(l) { const h = l.type === 'hotel', tri = !h && !payant(l), e = ouvre(`<h2>${l.ic} ${esc(l.nom)}</h2><p>${h ? 'Ton hébergement' : payant(l) ? 'Activité payante' : 'Visite'}${vus.has(l.id) ? ' · déjà vue' : ''}${forme(l) ? ` · ${Math.round(Math.max(...FORMES[l.id].map(x => x.h)))} m de haut` : FINI[l.id] ? ' · pas de bâtiment à cet endroit, le point reste' : ''}</p>`
+    + (h ? `<form id="adr"><label for="a-q">Adresse exacte de l’hôtel</label><input id="a-q" value="${esc(l.adresse || '')}" placeholder="12 Via del Corso, Rome" autocomplete="off" enterkeyhint="search"><button class="act" type="submit">Trouver le bâtiment</button></form><p id="a-r" role="status">${l.precis ? esc(l.precis) : ''}</p><button class="act clair" type="button" id="a-t">Ce n’est pas le bon ? Toucher le bâtiment sur la carte</button>` : pastilles(tri ? TRI : STATUT, etat(l))));
+  e.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { ETATS[l.id] = b.dataset.s; ranger('labo-etats-1', ETATS); peindre(); if (visible(l)) fiche(l); else { e.hidden = true; toast('Écartée : cachée de la carte. La légende permet de la revoir.'); } });
+  if (h) { $('adr').onsubmit = ev => { ev.preventDefault(); $('a-q').blur(); parAdresse($('a-q').value.trim()); }; $('a-t').onclick = () => { e.hidden = true; choix = true; toast('Zoome si besoin, puis touche le bâtiment de l’hôtel.', 6000); map.easeTo({ center: LIEUX[0].p, zoom: Math.max(17.5, map.getZoom()), pitch: 0, duration: 900 }); }; } }
+
+/* ───────── L’hôtel pile sur son bâtiment ───────── */
+let choix = false;
+const autour = (p, m) => { const a = m / M, o = a / Math.cos(p[1] * rad), b = [p[1] - a, p[0] - o, p[1] + a, p[0] + o].map(x => x.toFixed(6)).join(','); return `[out:json][timeout:25];(way["building"](${b});relation["building"](${b}););out tags geom;`; };
+function poseHotel(p, x, P, infos) { const l = LIEUX[0]; Object.assign(l, { p }, infos); ranger('labo-hotel-1', { p, adresse: l.adresse, nom: l.nom, precis: l.precis }); FORMES.hotel = x ? enForme(x, P || []) : []; delete FINI.hotel; if (!x) FINI.hotel = 1; ranger('labo-formes-6', FORMES); ranger('labo-fini-6', FINI); peindre(); map.once('idle', hauteurs); }
+const num = s => (String(s || '').match(/\d+\s*[a-zA-Z]?(?![\da-zA-Z])/) || [''])[0].replace(/\s/g, '').toLowerCase();
+// adresse → le numéro exact → LE bâtiment qui porte ce numéro. Si le numéro n’est pas trouvé, on ne colorie rien au hasard : on demande de toucher le bâtiment.
+async function parAdresse(q) { const R = t => { const e = $('a-r'); if (e) e.textContent = t; }; if (q.length < 6) return R('Écris le numéro, la rue et la ville.'); R('Recherche…'); const n = num(q.replace(/\b\d{5}\b/g, ''));
+  try { const c = map.getCenter(), j = await (await fetch('https://photon.komoot.io/api/?lang=fr&limit=8&q=' + encodeURIComponent(q) + `&lat=${c.lat.toFixed(2)}&lon=${c.lng.toFixed(2)}`, { signal: AbortSignal.timeout(12000) })).json(), F = j.features || [], pr = f => f.properties || {}, f = (n && F.find(x => num(pr(x).housenumber) === n)) || (!n && F.find(x => /hotel|hostel|guest_house|apartment|motel/.test(pr(x).osm_value || ''))) || null;
+    if (!f) { if (!F.length) return R('Adresse introuvable. Vérifie la rue et la ville, ou touche le bâtiment sur la carte.'); const p = F[0].geometry.coordinates; poseHotel(p, null, null, { adresse: q, precis: n ? `Rue trouvée, mais pas le numéro ${n} : touche le bâtiment sur la carte.` : 'Ajoute le numéro de la rue pour trouver le bâtiment exact.' }); map.easeTo({ center: p, zoom: 17.3, pitch: 45, offset: [0, -innerHeight * .2] }); return R(LIEUX[0].precis); }
+    const p = f.geometry.coordinates, ref = (pr(f).osm_type || '') + pr(f).osm_id; let B = [], P = []; try { ({ B, P } = lisOSM((await overpass(autour(p, 60))).elements)); } catch (e) { return R('Adresse trouvée, mais la forme des bâtiments ne répond pas. Réessaie dans une minute.'); }
+    const rue = norm(pr(f).street || ''), D = B.map(x => ({ x, d: dedans(p, x.p[0]) ? 0 : bord(p, x.p[0]), a: aire(x.p[0]) })).sort((a, b) => a.d - b.d || a.a - b.a);
+    const o = D.find(o => o.x.ref === ref) || (n && D.find(o => num(o.x.t['addr:housenumber']) === n && (!rue || norm(o.x.t['addr:street']) === rue))) || D.find(o => o.d <= 6);   // 6 m : le numéro est souvent posé sur la porte d’entrée
+    const nom = pr(f).name && !/^\d/.test(pr(f).name) && /hotel|hostel|guest|apart|motel/.test(pr(f).osm_value || '') ? pr(f).name : LIEUX[0].nom;
+    poseHotel(o && o.d > 0 ? centre(o.x.p[0]) : p, o && o.x, P, { adresse: q, nom, precis: o ? '✓ Bâtiment trouvé à cette adresse' : 'Adresse trouvée, mais aucun bâtiment à moins de 6 m : touche-le sur la carte.' }); fiche(LIEUX[0]); map.easeTo({ center: LIEUX[0].p, zoom: 17.3, pitch: 50, offset: [0, -innerHeight * .2] });
+  } catch (e) { R('La recherche d’adresse ne répond pas. Réessaie, ou touche le bâtiment sur la carte.'); } }
+async function parToucher(p) { choix = false; toast('Je cherche ce bâtiment…', 8000);
+  try { const { B, P } = lisOSM((await overpass(autour(p, 25))).elements), o = B.map(x => ({ x, d: dedans(p, x.p[0]) ? 0 : bord(p, x.p[0]), a: aire(x.p[0]) })).filter(o => o.d <= 3).sort((a, b) => a.d - b.d || a.a - b.a)[0]; if (!o) { choix = true; return toast('Pas de bâtiment ici. Touche un peu plus au milieu.', 4000); }
+    poseHotel(p, o.x, P, { precis: '✓ Bâtiment choisi par toi' }); toast('C’est noté : ce bâtiment est ton hôtel.'); fiche(LIEUX[0]); } catch (e) { toast('La forme des bâtiments ne répond pas. Réessaie dans une minute.'); } }
+
+/* ───────── Légende de Vezoria ───────── */
+function legende() { const n = k => LIEUX.filter(l => groupe(l) === k).length, L = [['yes', 'Gardées', COUL.yes], ['no', 'Écartées', COUL.no], ['mix', 'À discuter', COUL.mix], ['act', 'Activités payantes', COUL.todo], ['hotel', 'Ton hébergement', COUL.hotel]];
+  $('leg').innerHTML = L.map(([k, t, c]) => `<button type="button" data-k="${k}" aria-pressed="${!CACHES.has(k)}"><i class="${k === 'act' ? 'ca' : k === 'hotel' ? 'an' : ''}" style="--c:${c}"></i><span>${t}</span><b>${n(k)}</b><em>${CACHES.has(k) ? '🙈' : '👁️'}</em></button>`).join('') + '<p>Activités et trajets : <b style="color:#c2410c">orange</b> = à réserver, <b style="color:#a16207">jaune</b> = réservé, <b style="color:#15803d">vert</b> = payé</p>';
+  $('leg').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; CACHES.has(k) ? CACHES.delete(k) : CACHES.add(k); ranger('labo-caches-1', [...CACHES]); peindre(); }); }
+$('b-leg').onclick = () => { $('leg').hidden = !$('leg').hidden; $('b-leg').setAttribute('aria-expanded', !$('leg').hidden); };
 
 /* ───────── Objets 3D ───────── */
 const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o });
 const piece = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
 const scene = o => { const s = new THREE.Scene(); s.add(new THREE.HemisphereLight(0xffffff, 0x8899bb, 2.2)); const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(-40, 90, 60); s.add(d, o); return s; };
 // Les modèles regardent vers −Z (le nord), Y vers le haut, et tiennent dans une taille de 1
-const OBJ = { ombre: { o: ombre(), px: 185 }, avion: { o: avion(), px: 185 }, marcheur: { o: voyageur('#f97316'), px: 118 } };
+const OBJ = { ombre: { o: ombre(), px: 185 }, avion: { o: avion(), px: 185 }, marcheur: { o: voyageur('#f97316'), px: 118 }, ...Object.fromEntries([0, 1, 2, 3].map(i => ['w' + i, { o: new THREE.Group(), px: 10 }])) };
 for (const k in OBJ) Object.assign(OBJ[k], { s: scene(OBJ[k].o), vu: false, p: [0, 0], alt: 0, cap: 0, tangage: 0, roulis: 0 });
 const couche3d = { id: 'objets', type: 'custom', renderingMode: '3d',
-  onAdd(m, gl) { this.cam = new THREE.Camera(); this.r = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true }); this.r.autoClear = false; const env = reflets(this.r); for (const [S, e, a, b] of [[OBJ.avion.s, .42, .08, .62], [OBJ.marcheur.s, .7, .35, .9]]) { S.environment = env; S.environmentIntensity = e; for (const c of S.children) if (c.isLight) c.intensity *= c.isHemisphereLight ? a : b; } this.r.resetState(); },
+  onAdd(m, gl) { this.cam = new THREE.Camera(); this.r = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true }); this.r.autoClear = false; const env = reflets(this.r); for (const [S, e, a, b] of [[OBJ.avion.s, .42, .08, .62], [OBJ.marcheur.s, .7, .35, .9], ...[0, 1, 2, 3].map(i => [OBJ['w' + i].s, .6, .5, 1.05])]) { S.environment = env; S.environmentIntensity = e; for (const c of S.children) if (c.isLight) c.intensity *= c.isHemisphereLight ? a : b; } this.r.resetState(); },
   render(gl, a) {
     const pp = new THREE.Matrix4().fromArray(a.defaultProjectionData.mainMatrix), z = map.getZoom();
-    for (const k in OBJ) { const x = OBJ[k]; if (!x.vu) continue;
+    const prof = p => pp.clone().multiply(new THREE.Matrix4().fromArray(map.transform.getMatrixForModel(p, 0))).elements[15];   // le plus loin d’abord
+    for (const x of Object.values(OBJ).filter(x => x.vu).map(x => [prof(x.p), x]).sort((a, b) => b[0] - a[0]).map(a => a[1])) {
       const t = x.px * 40075016 * Math.cos(x.p[1] * Math.PI / 180) / (512 * 2 ** z);   // toujours la même taille à l’écran
       x.o.rotation.set(x.tangage, -x.cap * Math.PI / 180, x.roulis, 'YXZ');
       if (cache(x.p)) continue;
@@ -192,7 +233,7 @@ const couche3d = { id: 'objets', type: 'custom', renderingMode: '3d',
 const cache = p => map.getZoom() < 6 && map.transform.isLocationOccluded && map.transform.isLocationOccluded(new maplibregl.LngLat(p[0], p[1]));
 
 /* ───────── Animations ───────── */
-const T4 = Math.PI * 4; let tour = 0; const stop = () => { tour++; map.stop(); $('fiche').hidden = true; for (const k in OBJ) OBJ[k].vu = false; map.getSource('vol') && map.getSource('vol').setData(vide); map.triggerRepaint(); };
+const T4 = Math.PI * 4; let tour = 0; const stop = () => { tour++; map.stop(); $('fiche').hidden = true; for (const k in OBJ) OBJ[k].vu = false; $('modes').hidden = true; choix = false; sousSol(false); map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); for (const k of ['vol', 'trajet', 'trace']) map.getSource(k) && map.getSource(k).setData(vide); map.triggerRepaint(); };
 const actif = b => document.querySelectorAll('#bas button').forEach(x => x.classList.toggle('on', x.id === b));
 const anime = (ms, f, t) => new Promise(ok => { const d = performance.now(); const pas = n => { if (t !== tour) return ok(false); const k = Math.min(1, Math.max(0, (n - d) / ms)); f(k); k < 1 ? requestAnimationFrame(pas) : ok(true); }; requestAnimationFrame(pas); });
 const vole = (o, t) => new Promise(ok => { map.flyTo(o); map.once('moveend', () => ok(t === tour)); });
@@ -212,15 +253,15 @@ async function vol() { stop(); const t = tour; actif('b-vol');
   finMesure('Avion'); }
 async function rome() { stop(); const t = tour; actif('b-rome'); if (!await vole({ center: [12.4786, 41.8984], zoom: innerWidth < 600 ? 15.25 : 16, pitch: 52, bearing: 48, duration: 4000 }, t)) return; toast('Touche un bâtiment colorié.'); }
 
-async function chemin() { const c = lire('labo-chemin-2'); if (c) return c;
-  const u = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot/' + LIEUX.map(l => l.p.join(',')).join(';') + '?overview=full&geometries=geojson';
-  try { const j = await (await fetch(u, { signal: AbortSignal.timeout(9000) })).json(), L = j.routes[0].geometry.coordinates; if (L.length > 2) { ranger('labo-chemin-2', L); return L; } } catch (e) {}
-  toast('Itinéraire indisponible : balade en ligne droite.'); return LIEUX.map(l => l.p); }
-async function marche() { stop(); const t = tour; actif('b-marche'); const [L] = await Promise.all([chemin(), OBJ.marcheur.o.userData.pret.catch(() => toast('Le personnage n’a pas pu être chargé.'))]); if (t !== tour) return; const U = OBJ.marcheur.o.userData;
+const etapes = () => LIEUX.filter(l => visible(l) && etat(l) !== 'no' && metres(l.p, LIEUX[1].p) < 6000);
+async function chemin(E) { const u = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot/' + E.map(l => l.p.map(x => x.toFixed(5)).join(',')).join(';') + '?overview=full&geometries=geojson', c = lire('labo-chemin-3'); if (c && c.u === u) return c.L;
+  try { const j = await (await fetch(u, { signal: AbortSignal.timeout(9000) })).json(), L = j.routes[0].geometry.coordinates; if (L.length > 2) { ranger('labo-chemin-3', { u, L }); return L; } } catch (e) {}
+  toast('Itinéraire indisponible : balade en ligne droite.'); return E.map(l => l.p); }
+async function marche() { stop(); const t = tour; actif('b-marche'); const ET = etapes(); if (ET.length < 2) return toast('Affiche au moins deux lieux dans la légende.'); map.setPaintProperty('trace', 'line-color', '#2563eb'); const [L] = await Promise.all([chemin(ET), OBJ.marcheur.o.userData.pret.catch(() => toast('Le personnage n’a pas pu être chargé.'))]); if (t !== tour) return; const U = OBJ.marcheur.o.userData;
   const D = [0]; for (let i = 1; i < L.length; i++) D.push(D[i - 1] + metres(L[i - 1], L[i])); const tot = D[D.length - 1], x = OBJ.marcheur;
   const a = d => { let i = 1; while (i < L.length - 1 && D[i] < d) i++; const k = Math.min(1, (d - D[i - 1]) / (D[i] - D[i - 1] || 1)); return { i, p: [L[i - 1][0] + (L[i][0] - L[i - 1][0]) * k, L[i - 1][1] + (L[i][1] - L[i - 1][1]) * k] }; };
   // endroit du tracé le plus proche de chaque visite, dans l’ordre
-  let j = 0; const E = LIEUX.map(l => { let m = 1e9, w = j; for (let i = j; i < L.length; i++) { const q = metres(L[i], l.p); if (q < m - 1) { m = q; w = i; } } j = w; return { l, d: D[w] }; }); E[E.length - 1].d = tot;
+  let j = 0; const E = ET.map(l => { let m = 1e9, w = j; for (let i = j; i < L.length; i++) { const q = metres(L[i], l.p); if (q < m - 1) { m = q; w = i; } } j = w; return { l, d: D[w] }; }); E[E.length - 1].d = tot;
   for (const l of LIEUX) vus.delete(l.id); peindre(); map.getSource('trace').setData(vide); Object.assign(x, { p: L[0], alt: 0, cap: cap(L[0], a(15).p), tangage: 0, roulis: 0 });
   if (!await vole({ center: L[0], zoom: 16.8, pitch: 60, bearing: x.cap, duration: 3000 }, t)) return; x.vu = true; mesure();
   let d0 = 0, br = map.getBearing(), av = performance.now();
@@ -229,6 +270,29 @@ async function marche() { stop(); const t = tour; actif('b-marche'); const [L] =
       map.getSource('trace').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [...L.slice(0, q.i), q.p] } }); map.jumpTo({ center: q.p, bearing: br, zoom: 16.8, pitch: 60 }); }, t)) return; d0 = e.d; }
     U.va(e.l.id === 'hotel' ? 'Idle_Neutral' : 'Wave'); if (e.l.type === 'visite') { vus.add(e.l.id); ranger('labo-vus', [...vus]); peindre(); } hauteurs(); if (e.l.id !== 'hotel') { toast(e.l.nom, 1400); } if (!await anime(e.l.id === 'hotel' ? 500 : 1900, () => { const n = performance.now(); U.temps(Math.min(.1, (n - av) / 1000)); av = n; map.triggerRepaint(); }, t)) return; av = performance.now(); }
   U.va('Idle_Neutral'); finMesure('Balade'); }
+
+/* ───────── Trajets : voiture, taxi, bus, tram, métro, train ───────── */
+const sousSol = v => { for (const l of ['bat-tous', 'toits', 'bat']) map.getLayer(l) && map.setPaintProperty(l, 'fill-extrusion-opacity', v ? .22 : l === 'bat' ? .96 : 1); };   // métro : la ville devient transparente
+const ST = lire('labo-trajets-1') || {}, statut = t => ST[t.id] || t.s, km = m => m < 9950 ? (m / 1000).toFixed(1).replace('.', ',') : String(Math.round(m / 1000));
+$('b-trajets').onclick = () => { const o = $('modes').hidden; $('fiche').hidden = true; $('modes').hidden = !o; };
+$('modes').innerHTML = TRAJETS.map(t => `<button type="button" data-t="${t.id}"><span>${VEH[t.v].ic}</span>${VEH[t.v].nom}</button>`).join(''); $('modes').querySelectorAll('button').forEach(b => b.onclick = () => trajet(TRAJETS.find(t => t.id === b.dataset.t)));
+async function trajet(t) { stop(); const n = tour, V = VEH[t.v]; actif('b-trajets'); toast(`${V.ic} Je cherche le vrai tracé…`, 20000);
+  const p = t.id === 'taxi' ? [t.p[0], LIEUX[0].p] : t.p, cle = 'labo-trajet-1-' + t.id, c = lire(cle), k0 = JSON.stringify(p); let R = c && c.k === k0 ? c.R : null, W;
+  try { [R, W] = await Promise.all([R || trace(t, p), rame(t.v)]); } catch (e) { return toast('Le véhicule n’a pas pu être chargé.'); } if (n !== tour) return; if (!R.simple) ranger(cle, { k: k0, R });
+  const L = R.L, D = [0]; for (let i = 1; i < L.length; i++) D.push(D[i - 1] + metres(L[i - 1], L[i])); const tot = D[D.length - 1];
+  const ou = d => { d = Math.max(0, Math.min(tot, d)); let a = 1, b = L.length - 1; while (a < b) { const m = (a + b) >> 1; D[m] < d ? a = m + 1 : b = m; } const k = (d - D[a - 1]) / (D[a] - D[a - 1] || 1); return { i: a, p: [L[a - 1][0] + (L[a][0] - L[a - 1][0]) * k, L[a - 1][1] + (L[a][1] - L[a - 1][1]) * k] }; };
+  const carte = () => { ouvre(`<h2>${V.ic} ${esc(t.nom)}</h2><p>${V.nom} · ${km(tot)} km${R.simple ? ' · tracé simplifié, le vrai n’a pas été trouvé' : ''}</p>${pastilles(STATUT, statut(t))}`).querySelectorAll('[data-s]').forEach(b => b.onclick = () => { ST[t.id] = b.dataset.s; ranger('labo-trajets-1', ST); teinte(); carte(); }); }, teinte = () => { for (const l of ['trajet', 'trace']) map.setPaintProperty(l, 'line-color', COUL[statut(t)]); };
+  $('toast').classList.remove('on'); teinte(); carte(); sousSol(!!V.sous); map.getSource('trajet').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: L } });
+  const lat = Math.cos(L[0][1] * rad), zoomPour = m => Math.log2(40075016 * lat / (512 * m)), zc = Math.max(7.5, Math.min(16.2, zoomPour(tot / 5.5 / innerHeight))), zp = Math.max(zc, 15.8), secs = Math.max(13, Math.min(22, 9 + Math.log2(tot / 1000 + 1) * 2)), S = W.map((w, i) => { const x = OBJ['w' + i]; x.o.clear(); x.o.add(w.g); Object.assign(x, { px: V.ppm, p: L[0], alt: 0, tangage: 0, roulis: 0, l: w.l }); return x; });
+  const place = (d, z) => { const e = V.ppm * 40075016 * lat / (512 * 2 ** z); let r = 0; for (const x of S) { const m = d - (r + x.l / 2) * e; r += x.l; x.vu = m > -x.l * e * .4; const a = ou(m - x.l * .4 * e).p, b = ou(m + x.l * .4 * e).p; x.p = ou(m).p; if (metres(a, b) > 1) x.cap = cap(a, b); } };
+  const doux = k => k * k * (3 - 2 * k), pente = k => Math.max(0, Math.min(1, k)), vise = (d, z) => { const e = 40075016 * lat / (512 * 2 ** z); return cap(ou(d - e * 60).p, ou(Math.min(tot, d + e * 260)).p); };
+  let br = vise(0, zp) - 32; if (!await vole({ center: L[0], zoom: zp, pitch: 58, bearing: br, padding: { top: 70, bottom: 230, left: 0, right: 0 }, duration: 3000 }, n)) return; mesure(); let av = performance.now();
+  if (!await anime(secs * 1000, k => { const now = performance.now(), dt = Math.min(.1, (now - av) / 1000); av = now; const h = doux(pente(k / .2)) * doux(pente((1 - k) / .2)), z = zp + (zc - zp) * h;
+    // la vitesse à l’écran reste régulière : on avance plus vite quand la vue est large
+    const d = tot * avance(k, zp - zc); place(d, z); const q = ou(d); if (d < tot * .995) br += ecart(br, vise(d, z) - 32) * Math.min(1, dt * 1.1);
+    map.getSource('trace').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [...L.slice(0, q.i), q.p] } }); map.jumpTo({ center: S[0].p, zoom: z, pitch: 58, bearing: br }); }, n)) return;
+  finMesure(V.nom); }
+const AV = {}; function avance(k, dz) { const c = dz.toFixed(2); if (!AV[c]) { const doux = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, T = [0]; for (let i = 1; i <= 400; i++) { const x = (i - .5) / 400; T.push(T[i - 1] + 2 ** (dz * doux(x / .2) * doux((1 - x) / .2)) * Math.min(1, x / .06, (1 - x) / .06)); } AV[c] = T.map(v => v / T[400]); } const i = Math.min(399, Math.floor(k * 400)), f = k * 400 - i; return AV[c][i] + (AV[c][i + 1] - AV[c][i]) * f; }
 
 /* ───────── Fluidité : images par seconde affichées en haut à gauche ───────── */
 let n = 0, t0 = performance.now(), debut = 0, total = 0; const mesure = () => { debut = performance.now(); total = 0; }, finMesure = q => { const f = Math.round(total / (performance.now() - debut) * 1000); toast(`${q} : ${f} images par seconde en moyenne`, 6000); };
@@ -245,8 +309,8 @@ async function verifie() { if (!sat || map.getZoom() < 10) return; const c = map
 function fond(v) { sat = v; $('b-fond').textContent = v ? 'Plan' : 'Satellite'; couches(); }
 $('b-fond').onclick = async () => { ratés = 0; fond(!sat); await verifie(); if (sat && !photo && map.getZoom() > 14.1) toast('Pas de photo aérienne libre dans ce pays : de très près, la carte reste en plan.', 5000); }; map.on('moveend', verifie);
 map.on('error', e => { if (e.sourceId === 'sat' && sat && !photo && ++ratés === 6) { fond(false); toast('Images Sentinel indisponibles : retour au plan.'); } if (e.sourceId === 'plan' && !window.planKo) { window.planKo = 1; toast('Plan des rues indisponible. Le globe marche quand même.'); } });
-map.on('dragstart', () => { if ($('b-vol').classList.contains('on') || $('b-marche').classList.contains('on')) { tour++; actif(''); } });   // on reprend la main en touchant la carte
+map.on('dragstart', () => { if ($('b-vol').classList.contains('on') || $('b-marche').classList.contains('on') || $('b-trajets').classList.contains('on')) { tour++; actif(''); } });   // on reprend la main en touchant la carte
 var pret = new Promise(ok => map.on('load', ok));
-map.on('load', () => { map.addLayer(couche3d); for (const l of LIEUX) { l.el = document.createElement('div'); l.el.className = 'pin'; l.el.innerHTML = `<i>${TYPES[l.type][1]}</i>`; l.el.setAttribute('aria-label', l.nom); l.el.onclick = e => { e.stopPropagation(); fiche(l); }; l.mk = new maplibregl.Marker({ element: l.el }).setLngLat(l.p).addTo(map); }
-  peindre(); actif('b-globe'); setTimeout(() => { const e = document.querySelector('.maplibregl-ctrl-attrib'); if (e) { e.classList.remove('maplibregl-compact-show'); e.removeAttribute('open'); } }, 5000); map.on('move', places); map.on('moveend', cherche); map.on('idle', hauteurs); map.on('click', 'bat', e => { const l = LIEUX.find(y => y.id === e.features[0].properties.id); if (l) fiche(l); }); });
-Object.assign(window, { LABO: { OBJ, FORMES, LIEUX, vus, cherche } });
+map.on('load', () => { map.addLayer(couche3d); for (const l of LIEUX) { l.el = document.createElement('div'); l.el.className = 'pin'; l.el.innerHTML = `<i>${l.ic}</i>`; l.el.setAttribute('aria-label', l.nom); l.el.onclick = e => { e.stopPropagation(); fiche(l); }; l.mk = new maplibregl.Marker({ element: l.el }).setLngLat(l.p).addTo(map); }
+  peindre(); actif('b-globe'); setTimeout(() => { const e = document.querySelector('.maplibregl-ctrl-attrib'); if (e) { e.classList.remove('maplibregl-compact-show'); e.removeAttribute('open'); } }, 5000); map.on('move', places); map.on('moveend', cherche); map.on('idle', hauteurs); map.on('click', e => { if (choix) parToucher([e.lngLat.lng, e.lngLat.lat]); }); map.on('click', 'bat', e => { if (choix) return; const l = LIEUX.find(y => y.id === e.features[0].properties.id); if (l) fiche(l); }); });
+Object.assign(window, { LABO: { trajet, TRAJETS, parAdresse, OBJ, FORMES, LIEUX, vus, cherche } });

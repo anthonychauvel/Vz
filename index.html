@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#081226">
 <title>Labo du globe</title>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div id="carte"></div>
@@ -15,16 +15,19 @@
   <div id="cherche"><input id="q" type="search" placeholder="Chercher une ville" autocomplete="off" aria-label="Chercher une ville"><div id="res"></div></div>
   <button id="b-fond" type="button">Satellite</button>
 </div>
+<div id="cote"><button id="b-leg" type="button" aria-expanded="false" aria-controls="leg">Légende</button><div id="leg" hidden></div></div>
+<div id="modes" hidden></div>
 <div id="fps" aria-hidden="true"></div>
 <div id="bas">
   <button id="b-globe" type="button"><span>🌍</span>Globe</button>
-  <button id="b-vol" type="button"><span>✈️</span>Paris → Rome</button>
+  <button id="b-vol" type="button"><span>✈️</span>Vol</button>
   <button id="b-rome" type="button"><span>🏛️</span>Bâtiments</button>
   <button id="b-marche" type="button"><span>🚶</span>Balade</button>
+  <button id="b-trajets" type="button"><span>🚆</span>Trajets</button>
 </div>
 <div id="fiche" hidden></div>
 <div id="toast" role="status"></div>
 <script src="vendor/maplibre-gl.js"></script>
-<script type="module" src="labo.js?v=6"></script>
+<script type="module" src="labo.js?v=7"></script>
 </body>
 </html>

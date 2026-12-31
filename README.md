@@ -8,3 +8,4 @@ Cloudflare Pages : aucun framework, aucune commande de build, dossier de sortie 
 - Terre : NASA Blue Marble. Pays et villes : Natural Earth (domaine public)
 - Encore chargé par internet : plan des rues (OpenFreeMap), satellite proche (EOxCloudless 2016, CC BY 4.0), trajet à pied (routing.openstreetmap.de), forme des bâtiments (OpenStreetMap, Overpass)
 - Personnage : « Adventurer » de Quaternius (CC0). Photos aériennes de près : IGN, swisstopo, PNOA, PDOK, USGS, GSI (libres, voir `orthos.js`)
+- Véhicules : Michael van Bonn, [3dcity.live](https://3dcity.live), CC BY 4.0 (couleurs changées, fichiers allégés)

@@ -64,3 +64,9 @@ button{cursor:pointer;touch-action:manipulation}
 .simu #cote,.simu #haut,.simu #villes{display:none}.simu #fps{margin-top:-52px}
 #b-opt{width:46px;padding:0;font-size:20px}body:not(.opt) #b-leg,body:not(.opt) #b-tp,body:not(.opt) #b-dl{display:none}
 .lg{line-height:1.35;margin:2px 0}.grp{display:block;line-height:2}
+
+.pil{padding:2px 9px;border-radius:11px;background:#14213d;color:#fff;font-size:13px;font-weight:600;line-height:20px;box-shadow:0 1px 5px #0007;pointer-events:none;white-space:nowrap}.pil .lg{min-width:0;padding:0 6px;margin:0}
+.lec{margin-top:10px}.lec input{width:100%;height:32px;margin:0;accent-color:#1d4ed8;touch-action:none}.lec div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lec button{display:grid;justify-items:center;min-height:52px;padding:5px 2px;border:0;border-radius:12px;background:#eef2f9;color:#14213d;font-size:18px;line-height:1.25}.lec small{font-size:12px}.lec #l-p{background:#14213d;color:#fff}
+.hor{float:right;margin:2px 34px 0 8px;font-weight:700;font-variant-numeric:tabular-nums;color:#1d4ed8;font-size:16px}
+.fil{margin:0 0 12px;padding:0;list-style:none;font-size:14px}.fil li{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid #e6ebf4}.fil b{min-width:62px;font-variant-numeric:tabular-nums}.fil span{flex:1}.fil small{color:#55607a}
+.simu #fiche{max-height:62vh}

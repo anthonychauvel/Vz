@@ -1,6 +1,6 @@
 // Lignes de transport public d’une ville : métro, tram, train, bus, bateau. Source : OpenStreetMap (ODbL). Tracés et arrêts, sans horaires.
 // Une petite base par ville, faite à la première demande et gardée sur le téléphone (utilisable hors ligne).
-import { metres, overpass } from './trajets.js?v=5';
+import { metres, overpass } from './trajets.js?v=6';
 const BASE = 'labo-transports', CLE = n => new URL('data/transports/' + n + '.json', location.href).href;
 export const TYPES = { metro: ['🚇', 'Métro', '#6d28d9'], tram: ['🚋', 'Tram', '#0d9488'], train: ['🚆', 'Train', '#1e3a8a'], bus: ['🚌', 'Bus', '#2563eb'], bateau: ['⛴️', 'Bateau', '#0369a1'] };
 const TYPE = { subway: 'metro', monorail: 'metro', light_rail: 'tram', tram: 'tram', funicular: 'tram', train: 'train', bus: 'bus', trolleybus: 'bus', ferry: 'bateau' };
@@ -26,12 +26,12 @@ export async function garde(ville) { try { const r = await (await caches.open(BA
 /* ───────── itinéraire simple : à pied + une ligne, ou deux avec un changement. Durées estimées, sans horaires. ───────── */
 const VIT = { metro: 520, tram: 260, bus: 220, train: 750, bateau: 260 }, ATT = { metro: 4, tram: 6, bus: 9, train: 12, bateau: 15 }, PIED = 72;   // m/min ; attente moyenne en min
 const lng = (S, i, k) => { let d = 0; for (let x = i + 1; x <= k; x++) d += metres([S[x - 1][1], S[x - 1][2]], [S[x][1], S[x][2]]); return d * 1.15; };
-export function trouve(B, a, b) { const pres = p => { const O = []; for (const l of B.L) for (const d of l.D) { let m = 1e9, i = -1; d.s.forEach((s, k) => { const q = metres(p, [s[1], s[2]]); if (q < m) { m = q; i = k; } }); if (m <= 800) O.push({ l, d, i, m }); } return O; }, A = pres(a), Z = pres(b), R = [], bout = (x, i, k) => ({ l: x.l, d: x.d, i, k });
+export function trouve(B, a, b, max = 4) { const pres = p => { const O = []; for (const l of B.L) for (const d of l.D) { let m = 1e9, i = -1; d.s.forEach((s, k) => { const q = metres(p, [s[1], s[2]]); if (q < m) { m = q; i = k; } }); if (m <= 800) O.push({ l, d, i, m }); } return O; }, A = pres(a), Z = pres(b), R = [], bout = (x, i, k) => ({ l: x.l, d: x.d, i, k });
   const duree = (x, i, k) => ATT[x.l.t] + lng(x.d.s, i, k) / VIT[x.l.t];
   for (const x of A) for (const y of Z) { if (x.d === y.d) { if (x.i < y.i) R.push({ min: (x.m + y.m) * 1.25 / PIED + duree(x, x.i, y.i), pied: x.m + y.m, E: [bout(x, x.i, y.i)] }); continue; } if (x.l === y.l) continue;
     let best = null; for (let i = x.i + 1; i < x.d.s.length; i++) for (let k = 0; k < y.i; k++) { const p = x.d.s[i], q = y.d.s[k]; if (Math.abs(p[2] - q[2]) > .003) continue; const m = metres([p[1], p[2]], [q[1], q[2]]); if (m > 250) continue; const t = duree(x, x.i, i) + duree(y, k, y.i) + m * 1.25 / PIED + 1; if (!best || t < best.t) best = { t, i, k, m }; }
     if (best) R.push({ min: best.t + (x.m + y.m) * 1.25 / PIED, pied: x.m + y.m + best.m, E: [bout(x, x.i, best.i), bout(y, best.k, y.i)] }); }
-  const vus = new Set(); return { pied: metres(a, b) * 1.3 / PIED, R: R.sort((x, y) => x.min - y.min).filter(r => { const k = r.E.map(e => e.l.t + e.l.ref).join('>'); return !vus.has(k) && vus.add(k); }).filter((r, _, T) => r.E.length === 1 || !T.some(d => d.E.length === 1 && d.min <= r.min)).slice(0, 4) }; }
+  const vus = new Set(); return { pied: metres(a, b) * 1.3 / PIED, R: R.sort((x, y) => x.min - y.min).filter(r => { const k = r.E.map(e => e.l.t + e.l.ref).join('>'); return !vus.has(k) && vus.add(k); }).filter((r, _, T) => r.E.length === 1 || !T.some(d => d.E.length === 1 && d.min <= r.min)).slice(0, max) }; }
 // le tracé réel entre deux arrêts d’une ligne
 export function portion(d, i, k) { const p = [d.s[i][1], d.s[i][2]], q = [d.s[k][1], d.s[k][2]]; let best = null; for (const g of d.g) { const pr = x => { let m = 1e9, w = 0; for (let n = 1; n < g.length; n++) { const c = metres(g[n - 1], g[n]), a = metres(g[n - 1], x), b = metres(g[n], x), t = Math.max(0, Math.min(1, (a * a - b * b + c * c) / (2 * c * c || 1))), z = [g[n - 1][0] + (g[n][0] - g[n - 1][0]) * t, g[n - 1][1] + (g[n][1] - g[n - 1][1]) * t], v = metres(z, x); if (v < m) { m = v; w = [n, z]; } } return [m, ...w]; }, A = pr(p), B = pr(q); if (A[0] > 250 || B[0] > 250) continue; const av = A[1] < B[1] || (A[1] === B[1] && metres(g[A[1] - 1], A[2]) < metres(g[A[1] - 1], B[2])), L = av ? [A[2], ...g.slice(A[1], B[1]), B[2]] : [A[2], ...g.slice(B[1], A[1]).reverse(), B[2]], n = A[0] + B[0]; if (!best || n < best.n) best = { n, L }; }
   return best && best.L.length > 1 ? best.L : d.s.slice(i, k + 1).map(s => [s[1], s[2]]); }

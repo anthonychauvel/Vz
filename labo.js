@@ -3,7 +3,8 @@ import * as THREE from './vendor/three.module.min.js';
 import { avion, ombre, reflets } from './avion.js?v=2';
 import { voyageur } from './perso.js?v=3';
 import { CREDIT, tuile, couvert } from './orthos.js?v=4';
-import { VEH, TRAJETS, trace, rame, overpass } from './trajets.js?v=2';
+import { VEH, TRAJETS, trace, rame, overpass } from './trajets.js?v=3';
+import { VOYAGE, liste, telecharge, taille, efface } from './hors-ligne.js?v=1';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -36,8 +37,12 @@ const couleur = l => l.type === 'hotel' ? COUL.hotel : COUL[etat(l)];
 // Le fichier fait 28 Mo, mais on n’en lit que les morceaux affichés (requêtes « Range ») ; si l’hébergeur ne sait pas faire, on le lit en entier une fois.
 const FT = 'data/terre.bin?v=2'; let tout = null, tete = null;
 async function octets(a, n) { if (tout) return (await tout).slice(a, a + n); const r = await fetch(FT, { headers: { Range: `bytes=${a}-${a + n - 1}` } }); if (!r.ok) throw new Error('terre ' + r.status); const b = await r.arrayBuffer(); if (r.status === 206) return b; tout = Promise.resolve(b); return b.slice(a, a + n); }
-const terre = () => tete || (tete = octets(0, 1000000).then(b => { const n = new DataView(b).getUint32(0, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); return { b, i: j.i, o: 4 + n }; }).catch(e => { tete = null; throw e; }));
-maplibregl.addProtocol('terre', async q => { const t = await terre(), e = t.i[q.url.slice(8)]; if (!e) throw new Error('hors du paquet'); const a = t.o + e[0]; return { data: a + e[1] <= t.b.byteLength ? t.b.slice(a, a + e[1]) : await octets(a, e[1]) }; });
+const garde = async k => { try { const r = await (await caches.open(VOYAGE)).match(new URL('data/terre/' + k, location.href).href); return r ? await r.arrayBuffer() : null; } catch (e) { return null; } };
+const terre = () => tete || (tete = garde('tete').then(b => b || octets(0, 1000000)).then(b => { const n = new DataView(b).getUint32(0, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); return { b, i: j.i, o: 4 + n }; }).catch(e => { tete = null; throw e; }));
+maplibregl.addProtocol('terre', async q => { const t = await terre(), e = t.i[q.url.slice(8)]; if (!e) throw new Error('hors du paquet'); const a = t.o + e[0]; return { data: a + e[1] <= t.b.byteLength ? t.b.slice(a, a + e[1]) : (await garde(q.url.slice(8))) || await octets(a, e[1]) }; });
+// pour le téléchargement : la Terre entière jusqu’au zoom 3, puis des morceaux plus fins autour du voyage
+const terreGarde = { async tete(c, signal) { const t = await terre(), e = Object.entries(t.i).filter(([k]) => +k.split('/')[0] <= 3).reduce((m, [, v]) => Math.max(m, v[0] + v[1]), 0) + t.o; if (t.b.byteLength >= e && await garde('tete')) return; const b = await octets(0, e); await c.put(new URL('data/terre/tete', location.href).href, new Response(b, { headers: { 'X-Poids': String(b.byteLength) } })); },
+  async un(c, cle, k) { const t = await terre(), e = t.i[k]; if (!e) return 0; const b = await octets(t.o + e[0], e[1]); await c.put(cle, new Response(b, { headers: { 'X-Poids': String(b.byteLength) } })); return b.byteLength; } };
 
 maplibregl.addProtocol('pres', async (q, a) => ({ data: await tuile(q.url.slice(7), a.signal) }));
 
@@ -278,9 +283,9 @@ const sousSol = v => { for (const l of ['bat-tous', 'toits', 'bat']) map.getLaye
 const ST = lire('labo-trajets-1') || {}, statut = t => ST[t.id] || t.s, km = m => m < 9950 ? (m / 1000).toFixed(1).replace('.', ',') : String(Math.round(m / 1000));
 $('b-trajets').onclick = () => { const o = $('modes').hidden; $('fiche').hidden = true; $('modes').hidden = !o; };
 $('modes').innerHTML = TRAJETS.map(t => `<button type="button" data-t="${t.id}"><span>${VEH[t.v].ic}</span>${VEH[t.v].nom}</button>`).join(''); $('modes').querySelectorAll('button').forEach(b => b.onclick = () => trajet(TRAJETS.find(t => t.id === b.dataset.t)));
+async function traceDe(t) { const p = t.id === 'taxi' ? [t.p[0], LIEUX[0].p] : t.p, cle = 'labo-trajet-1-' + t.id, c = lire(cle), k = JSON.stringify(p); if (c && c.k === k) return c.R; const R = await trace(t, p); if (!R.simple) ranger(cle, { k, R }); return R; }
 async function trajet(t) { stop(); const n = tour, V = VEH[t.v]; actif('b-trajets'); toast(`${V.ic} Je cherche le vrai tracé…`, 20000);
-  const p = t.id === 'taxi' ? [t.p[0], LIEUX[0].p] : t.p, cle = 'labo-trajet-1-' + t.id, c = lire(cle), k0 = JSON.stringify(p); let R = c && c.k === k0 ? c.R : null, W;
-  try { [R, W] = await Promise.all([R || trace(t, p), rame(t.v)]); } catch (e) { return toast('Le véhicule n’a pas pu être chargé.'); } if (n !== tour) return; if (!R.simple) ranger(cle, { k: k0, R });
+  let R, W; try { [R, W] = await Promise.all([traceDe(t), rame(t.v)]); } catch (e) { return toast('Le véhicule n’a pas pu être chargé.'); } if (n !== tour) return;
   const L = R.L, D = [0]; for (let i = 1; i < L.length; i++) D.push(D[i - 1] + metres(L[i - 1], L[i])); const tot = D[D.length - 1];
   const ou = d => { d = Math.max(0, Math.min(tot, d)); let a = 1, b = L.length - 1; while (a < b) { const m = (a + b) >> 1; D[m] < d ? a = m + 1 : b = m; } const k = (d - D[a - 1]) / (D[a] - D[a - 1] || 1); return { i: a, p: [L[a - 1][0] + (L[a][0] - L[a - 1][0]) * k, L[a - 1][1] + (L[a][1] - L[a - 1][1]) * k] }; };
   const carte = () => { ouvre(`<h2>${V.ic} ${esc(t.nom)}</h2><p>${V.nom} · ${km(tot)} km${R.simple ? ' · tracé simplifié, le vrai n’a pas été trouvé' : ''}</p>${pastilles(STATUT, statut(t))}`).querySelectorAll('[data-s]').forEach(b => b.onclick = () => { ST[t.id] = b.dataset.s; ranger('labo-trajets-1', ST); teinte(); carte(); }); }, teinte = () => { for (const l of ['trajet', 'trace']) map.setPaintProperty(l, 'line-color', COUL[statut(t)]); };
@@ -300,6 +305,20 @@ async function trajet(t) { stop(); const n = tour, V = VEH[t.v]; actif('b-trajet
   finMesure(V.nom); }
 const AV = {}; function avance(k, dz) { const c = dz.toFixed(2); if (!AV[c]) { const doux = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, T = [0]; for (let i = 1; i <= 400; i++) { const x = (i - .5) / 400; T.push(T[i - 1] + 2 ** (dz * doux(x / .2) * doux((1 - x) / .2)) * Math.min(1, x / .06, (1 - x) / .06)); } AV[c] = T.map(v => v / T[400]); } const i = Math.min(399, Math.floor(k * 400)), f = k * 400 - i; return AV[c][i] + (AV[c][i + 1] - AV[c][i]) * f; }
 
+/* ───────── Hors ligne : télécharger mon voyage ───────── */
+const mo = n => (n / 1e6).toFixed(1).replace('.', ',') + ' Mo'; let dl = null;
+function besoin() { const vol = arc([2.5479, 49.0097], [12.2389, 41.8003]), dens = L => { const O = []; for (let i = 1; i < L.length; i++) { const n = Math.max(1, Math.ceil(metres(L[i - 1], L[i]) / 6000)); for (let k = 0; k < n; k++) O.push([L[i - 1][0] + (L[i][0] - L[i - 1][0]) * k / n, L[i - 1][1] + (L[i][1] - L[i - 1][1]) * k / n]); } O.push(L[L.length - 1]); return O; };
+  const T = TRAJETS.map(t => { const c = lire('labo-trajet-1-' + t.id); return dens(c ? c.R.L : t.p); }); return liste([[12.479, 41.899]], T, [Array.from({ length: 60 }, (_, i) => vol(i / 59))]); }
+async function horsLigne() { const F = lire('labo-dl-1'), N = besoin(), n = N.P.length + N.S.length + N.T.length, t = F && !dl ? await taille() : null;
+  const e = ouvre(`<h2>⬇️ Télécharger mon voyage</h2>${!('serviceWorker' in navigator) || !window.caches ? '<p>Ce navigateur ne permet pas de garder des cartes hors ligne.</p>' : dl ? '<p>Téléchargement en cours. Laisse la page ouverte.</p>' : F ? `<p>${F.manque ? `Il manque ${F.manque} morceaux. Relance pour compléter.` : `✓ Rome est prête hors ligne · ${mo(t.octets)} · le ${esc(F.date)}`}</p>` : `<p>Rome avec son plan et son satellite, tes bâtiments, les 6 trajets, le vol et le globe. ${n} morceaux de carte. Fais-le plutôt en Wi-Fi.</p>`}<div id="barre" ${dl ? '' : 'hidden'}><i></i></div><p id="d-e" role="status"></p>${dl ? '<button class="act clair" type="button" id="d-s">Arrêter</button>' : `<button class="act" type="button" id="d-g">${F ? (F.manque ? 'Compléter' : 'Mettre à jour') : 'Télécharger'}</button>${F ? '<button class="act clair" type="button" id="d-x">Effacer du téléphone</button>' : ''}`}`);
+  if ($('d-g')) $('d-g').onclick = () => lanceDl(F && !F.manque); if ($('d-s')) $('d-s').onclick = () => dl.abort(); if ($('d-x')) $('d-x').onclick = async () => { await efface(); ranger('labo-dl-1', null); horsLigne(); toast('Cartes effacées du téléphone.'); }; return e; }
+async function lanceDl(neuf) { dl = new AbortController(); await horsLigne(); const dis = t => { const x = $('d-e'); if (x) x.textContent = t; };
+  try { if (neuf) await efface(); dis('Trajets et bâtiments…'); for (const t of TRAJETS) { if (dl.signal.aborted) throw new DOMException('', 'AbortError'); await traceDe(t).catch(() => {}); } await chemin(etapes()).catch(() => {}); if (LIEUX.some(l => !FORMES[l.id])) await chercheOSM().catch(() => {}); await navigator.serviceWorker.ready;
+    const R = await telecharge(besoin(), terreGarde, (k, n, o) => { const b = document.querySelector('#barre i'); if (b) b.style.width = k / n * 100 + '%'; dis(`${Math.round(k / n * 100)} % · ${mo(o)}`); }, dl.signal); ranger('labo-dl-1', { date: new Date().toLocaleDateString('fr-FR'), manque: R.manque }); dl = null; tete = null; if (!$('fiche').hidden) horsLigne(); toast(R.manque ? `Il manque ${R.manque} morceaux : relance pour compléter.` : '✓ Rome est prête. Passe en mode avion et essaie.', 6000);
+  } catch (e) { const a = e.name === 'AbortError'; dl = null; if (!a) console.warn(e); await horsLigne(); dis(a ? 'Arrêté. Ce qui est déjà pris est gardé.' : 'Le téléchargement s’est coupé. Relance : il reprendra où il en était.'); } }
+$('b-dl').onclick = horsLigne; const etatReseau = () => { $('b-dl').textContent = navigator.onLine ? 'Hors ligne' : '✈️ Sans réseau'; }; addEventListener('online', etatReseau); addEventListener('offline', () => { etatReseau(); toast('Sans réseau : la carte utilise ce que tu as téléchargé.', 4500); }); etatReseau();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => console.warn('hors ligne indisponible', e));
+
 /* ───────── Fluidité : images par seconde affichées en haut à gauche ───────── */
 let n = 0, t0 = performance.now(), debut = 0, total = 0; const mesure = () => { debut = performance.now(); total = 0; }, finMesure = q => { const f = Math.round(total / (performance.now() - debut) * 1000); toast(`${q} : ${f} images par seconde en moyenne`, 6000); };
 (function boucle(x) { n++; total++; if (x - t0 > 1000) { $('fps').textContent = Math.round(n * 1000 / (x - t0)) + ' img/s'; n = 0; t0 = x; } requestAnimationFrame(boucle); })(performance.now());
@@ -314,7 +333,7 @@ function couches() { const pr = sat && photo; for (const l of ['sat', 'sat-loin'
 async function verifie() { if (!sat || map.getZoom() < 10) return; const c = map.getCenter(), v = await couvert(c.lng, c.lat); if (v !== photo) { photo = v; couches(); } }
 function fond(v) { sat = v; $('b-fond').textContent = v ? 'Plan' : 'Satellite'; couches(); }
 $('b-fond').onclick = async () => { ratés = 0; fond(!sat); await verifie(); if (sat && !photo && map.getZoom() > 14.1) toast('Pas de photo aérienne libre dans ce pays : de très près, la carte reste en plan.', 5000); }; map.on('moveend', verifie);
-map.on('error', e => { if (e.sourceId === 'sat' && sat && !photo && ++ratés === 6) { fond(false); toast('Images Sentinel indisponibles : retour au plan.'); } if (e.sourceId === 'plan' && !window.planKo) { window.planKo = 1; toast('Plan des rues indisponible. Le globe marche quand même.'); } });
+map.on('error', e => { if (!navigator.onLine) { if ((e.sourceId === 'plan' || e.sourceId === 'sat') && !window.horsZone) { window.horsZone = 1; toast('Hors ligne : ce coin de carte n’est pas téléchargé.'); setTimeout(() => window.horsZone = 0, 20000); } return; } if (e.sourceId === 'sat' && sat && !photo && ++ratés === 6) { fond(false); toast('Images Sentinel indisponibles : retour au plan.'); } if (e.sourceId === 'plan' && !window.planKo) { window.planKo = 1; toast('Plan des rues indisponible. Le globe marche quand même.'); } });
 map.on('dragstart', () => { if ($('b-vol').classList.contains('on') || $('b-marche').classList.contains('on') || $('b-trajets').classList.contains('on')) { tour++; actif(''); } });   // on reprend la main en touchant la carte
 var pret = new Promise(ok => map.on('load', ok));
 map.on('load', () => { map.addLayer(couche3d); for (const l of LIEUX) { l.el = document.createElement('div'); l.el.className = 'pin'; l.el.innerHTML = `<i>${l.ic}</i>`; l.el.setAttribute('aria-label', l.nom); l.el.onclick = e => { e.stopPropagation(); fiche(l); }; l.mk = new maplibregl.Marker({ element: l.el }).setLngLat(l.p).addTo(map); }

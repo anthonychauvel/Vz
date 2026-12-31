@@ -18,4 +18,4 @@ async function image(z, x, y, signal) { const p = pos(z, x + .5, y + .5);
   return null; }
 export const tuile = async (url, signal) => { const [z, x, y] = url.split('/').map(Number); return (await image(z, x, y, signal)) || VIDE.slice().buffer; };
 const vu = {};
-export function couvert(lng, lat) { const z = 15, n = 2 ** z, x = Math.floor((lng + 180) / 360 * n), s = lat * Math.PI / 180, y = Math.floor((1 - Math.asinh(Math.tan(s)) / Math.PI) / 2 * n), k = x + '/' + y; return vu[k] || (vu[k] = image(z, x, y).then(Boolean)); }
+export function couvert(lng, lat) { if (!navigator.onLine) return Promise.resolve(false); const z = 15, n = 2 ** z, x = Math.floor((lng + 180) / 360 * n), s = lat * Math.PI / 180, y = Math.floor((1 - Math.asinh(Math.tan(s)) / Math.PI) / 2 * n), k = x + '/' + y; return vu[k] || (vu[k] = image(z, x, y).then(Boolean)); }

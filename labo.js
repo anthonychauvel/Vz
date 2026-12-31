@@ -2,7 +2,7 @@
 import { CREDIT, tuile, couvert } from './orthos.js?v=4';
 import { VEH, TRAJETS, trace, overpass } from './trajets.js?v=5';
 import { TYPES as TP, construis, garde as tpGarde, trouve, portion } from './transports.js?v=2';
-import { importe, memeVille } from './voyage.js?v=2';
+import { importe, memeVille } from './voyage.js?v=3';
 import { gens, arrets } from './live.js?v=2';
 import { VOYAGE, liste, telecharge, taille, efface } from './hors-ligne.js?v=1';
 
@@ -325,7 +325,7 @@ $('b-tp').onclick = () => tpVoir && !$('fiche').hidden && !BT ? 0 : transports()
 let calqueOui = lire('labo-calque') !== 0; function calque(p, utiles) { const L = p && calqueOui && BT ? new Set(utiles || arrets(BT, p).flatMap(a => [...a.L])) : null; tpPres = L && L.size ? { p, L } : null; if (!p) { tpVoir = false; tpLigne = null; } dessineTP(); return tpPres; }
 
 /* ───────── Simuler mon voyage (chargé à la demande) ───────── */
-let SIM = null; async function simuler() { stop(); actif('b-simu'); calque(null); if (!SIM) { const m = await import('./simu.js?v=3').catch(() => toast('La simulation n’a pas pu être chargée.')); if (!m) return;
+let SIM = null; async function simuler() { stop(); actif('b-simu'); calque(null); if (!SIM) { const m = await import('./simu.js?v=4').catch(() => toast('La simulation n’a pas pu être chargée.')); if (!m) return;
     SIM = m.simulation({ map, $, esc, voyage: TRIP, COUL, VEH, hotelDe, va: async v => { ville(v); }, ville: async (n, p) => { const q = norm(n.replace(/\(.*?\)/g, '')); if (!q) return null; const L = VILLES.filter(v => v.q.includes(' ' + q)).sort((a, b) => (b.pop > 1e5) - (a.pop > 1e5) || metres(a.p, p) - metres(b.p, p)); return L.length ? L[0].p : null; }, importe: importeVoyage, demo: () => { try { localStorage.removeItem('labo-voyage-perso'); localStorage.removeItem('labo-simu-' + TRIP.id); } catch (e) {} location.reload(); }, ouvre, toast, lire, ranger, badge, etat, payant, STATUT, MOYEN, calque, stop: () => { stop(); actif('b-simu'); }, passe: () => { passe = true; }, vol, trajet: async t => { const ok = await trajet(t); return ok; }, lignes: () => chargeTP().catch(() => null),
       garde: async (k, f) => { const c = lire('labo-t-' + k); if (c) return c; const R = await f(); if (!R.simple) ranger('labo-t-' + k, R); return R; }, chemin: P => chemin(P.map(p => ({ p })), true), groupe: marcheurs, cible(l) { cible = l ? l.id : null; peindre(); }, arrive(l) { vus.add(l.id); peindre(); }, debut() { vus.clear(); peindre(); }, pause: ms => { const t = tour; let av = performance.now(); return anime(ms, () => { const n = performance.now(); for (const k of GR) if (OBJ[k] && OBJ[k].vu) OBJ[k].o.userData.temps(Math.min(.1, (n - av) / 1000)); av = n; map.triggerRepaint(); }, t); } }); } SIM.accueil(); }
 const GR = ['marcheur', 'amie', 'ami'];

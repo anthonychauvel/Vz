@@ -1,6 +1,8 @@
 // Labo du globe : essais hors de Vezoria. Voyage de démo, aucun vrai carnet, aucune clé, aucun service Esri.
 import * as THREE from './vendor/three.module.min.js';
 import { avion, ombre, reflets } from './avion.js?v=2';
+import { voyageur } from './perso.js?v=3';
+import { CREDIT, tuile, couvert } from './orthos.js?v=3';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -15,7 +17,7 @@ const LIEUX = [
   { id: 'hotel', type: 'hotel', nom: 'Hôtel de démo', p: [12.4748, 41.8961] },
   { id: 'pantheon', type: 'visite', nom: 'Panthéon', p: [12.47685, 41.89861] },
   { id: 'trevi', type: 'visite', nom: 'Fontaine de Trevi', p: [12.48331, 41.90093] },
-  { id: 'resto', type: 'resto', nom: 'Trattoria de démo', p: [12.4790, 41.9010] },
+  { id: 'resto', type: 'resto', nom: 'Trattoria de démo', p: [12.4774, 41.8999] },
   { id: 'navona', type: 'visite', nom: 'Place Navone', p: [12.47308, 41.89893] },
   { id: 'ange', type: 'visite', nom: 'Château Saint-Ange', p: [12.46627, 41.90306] },
   { id: 'pierre', type: 'visite', nom: 'Basilique Saint-Pierre', p: [12.45334, 41.90216] }
@@ -30,10 +32,15 @@ async function octets(a, n) { if (tout) return (await tout).slice(a, a + n); con
 const terre = () => tete || (tete = octets(0, 1000000).then(b => { const n = new DataView(b).getUint32(0, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); return { b, i: j.i, o: 4 + n }; }).catch(e => { tete = null; throw e; }));
 maplibregl.addProtocol('terre', async q => { const t = await terre(), e = t.i[q.url.slice(8)]; if (!e) throw new Error('hors du paquet'); const a = t.o + e[0]; return { data: a + e[1] <= t.b.byteLength ? t.b.slice(a, a + e[1]) : await octets(a, e[1]) }; });
 
+maplibregl.addProtocol('pres', async (q, a) => ({ data: await tuile(q.url.slice(7), a.signal) }));
+
 const vide = { type: 'FeatureCollection', features: [] };
 const Z = (...a) => ['interpolate', ['linear'], ['zoom'], ...a];
 const route = (id, classes, c, w, min) => ({ id, type: 'line', source: 'plan', 'source-layer': 'transportation', minzoom: min, metadata: { plan: 1 },
   filter: ['in', ['get', 'class'], ['literal', classes]], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': c, 'line-width': w } });
+// murs et toits : teintes variées selon la hauteur de l’immeuble, sauf si OpenStreetMap connaît la vraie couleur
+const HB = ['coalesce', ['get', 'render_height'], 6], TEINTE = L => ['match', ['%', ['round', ['*', HB, 3]], L.length], ...L.slice(1).flatMap((c, i) => [i + 1, c]), L[0]];
+const MUR = ['to-color', ['get', 'colour'], TEINTE(['#efe4cf', '#ecdabd', '#f3ebdc', '#e8d2c0', '#f0dfc3', '#e6dac7', '#ecd6c6'])], TOIT = TEINTE(['#d6b29c', '#cfa78f', '#ddc0ac', '#c7a08a', '#d8bba9']);
 const NOM = ['coalesce', ['get', 'name:fr'], ['get', 'name:latin'], ['get', 'name']];
 // notre style de carte. Pas de « glyphs » : les noms sont dessinés avec la police du téléphone, rien à télécharger
 const style = {
@@ -44,6 +51,7 @@ const style = {
     // Sentinel-2 cloudless 2016 (couche sans année) : CC BY 4.0. Les années suivantes sont réservées au non commercial.
     sat: { type: 'raster', tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'], tileSize: 256, maxzoom: 14,
       attribution: '<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> par <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)' },
+    pres: { type: 'raster', tiles: ['pres://{z}/{x}/{y}'], tileSize: 256, minzoom: 12, maxzoom: 19, attribution: CREDIT },
     plan: { type: 'vector', url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' },
     pays: { type: 'geojson', data: 'data/pays.json?v=2', attribution: 'Natural Earth' }, villes: { type: 'geojson', data: vide },
     bat: { type: 'geojson', data: vide }, trace: { type: 'geojson', data: vide }, vol: { type: 'geojson', data: vide }
@@ -58,6 +66,7 @@ const style = {
     // de loin, Sentinel prend le relais de l’image de la NASA dans les deux modes ; de près, seulement en mode Satellite
     { id: 'sat-loin', type: 'raster', source: 'sat', minzoom: 4.8, maxzoom: 10, paint: { 'raster-opacity': Z(4.8, 0, 5.8, 1, 8.8, 1, 9.8, 0) } },
     { id: 'sat', type: 'raster', source: 'sat', minzoom: 5, layout: { visibility: 'none' }, paint: { 'raster-opacity': Z(5, 0, 6, 1, 14.1, 1, 14.8, 0) } },
+    { id: 'pres', type: 'raster', source: 'pres', minzoom: 13, layout: { visibility: 'none' }, paint: { 'raster-opacity': Z(13, 0, 14, 1) } },
     route('chemin', ['path', 'track'], '#d9cdb8', Z(14, 0.6, 18, 3), 14),
     route('rue', ['minor', 'service', 'pedestrian'], '#ffffff', Z(12, 0.5, 15, 3, 18, 12), 12),
     route('rail', ['rail', 'transit'], '#b9b4c4', Z(9, 0.5, 16, 2), 9),
@@ -72,7 +81,9 @@ const style = {
     { id: 'trace-b', type: 'line', source: 'trace', minzoom: 10, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 8 } },
     { id: 'trace', type: 'line', source: 'trace', minzoom: 10, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#2563eb', 'line-width': 4.5 } },
     { id: 'bat-tous', type: 'fill-extrusion', source: 'plan', 'source-layer': 'building', minzoom: 14, filter: ['!=', ['get', 'hide_3d'], true],
-      paint: { 'fill-extrusion-color': '#e3dccf', 'fill-extrusion-opacity': 0.95, 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['coalesce', ['get', 'render_height'], 6]], 'fill-extrusion-base': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['coalesce', ['get', 'render_min_height'], 0]] } },
+      paint: { 'fill-extrusion-color': MUR, 'fill-extrusion-opacity': 1, 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['coalesce', ['get', 'render_height'], 6]], 'fill-extrusion-base': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['coalesce', ['get', 'render_min_height'], 0]] } },
+    { id: 'toits', type: 'fill-extrusion', source: 'plan', 'source-layer': 'building', minzoom: 14.6, filter: ['!=', ['get', 'hide_3d'], true],
+      paint: { 'fill-extrusion-color': TOIT, 'fill-extrusion-opacity': 1, 'fill-extrusion-vertical-gradient': false, 'fill-extrusion-height': ['+', HB, 0.4], 'fill-extrusion-base': HB } },
     { id: 'bat', type: 'fill-extrusion', source: 'bat', minzoom: 14, paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-opacity': 0.96, 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['get', 'h']], 'fill-extrusion-base': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['get', 'b']] } },
     { id: 'n-rue', type: 'symbol', source: 'plan', 'source-layer': 'transportation_name', minzoom: 15, layout: { 'symbol-placement': 'line', 'text-field': NOM, 'text-size': 12, 'text-font': ['sans-serif'] }, paint: { 'text-color': '#5d5a66', 'text-halo-color': '#fff', 'text-halo-width': 1.4 } },
     { id: 'n-lieu', type: 'symbol', source: 'plan', 'source-layer': 'place', minzoom: 7.5, maxzoom: 16, filter: ['in', ['get', 'class'], ['literal', ['city', 'town', 'village', 'suburb', 'neighbourhood', 'quarter']]],
@@ -107,8 +118,8 @@ const bord = (p, r) => { const k = Math.cos(p[1] * Math.PI / 180); let m = 1e9; 
 const aire = r => { let s = 0; for (let i = 1; i < r.length; i++) s += (r[i - 1][0] - r[0][0]) * (r[i][1] - r[0][1]) - (r[i][0] - r[0][0]) * (r[i - 1][1] - r[0][1]); return Math.abs(s / 2) * M * M * Math.cos(r[0][1] * Math.PI / 180); };
 const centre = r => { const n = r.length - 1; return [r.slice(0, n).reduce((s, q) => s + q[0], 0) / n, r.slice(0, n).reduce((s, q) => s + q[1], 0) / n]; };
 const gonfle = (poly, k) => { const c = centre(poly[0]); return poly.map((r, i) => r.map(q => [c[0] + (q[0] - c[0]) * (i ? 2 - k : k), c[1] + (q[1] - c[1]) * (i ? 2 - k : k)])); };
-const PRES = { hotel: 8, resto: 8, visite: 18 }, GRAND = { hotel: 6000, resto: 6000, visite: 60000 };   // trop loin ou trop grand : on garde le point plutôt que de colorier le mauvais bâtiment
-const FORMES = lire('labo-formes-3') || {};   // forme gardée sur le téléphone : ensuite, plus besoin du réseau
+const PRES = { hotel: 25, resto: 25, visite: 18 }, GRAND = { hotel: 12000, resto: 12000, visite: 60000 };   // trop loin ou trop grand : on garde le point plutôt que de colorier le mauvais bâtiment
+const FORMES = lire('labo-formes-4') || {};   // forme gardée sur le téléphone : ensuite, plus besoin du réseau
 // Le plan affiché regroupe des immeubles voisins en un seul bloc : la vraie forme de chaque bâtiment vient d’OpenStreetMap (Overpass), une seule fois.
 const eg = (p, q) => p[0] === q[0] && p[1] === q[1];
 const anneaux = W => { const L = W.map(w => w.slice()), O = []; while (L.length) { let a = L.shift(), ok = true; while (ok && !eg(a[0], a[a.length - 1])) { ok = false; for (let i = 0; i < L.length; i++) { const b = L[i], f = a[a.length - 1]; if (eg(b[0], f) || eg(b[b.length - 1], f)) { a = a.concat((eg(b[0], f) ? b : b.slice().reverse()).slice(1)); L.splice(i, 1); ok = true; break; } } } if (a.length > 3 && eg(a[0], a[a.length - 1])) O.push(a); } return O; };
@@ -126,19 +137,18 @@ async function chercheOSM() {
   for (const l of L) { const C = B.map(x => ({ x, d: dedans(l.p, x.p[0]) ? 0 : bord(l.p, x.p[0]), a: aire(x.p[0]) })).filter(o => o.d <= PRES[l.type] && o.a <= GRAND[l.type] && o.a > 15).sort((a, b) => a.d - b.d || a.a - b.a);
     if (!C.length) { FORMES[l.id] = []; continue; } const o = C[0].x, defaut = o.h || 14, parts = P.filter(x => dedans(centre(x.p[0]), o.p[0])), somme = parts.reduce((s, x) => s + aire(x.p[0]), 0);
     const T = [...(somme > aire(o.p[0]) * .6 ? [] : [o]), ...parts], arr = r => r.map(q => [+q[0].toFixed(6), +q[1].toFixed(6)]); FORMES[l.id] = T.map(x => ({ p: x.p.map(arr), h: x.h || defaut, b: x.b && x.b < (x.h || defaut) ? x.b : 0 })); }
-  ranger('labo-formes-3', FORMES); peindre();
+  ranger('labo-formes-4', FORMES); peindre();
 }
 function peindre() {
   const F = []; for (const l of LIEUX) for (const x of FORMES[l.id] || []) {
-    const resto = l.type === 'resto';   // restaurant au rez-de-chaussée : un bandeau en bas de l’immeuble, pas tout l’immeuble
-    F.push({ type: 'Feature', properties: { id: l.id, c: couleur(l), h: resto ? 3.5 : x.h + 0.6, b: resto ? 0 : x.b }, geometry: { type: 'Polygon', coordinates: gonfle(x.p, resto ? 1.05 : 1.012) } }); }
+    F.push({ type: 'Feature', properties: { id: l.id, c: couleur(l), h: x.h + 1.2, b: x.b }, geometry: { type: 'Polygon', coordinates: gonfle(x.p, 1.015) } }); }
   map.getSource('bat').setData({ type: 'FeatureCollection', features: F });
-  for (const l of LIEUX) l.el.style.setProperty('--c', couleur(l)); places();
+  for (const l of LIEUX) { l.el.style.setProperty('--c', couleur(l)); if (l.type !== 'visite' && forme(l)) l.mk.setLngLat(centre(FORMES[l.id][0].p[0])); } places();
 }
 // l’icône se pose sur le toit
 const forme = l => FORMES[l.id] && FORMES[l.id].length;
 function places() { const z = map.getZoom(), mpp = 40075016 * Math.cos(map.getCenter().lat * Math.PI / 180) / (512 * 2 ** z), k = Math.max(0, Math.min(1, (z - 14) / .7));
-  for (const l of LIEUX) { l.el.style.visibility = z < 10 || (OBJ.marcheur.vu && metres(OBJ.marcheur.p, l.p) < 45) ? 'hidden' : ''; const h = forme(l) ? (l.type === 'resto' ? 3.5 : Math.max(...FORMES[l.id].map(x => x.h))) : 0; l.mk.setOffset([0, -h * k / mpp * Math.sin(map.getPitch() * Math.PI / 180) - (h ? 14 : 0)]); } }
+  for (const l of LIEUX) { l.el.style.visibility = z < 10 || (OBJ.marcheur.vu && metres(OBJ.marcheur.p, l.p) < 45) ? 'hidden' : ''; const h = forme(l) ? Math.max(...FORMES[l.id].map(x => x.h)) : 0; l.mk.setOffset([0, -h * k / mpp * Math.sin(map.getPitch() * Math.PI / 180) - (h ? 14 : 0)]); } }
 function fiche(l) { const e = $('fiche'), v = vus.has(l.id);
   e.innerHTML = `<button class="x" type="button" aria-label="Fermer">✕</button><h2>${TYPES[l.type][1]} ${esc(l.nom)}</h2><p>${TYPES[l.type][2]}${v ? ' · déjà vue' : ''}${FORMES[l.id] && !forme(l) ? ' · pas de bâtiment à cet endroit, le point reste' : ''}</p>` + (l.type === 'visite' ? `<button class="act" type="button">${v ? 'Remettre à voir' : 'Marquer comme vue'}</button>` : '');
   e.hidden = false; e.querySelector('.x').onclick = () => e.hidden = true; const a = e.querySelector('.act'); if (a) a.onclick = () => { v ? vus.delete(l.id) : vus.add(l.id); ranger('labo-vus', [...vus]); peindre(); e.hidden = true; }; }
@@ -148,17 +158,10 @@ const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o });
 const piece = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
 const scene = o => { const s = new THREE.Scene(); s.add(new THREE.HemisphereLight(0xffffff, 0x8899bb, 2.2)); const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(-40, 90, 60); s.add(d, o); return s; };
 // Les modèles regardent vers −Z (le nord), Y vers le haut, et tiennent dans une taille de 1
-function marcheur(haut = '#f97316') { const g = new THREE.Group(), peau = mat('#e8b48c'), jean = mat('#27406e'), t = mat(haut), noir = mat('#2a1c14');
-  const membre = (r, l, m, x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); p.add(piece(new THREE.CapsuleGeometry(r, l, 4, 10), m, 0, -(l / 2 + r * .6), 0)); g.add(p); return p; };
-  const jG = membre(.055, .3, jean, -.065, .45), jD = membre(.055, .3, jean, .065, .45), bG = membre(.038, .24, t, -.165, .74), bD = membre(.038, .24, t, .165, .74);
-  for (const j of [jG, jD]) j.add(piece(new THREE.BoxGeometry(.09, .05, .17), noir, 0, -.42, -.03)); for (const b of [bG, bD]) b.add(piece(new THREE.SphereGeometry(.042, 10, 8), peau, 0, -.32, 0));
-  g.add(piece(new THREE.CapsuleGeometry(.115, .19, 6, 14), t, 0, .6, 0), piece(new THREE.SphereGeometry(.105, 18, 14), peau, 0, .89, 0));
-  g.add(piece(new THREE.SphereGeometry(.112, 18, 10, 0, Math.PI * 2, 0, Math.PI * .5), noir, 0, .9, .012), piece(new THREE.BoxGeometry(.2, .25, .1), mat('#16a34a'), 0, .62, .15));
-  g.userData.pas = a => { const s = Math.sin(a) * .65; jG.rotation.x = s; jD.rotation.x = -s; bG.rotation.x = -s * .8; bD.rotation.x = s * .8; g.position.y = Math.abs(Math.cos(a)) * .02; }; return g; }
-const OBJ = { ombre: { o: ombre(), px: 185 }, avion: { o: avion(), px: 185 }, marcheur: { o: marcheur(), px: 74 } };
+const OBJ = { ombre: { o: ombre(), px: 185 }, avion: { o: avion(), px: 185 }, marcheur: { o: voyageur('#f97316'), px: 118 } };
 for (const k in OBJ) Object.assign(OBJ[k], { s: scene(OBJ[k].o), vu: false, p: [0, 0], alt: 0, cap: 0, tangage: 0, roulis: 0 });
 const couche3d = { id: 'objets', type: 'custom', renderingMode: '3d',
-  onAdd(m, gl) { this.cam = new THREE.Camera(); this.r = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true }); this.r.autoClear = false; const S = OBJ.avion.s; S.environment = reflets(this.r); S.environmentIntensity = .42; for (const c of S.children) if (c.isLight) c.intensity *= c.isHemisphereLight ? .08 : .62; this.r.resetState(); },
+  onAdd(m, gl) { this.cam = new THREE.Camera(); this.r = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true }); this.r.autoClear = false; const env = reflets(this.r); for (const [S, e, a, b] of [[OBJ.avion.s, .42, .08, .62], [OBJ.marcheur.s, .7, .35, .9]]) { S.environment = env; S.environmentIntensity = e; for (const c of S.children) if (c.isLight) c.intensity *= c.isHemisphereLight ? a : b; } this.r.resetState(); },
   render(gl, a) {
     const pp = new THREE.Matrix4().fromArray(a.defaultProjectionData.mainMatrix), z = map.getZoom();
     for (const k in OBJ) { const x = OBJ[k]; if (!x.vu) continue;
@@ -198,7 +201,7 @@ async function chemin() { const c = lire('labo-chemin-1'); if (c) return c;
   const u = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot/' + LIEUX.map(l => l.p.join(',')).join(';') + '?overview=full&geometries=geojson';
   try { const j = await (await fetch(u, { signal: AbortSignal.timeout(9000) })).json(), L = j.routes[0].geometry.coordinates; if (L.length > 2) { ranger('labo-chemin-1', L); return L; } } catch (e) {}
   toast('Itinéraire indisponible : balade en ligne droite.'); return LIEUX.map(l => l.p); }
-async function marche() { stop(); const t = tour; actif('b-marche'); const L = await chemin(); if (t !== tour) return;
+async function marche() { stop(); const t = tour; actif('b-marche'); const [L] = await Promise.all([chemin(), OBJ.marcheur.o.userData.pret.catch(() => toast('Le personnage n’a pas pu être chargé.'))]); if (t !== tour) return; const U = OBJ.marcheur.o.userData;
   const D = [0]; for (let i = 1; i < L.length; i++) D.push(D[i - 1] + metres(L[i - 1], L[i])); const tot = D[D.length - 1], x = OBJ.marcheur;
   const a = d => { let i = 1; while (i < L.length - 1 && D[i] < d) i++; const k = Math.min(1, (d - D[i - 1]) / (D[i] - D[i - 1] || 1)); return { i, p: [L[i - 1][0] + (L[i][0] - L[i - 1][0]) * k, L[i - 1][1] + (L[i][1] - L[i - 1][1]) * k] }; };
   // endroit du tracé le plus proche de chaque visite, dans l’ordre
@@ -206,11 +209,11 @@ async function marche() { stop(); const t = tour; actif('b-marche'); const L = a
   for (const l of LIEUX) vus.delete(l.id); peindre(); map.getSource('trace').setData(vide); Object.assign(x, { p: L[0], alt: 0, cap: cap(L[0], a(15).p), tangage: 0, roulis: 0 });
   if (!await vole({ center: L[0], zoom: 16.8, pitch: 60, bearing: x.cap, duration: 3000 }, t)) return; x.vu = true; mesure();
   let d0 = 0, br = map.getBearing(), av = performance.now();
-  for (const e of E) { const long = e.d - d0; if (long > 1) { if (!await anime(long / 55 * 1000, k => { const d = d0 + long * k, q = a(d), n = performance.now(), dt = Math.min(.1, (n - av) / 1000); av = n;
-      const c = cap(q.p, a(Math.min(tot, d + 6)).p); if (d < tot - 6) x.cap += ecart(x.cap, c) * Math.min(1, dt * 9); x.p = q.p; x.o.userData.pas(n / 95); const loin = cap(q.p, a(Math.min(tot, d + 90)).p); if (d < tot - 20) br += ecart(br, loin) * Math.min(1, dt * .7);
+  for (const e of E) { const long = e.d - d0; if (long > 1) { if (!await anime(long / 42 * 1000, k => { const d = d0 + long * k, q = a(d), n = performance.now(), dt = Math.min(.1, (n - av) / 1000); av = n;
+      const c = cap(q.p, a(Math.min(tot, d + 6)).p); if (d < tot - 6) x.cap += ecart(x.cap, c) * Math.min(1, dt * 9); x.p = q.p; U.va('Walk'); U.temps(dt); const loin = cap(q.p, a(Math.min(tot, d + 90)).p); if (d < tot - 20) br += ecart(br, loin) * Math.min(1, dt * .7);
       map.getSource('trace').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [...L.slice(0, q.i), q.p] } }); map.jumpTo({ center: q.p, bearing: br, zoom: 16.8, pitch: 60 }); }, t)) return; d0 = e.d; }
-    x.o.userData.pas(0); if (e.l.type === 'visite') { vus.add(e.l.id); ranger('labo-vus', [...vus]); peindre(); } if (e.l.id !== 'hotel') { toast(e.l.nom, 1400); } map.triggerRepaint(); await attendre(1300); if (t !== tour) return; av = performance.now(); }
-  finMesure('Balade'); }
+    U.va(e.l.id === 'hotel' ? 'Idle_Neutral' : 'Wave'); if (e.l.type === 'visite') { vus.add(e.l.id); ranger('labo-vus', [...vus]); peindre(); } if (e.l.id !== 'hotel') { toast(e.l.nom, 1400); } if (!await anime(e.l.id === 'hotel' ? 500 : 1900, () => { const n = performance.now(); U.temps(Math.min(.1, (n - av) / 1000)); av = n; map.triggerRepaint(); }, t)) return; av = performance.now(); }
+  U.va('Idle_Neutral'); finMesure('Balade'); }
 
 /* ───────── Fluidité : images par seconde affichées en haut à gauche ───────── */
 let n = 0, t0 = performance.now(), debut = 0, total = 0; const mesure = () => { debut = performance.now(); total = 0; }, finMesure = q => { const f = Math.round(total / (performance.now() - debut) * 1000); toast(`${q} : ${f} images par seconde en moyenne`, 6000); };
@@ -218,9 +221,15 @@ let n = 0, t0 = performance.now(), debut = 0, total = 0; const mesure = () => { 
 
 /* ───────── Boutons ───────── */
 $('b-globe').onclick = () => { stop(); actif('b-globe'); map.flyTo({ ...LOIN, duration: 3000 }); }; $('b-vol').onclick = vol; $('b-rome').onclick = rome; $('b-marche').onclick = marche;
-let sat = false, ratés = 0; function fond(v) { sat = v; map.setLayoutProperty('sat', 'visibility', v ? 'visible' : 'none'); $('b-fond').textContent = v ? 'Plan' : 'Satellite'; }
-$('b-fond').onclick = () => { ratés = 0; fond(!sat); if (sat && map.getZoom() > 14.6) toast('De très près, la carte passe en plan : dézoome un peu pour le satellite.'); };
-map.on('error', e => { if (e.sourceId === 'sat' && sat && ++ratés === 4) { fond(false); toast('Images Sentinel indisponibles : retour au plan.'); } if (e.sourceId === 'plan' && !window.planKo) { window.planKo = 1; toast('Plan des rues indisponible. Le globe marche quand même.'); } });
+let sat = false, ratés = 0, photo = false; const ROUTES = ['chemin', 'rue', 'rail', 'avenue', 'grande', 'autoroute'], ZR = { chemin: 14, rue: 12, rail: 9, avenue: 9, grande: 8.6, autoroute: 8.2 };
+// photo = vraie photo aérienne disponible ici : on la garde jusqu’au plus près, avec seulement les noms et les bâtiments du voyage. Sinon, de très près, la carte passe en plan.
+function couches() { const pr = sat && photo; for (const l of ['sat', 'sat-loin']) map.setLayoutProperty(l, 'visibility', l === 'sat-loin' ? 'visible' : sat ? 'visible' : 'none'); map.setLayoutProperty('pres', 'visibility', pr ? 'visible' : 'none');
+  map.setPaintProperty('sat', 'raster-opacity', pr ? Z(5, 0, 6, 1) : Z(5, 0, 6, 1, 14.1, 1, 14.8, 0)); for (const l of ['bat-tous', 'toits']) map.setLayoutProperty(l, 'visibility', pr ? 'none' : 'visible');
+  for (const l of ROUTES) { map.setLayoutProperty(l, 'visibility', pr ? 'none' : 'visible'); map.setLayerZoomRange(l, sat ? 14.2 : ZR[l], 24); } }
+async function verifie() { if (!sat || map.getZoom() < 10) return; const c = map.getCenter(), v = await couvert(c.lng, c.lat); if (v !== photo) { photo = v; couches(); } }
+function fond(v) { sat = v; $('b-fond').textContent = v ? 'Plan' : 'Satellite'; couches(); }
+$('b-fond').onclick = async () => { ratés = 0; fond(!sat); await verifie(); if (sat && !photo && map.getZoom() > 14.1) toast('Pas de photo aérienne libre dans ce pays : de très près, la carte reste en plan.', 5000); }; map.on('moveend', verifie);
+map.on('error', e => { if (e.sourceId === 'sat' && sat && !photo && ++ratés === 6) { fond(false); toast('Images Sentinel indisponibles : retour au plan.'); } if (e.sourceId === 'plan' && !window.planKo) { window.planKo = 1; toast('Plan des rues indisponible. Le globe marche quand même.'); } });
 map.on('dragstart', () => { if ($('b-vol').classList.contains('on') || $('b-marche').classList.contains('on')) { tour++; actif(''); } });   // on reprend la main en touchant la carte
 var pret = new Promise(ok => map.on('load', ok));
 map.on('load', () => { map.addLayer(couche3d); for (const l of LIEUX) { l.el = document.createElement('div'); l.el.className = 'pin'; l.el.innerHTML = `<i>${TYPES[l.type][1]}</i>`; l.el.setAttribute('aria-label', l.nom); l.el.onclick = e => { e.stopPropagation(); fiche(l); }; l.mk = new maplibregl.Marker({ element: l.el }).setLngLat(l.p).addTo(map); }

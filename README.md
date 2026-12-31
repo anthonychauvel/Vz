@@ -7,3 +7,4 @@ Cloudflare Pages : aucun framework, aucune commande de build, dossier de sortie 
 - `labo.js` : le code ; `avion.js` : le modèle 3D ; `data/` : image de la Terre, pays, villes ; `vendor/` : MapLibre et Three.js
 - Terre : NASA Blue Marble. Pays et villes : Natural Earth (domaine public)
 - Encore chargé par internet : plan des rues (OpenFreeMap), satellite proche (EOxCloudless 2016, CC BY 4.0), trajet à pied (routing.openstreetmap.de), forme des bâtiments (OpenStreetMap, Overpass)
+- Personnage : « Adventurer » de Quaternius (CC0). Photos aériennes de près : IGN, swisstopo, PNOA, PDOK, USGS, GSI (libres, voir `orthos.js`)

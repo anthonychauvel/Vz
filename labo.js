@@ -1,5 +1,6 @@
 // Labo du globe : essais hors de Vezoria. Voyage de démo, aucun vrai carnet, aucune clé, aucun service Esri.
 import * as THREE from './vendor/three.module.min.js';
+import { avion, ombre, reflets } from './avion.js?v=2';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -23,9 +24,11 @@ const vus = new Set(lire('labo-vus') || []);
 const couleur = l => vus.has(l.id) ? VU : TYPES[l.type][0];
 
 /* ───────── Terre à nous : un seul fichier rangé dans l’appli (image NASA Blue Marble) ───────── */
-let paquet; const terre = () => paquet || (paquet = fetch('data/terre.bin').then(r => { if (!r.ok) throw new Error('terre ' + r.status); return r.arrayBuffer(); }).then(b => {
-  const n = new DataView(b).getUint32(0, true); return { b, i: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o: 4 + n }; }));
-maplibregl.addProtocol('terre', async q => { const t = await terre(), e = t.i[q.url.slice(8)]; if (!e) throw new Error('hors du paquet'); return { data: t.b.slice(t.o + e[0], t.o + e[0] + e[1]) }; });
+// Le fichier fait 28 Mo, mais on n’en lit que les morceaux affichés (requêtes « Range ») ; si l’hébergeur ne sait pas faire, on le lit en entier une fois.
+const FT = 'data/terre.bin?v=2'; let tout = null, tete = null;
+async function octets(a, n) { if (tout) return (await tout).slice(a, a + n); const r = await fetch(FT, { headers: { Range: `bytes=${a}-${a + n - 1}` } }); if (!r.ok) throw new Error('terre ' + r.status); const b = await r.arrayBuffer(); if (r.status === 206) return b; tout = Promise.resolve(b); return b.slice(a, a + n); }
+const terre = () => tete || (tete = octets(0, 1000000).then(b => { const n = new DataView(b).getUint32(0, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); return { b, i: j.i, o: 4 + n }; }).catch(e => { tete = null; throw e; }));
+maplibregl.addProtocol('terre', async q => { const t = await terre(), e = t.i[q.url.slice(8)]; if (!e) throw new Error('hors du paquet'); const a = t.o + e[0]; return { data: a + e[1] <= t.b.byteLength ? t.b.slice(a, a + e[1]) : await octets(a, e[1]) }; });
 
 const vide = { type: 'FeatureCollection', features: [] };
 const Z = (...a) => ['interpolate', ['linear'], ['zoom'], ...a];
@@ -37,36 +40,40 @@ const style = {
   version: 8, projection: { type: 'globe' }, light: { anchor: 'viewport', intensity: 0.35, position: [1.2, 210, 35] },
   sky: { 'atmosphere-blend': Z(0, 1, 5, 1, 7, 0) },
   sources: {
-    terre: { type: 'raster', tiles: ['terre://{z}/{x}/{y}'], tileSize: 512, maxzoom: 3, attribution: 'Terre : NASA Blue Marble' },
+    terre: { type: 'raster', tiles: ['terre://{z}/{x}/{y}'], tileSize: 512, maxzoom: 5, attribution: 'Terre : NASA Blue Marble' },
     // Sentinel-2 cloudless 2016 (couche sans année) : CC BY 4.0. Les années suivantes sont réservées au non commercial.
     sat: { type: 'raster', tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'], tileSize: 256, maxzoom: 14,
       attribution: '<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> par <a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017)' },
     plan: { type: 'vector', url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' },
-    pays: { type: 'geojson', data: 'data/pays.json', attribution: 'Natural Earth' }, villes: { type: 'geojson', data: vide },
+    pays: { type: 'geojson', data: 'data/pays.json?v=2', attribution: 'Natural Earth' }, villes: { type: 'geojson', data: vide },
     bat: { type: 'geojson', data: vide }, trace: { type: 'geojson', data: vide }, vol: { type: 'geojson', data: vide }
   },
   layers: [
-    { id: 'fond', type: 'background', paint: { 'background-color': Z(5, '#0b2a4a', 8, '#f2efe8') } },
-    { id: 'terre', type: 'raster', source: 'terre', maxzoom: 9, paint: { 'raster-fade-duration': 0, 'raster-opacity': Z(5.5, 1, 7.5, 0) } },
-    { id: 'verdure', type: 'fill', source: 'plan', 'source-layer': 'landcover', minzoom: 6, metadata: { plan: 1 }, paint: { 'fill-color': ['match', ['get', 'class'], 'wood', '#cfe3bf', 'grass', '#dcebc9', 'sand', '#f4e7bd', 'ice', '#ffffff', '#e6eedb'], 'fill-opacity': Z(6, 0, 7.5, 0.9) } },
+    { id: 'fond', type: 'background', paint: { 'background-color': Z(8.4, '#0b2a4a', 9.2, '#f2efe8') } },
+    { id: 'terre', type: 'raster', source: 'terre', maxzoom: 10, paint: { 'raster-fade-duration': 0, 'raster-opacity': Z(8.8, 1, 9.8, 0) } },
+    { id: 'verdure', type: 'fill', source: 'plan', 'source-layer': 'landcover', minzoom: 8, metadata: { plan: 1 }, paint: { 'fill-color': ['match', ['get', 'class'], 'wood', '#cfe3bf', 'grass', '#dcebc9', 'sand', '#f4e7bd', 'ice', '#ffffff', '#e6eedb'], 'fill-opacity': Z(8.4, 0, 9.4, 0.9) } },
     { id: 'parc', type: 'fill', source: 'plan', 'source-layer': 'park', minzoom: 9, metadata: { plan: 1 }, paint: { 'fill-color': '#d3e8c4', 'fill-opacity': 0.6 } },
-    { id: 'eau', type: 'fill', source: 'plan', 'source-layer': 'water', minzoom: 6, metadata: { plan: 1 }, filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'fill-color': '#a9d3ea', 'fill-opacity': Z(6, 0, 7.5, 1) } },
+    { id: 'eau', type: 'fill', source: 'plan', 'source-layer': 'water', minzoom: 8, metadata: { plan: 1 }, filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'fill-color': '#a9d3ea', 'fill-opacity': Z(8.4, 0, 9.4, 1) } },
     { id: 'riviere', type: 'line', source: 'plan', 'source-layer': 'waterway', minzoom: 9, metadata: { plan: 1 }, filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'line-color': '#a9d3ea', 'line-width': Z(9, 0.6, 16, 4) } },
-    { id: 'sat', type: 'raster', source: 'sat', minzoom: 5, layout: { visibility: 'none' }, paint: { 'raster-opacity': Z(5, 0, 6.5, 1, 14.6, 1, 15.6, 0) } },
+    // de loin, Sentinel prend le relais de l’image de la NASA dans les deux modes ; de près, seulement en mode Satellite
+    { id: 'sat-loin', type: 'raster', source: 'sat', minzoom: 4.8, maxzoom: 10, paint: { 'raster-opacity': Z(4.8, 0, 5.8, 1, 8.8, 1, 9.8, 0) } },
+    { id: 'sat', type: 'raster', source: 'sat', minzoom: 5, layout: { visibility: 'none' }, paint: { 'raster-opacity': Z(5, 0, 6, 1, 14.1, 1, 14.8, 0) } },
     route('chemin', ['path', 'track'], '#d9cdb8', Z(14, 0.6, 18, 3), 14),
     route('rue', ['minor', 'service', 'pedestrian'], '#ffffff', Z(12, 0.5, 15, 3, 18, 12), 12),
     route('rail', ['rail', 'transit'], '#b9b4c4', Z(9, 0.5, 16, 2), 9),
     route('avenue', ['secondary', 'tertiary'], '#fff6dc', Z(9, 0.5, 15, 5, 18, 16), 9),
-    route('grande', ['primary', 'trunk'], '#ffe2a0', Z(7, 0.5, 15, 6, 18, 18), 7),
-    route('autoroute', ['motorway'], '#f8c471', Z(6, 0.6, 15, 7, 18, 20), 6),
-    { id: 'frontiere', type: 'line', source: 'pays', paint: { 'line-color': '#ffffff', 'line-opacity': Z(0, 0.35, 6, 0.5, 7.5, 0), 'line-width': 0.8 } },
+    route('grande', ['primary', 'trunk'], '#ffe2a0', Z(7, 0.5, 15, 6, 18, 18), 8.6),
+    route('autoroute', ['motorway'], '#f8c471', Z(6, 0.6, 15, 7, 18, 20), 8.2),
+    { id: 'frontiere', type: 'line', source: 'pays', filter: ['==', ['get', 'd'], 0], layout: { 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-opacity': Z(0, 0.35, 6, 0.6, 8, 0), 'line-width': Z(1, 0.6, 6, 1.4) } },
+    { id: 'frontiere-d', type: 'line', source: 'pays', filter: ['==', ['get', 'd'], 1], layout: { 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-opacity': Z(0, 0.35, 6, 0.6, 8, 0), 'line-width': Z(1, 0.6, 6, 1.4), 'line-dasharray': [2, 2] } },
     { id: 'frontiere2', type: 'line', source: 'plan', 'source-layer': 'boundary', minzoom: 7, metadata: { plan: 1 }, filter: ['all', ['<=', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]], paint: { 'line-color': '#9a8fa8', 'line-width': 1.2 } },
+    { id: 'vol-b', type: 'line', source: 'vol', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#0b1a33', 'line-width': 5, 'line-opacity': 0.35 } },
     { id: 'vol', type: 'line', source: 'vol', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffd166', 'line-width': 2.5, 'line-dasharray': [1, 2] } },
     { id: 'trace-b', type: 'line', source: 'trace', minzoom: 10, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 8 } },
     { id: 'trace', type: 'line', source: 'trace', minzoom: 10, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#2563eb', 'line-width': 4.5 } },
     { id: 'bat-tous', type: 'fill-extrusion', source: 'plan', 'source-layer': 'building', minzoom: 14, filter: ['!=', ['get', 'hide_3d'], true],
-      paint: { 'fill-extrusion-color': '#e3dccf', 'fill-extrusion-opacity': 0.95, 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 15.2, ['coalesce', ['get', 'render_height'], 6]], 'fill-extrusion-base': ['interpolate', ['linear'], ['zoom'], 14, 0, 15.2, ['coalesce', ['get', 'render_min_height'], 0]] } },
-    { id: 'bat', type: 'fill-extrusion', source: 'bat', minzoom: 14, paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-opacity': 0.96, 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 15.2, ['get', 'h']], 'fill-extrusion-base': ['interpolate', ['linear'], ['zoom'], 14, 0, 15.2, ['get', 'b']] } },
+      paint: { 'fill-extrusion-color': '#e3dccf', 'fill-extrusion-opacity': 0.95, 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['coalesce', ['get', 'render_height'], 6]], 'fill-extrusion-base': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['coalesce', ['get', 'render_min_height'], 0]] } },
+    { id: 'bat', type: 'fill-extrusion', source: 'bat', minzoom: 14, paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-opacity': 0.96, 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['get', 'h']], 'fill-extrusion-base': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['get', 'b']] } },
     { id: 'n-rue', type: 'symbol', source: 'plan', 'source-layer': 'transportation_name', minzoom: 15, layout: { 'symbol-placement': 'line', 'text-field': NOM, 'text-size': 12, 'text-font': ['sans-serif'] }, paint: { 'text-color': '#5d5a66', 'text-halo-color': '#fff', 'text-halo-width': 1.4 } },
     { id: 'n-lieu', type: 'symbol', source: 'plan', 'source-layer': 'place', minzoom: 7.5, maxzoom: 16, filter: ['in', ['get', 'class'], ['literal', ['city', 'town', 'village', 'suburb', 'neighbourhood', 'quarter']]],
       layout: { 'text-field': NOM, 'text-size': ['match', ['get', 'class'], 'city', 17, 'town', 14, 12], 'text-font': ['sans-serif'], 'symbol-sort-key': ['coalesce', ['get', 'rank'], 20] }, paint: { 'text-color': '#2b3350', 'text-halo-color': '#fff', 'text-halo-width': 1.6 } },
@@ -100,24 +107,26 @@ const bord = (p, r) => { const k = Math.cos(p[1] * Math.PI / 180); let m = 1e9; 
 const aire = r => { let s = 0; for (let i = 1; i < r.length; i++) s += (r[i - 1][0] - r[0][0]) * (r[i][1] - r[0][1]) - (r[i][0] - r[0][0]) * (r[i - 1][1] - r[0][1]); return Math.abs(s / 2) * M * M * Math.cos(r[0][1] * Math.PI / 180); };
 const centre = r => { const n = r.length - 1; return [r.slice(0, n).reduce((s, q) => s + q[0], 0) / n, r.slice(0, n).reduce((s, q) => s + q[1], 0) / n]; };
 const gonfle = (poly, k) => { const c = centre(poly[0]); return poly.map((r, i) => r.map(q => [c[0] + (q[0] - c[0]) * (i ? 2 - k : k), c[1] + (q[1] - c[1]) * (i ? 2 - k : k)])); };
-const PRES = 12, GRAND = 60000;   // au-delà de 12 m ou de 6 hectares : on garde le point, pour ne pas colorier le mauvais bâtiment
-const FORMES = lire('labo-formes-1') || {}, essais = {};   // forme gardée sur le téléphone : ensuite, plus besoin du réseau
-
-function cherche() {
-  if (map.getZoom() < 14.5 || !map.isSourceLoaded('plan')) return;
-  const vue = map.getBounds(), L = LIEUX.filter(l => !FORMES[l.id] && (essais[l.id] || 0) < 4 && vue.contains(l.p)); if (!L.length) return;
-  const B = []; for (const f of map.querySourceFeatures('plan', { sourceLayer: 'building' })) { const G = f.geometry; for (const p of G.type === 'Polygon' ? [G.coordinates] : G.type === 'MultiPolygon' ? G.coordinates : [])
-    if (L.some(l => metres(l.p, p[0][0]) < 400)) B.push({ p, id: f.id, h: +f.properties.render_height || 6, b: +f.properties.render_min_height || 0, cache: f.properties.hide_3d === true }); }
-  for (const l of L) {
-    essais[l.id] = (essais[l.id] || 0) + 1;
-    const C = B.map(x => ({ x, d: dedans(l.p, x.p[0]) ? 0 : bord(l.p, x.p[0]), a: aire(x.p[0]) })).filter(o => o.d <= PRES && o.a <= GRAND && o.a > 15).sort((a, b) => a.d - b.d || b.a - a.a);
-    if (!C.length) continue; const o = C[0].x;
-    // tout le bâtiment : ses morceaux coupés par le découpage de la carte (même identifiant) et ses parties (coupole, tours…)
-    const T = B.filter(x => !x.cache && (x === o || (o.id != null && x.id === o.id) || dedans(centre(x.p[0]), o.p[0])));
-    if (!T.length) T.push(o); const vu = new Set();
-    FORMES[l.id] = T.filter(x => { const k = JSON.stringify(x.p[0][0]) + x.h + x.p[0].length; return !vu.has(k) && vu.add(k); }).map(x => ({ p: x.p.map(r => r.map(q => [+q[0].toFixed(6), +q[1].toFixed(6)])), h: x.h, b: x.b }));
-  }
-  ranger('labo-formes-1', FORMES); peindre();
+const PRES = { hotel: 8, resto: 8, visite: 18 }, GRAND = { hotel: 6000, resto: 6000, visite: 60000 };   // trop loin ou trop grand : on garde le point plutôt que de colorier le mauvais bâtiment
+const FORMES = lire('labo-formes-3') || {};   // forme gardée sur le téléphone : ensuite, plus besoin du réseau
+// Le plan affiché regroupe des immeubles voisins en un seul bloc : la vraie forme de chaque bâtiment vient d’OpenStreetMap (Overpass), une seule fois.
+const eg = (p, q) => p[0] === q[0] && p[1] === q[1];
+const anneaux = W => { const L = W.map(w => w.slice()), O = []; while (L.length) { let a = L.shift(), ok = true; while (ok && !eg(a[0], a[a.length - 1])) { ok = false; for (let i = 0; i < L.length; i++) { const b = L[i], f = a[a.length - 1]; if (eg(b[0], f) || eg(b[b.length - 1], f)) { a = a.concat((eg(b[0], f) ? b : b.slice().reverse()).slice(1)); L.splice(i, 1); ok = true; break; } } } if (a.length > 3 && eg(a[0], a[a.length - 1])) O.push(a); } return O; };
+const haut = t => { const n = v => { const x = parseFloat(String(v || '').replace(',', '.')); return x > 0 && x < 900 ? x : 0; }; return [n(t.height) || n(t['building:levels']) * 3.3, n(t.min_height) || n(t['building:min_level']) * 3.3]; };
+let demande = null, tent = 0;
+function cherche() { if (demande || tent > 2 || map.getZoom() < 14 || LIEUX.every(l => FORMES[l.id])) return; tent++; demande = chercheOSM().catch(() => { if (tent > 2) toast('Formes des bâtiments indisponibles : les points restent.'); }).finally(() => { demande = null; if (tent < 3 && LIEUX.some(l => !FORMES[l.id])) setTimeout(cherche, 6000); }); }
+async function chercheOSM() {
+  const L = LIEUX.filter(l => !FORMES[l.id]), boite = l => { const m = l.type === 'visite' ? 130 : 40, a = m / M, o = m / M / Math.cos(l.p[1] * rad); return [l.p[1] - a, l.p[0] - o, l.p[1] + a, l.p[0] + o].map(x => x.toFixed(6)).join(','); };
+  const q = '[out:json][timeout:25];(' + L.map(l => `way["building"](${boite(l)});relation["building"](${boite(l)});` + (l.type === 'visite' ? `way["building:part"](${boite(l)});` : '')).join('') + ');out tags geom;';
+  const une = u => fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: AbortSignal.timeout(30000) }).then(x => { if (!x.ok) throw new Error('osm'); return x.json(); }).then(j => { if (!j.elements || !j.elements.length) throw new Error('vide'); return j; });
+  const j = await Promise.any(['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'].map(une)), B = [], P = [], pt = g => (g || []).filter(Boolean).map(x => [x.lon, x.lat]);
+  for (const e of j.elements) { const t = e.tags || {}, [h, b] = haut(t); let polys = [];
+    if (e.type === 'way') { const a = pt(e.geometry); if (a.length > 3 && eg(a[0], a[a.length - 1])) polys = [[a]]; } else { const de = role => anneaux((e.members || []).filter(m => m.type === 'way' && (m.role || 'outer') === role && m.geometry).map(m => pt(m.geometry))), trous = de('inner'); polys = de('outer').map(o => [o, ...trous.filter(i => dedans(i[0], o))]); }
+    for (const p of polys) (t['building:part'] && !t.building ? P : B).push({ p, h, b }); }
+  for (const l of L) { const C = B.map(x => ({ x, d: dedans(l.p, x.p[0]) ? 0 : bord(l.p, x.p[0]), a: aire(x.p[0]) })).filter(o => o.d <= PRES[l.type] && o.a <= GRAND[l.type] && o.a > 15).sort((a, b) => a.d - b.d || a.a - b.a);
+    if (!C.length) { FORMES[l.id] = []; continue; } const o = C[0].x, defaut = o.h || 14, parts = P.filter(x => dedans(centre(x.p[0]), o.p[0])), somme = parts.reduce((s, x) => s + aire(x.p[0]), 0);
+    const T = [...(somme > aire(o.p[0]) * .6 ? [] : [o]), ...parts], arr = r => r.map(q => [+q[0].toFixed(6), +q[1].toFixed(6)]); FORMES[l.id] = T.map(x => ({ p: x.p.map(arr), h: x.h || defaut, b: x.b && x.b < (x.h || defaut) ? x.b : 0 })); }
+  ranger('labo-formes-3', FORMES); peindre();
 }
 function peindre() {
   const F = []; for (const l of LIEUX) for (const x of FORMES[l.id] || []) {
@@ -127,10 +136,11 @@ function peindre() {
   for (const l of LIEUX) l.el.style.setProperty('--c', couleur(l)); places();
 }
 // l’icône se pose sur le toit
-function places() { const z = map.getZoom(), mpp = 40075016 * Math.cos(map.getCenter().lat * Math.PI / 180) / (512 * 2 ** z), k = Math.max(0, Math.min(1, (z - 14) / 1.2));
-  for (const l of LIEUX) { l.el.style.visibility = z < 10 || (OBJ.marcheur.vu && metres(OBJ.marcheur.p, l.p) < 45) ? 'hidden' : ''; const h = FORMES[l.id] ? (l.type === 'resto' ? 3.5 : Math.max(...FORMES[l.id].map(x => x.h))) : 0; l.mk.setOffset([0, -h * k / mpp * Math.sin(map.getPitch() * Math.PI / 180) - (h ? 14 : 0)]); } }
+const forme = l => FORMES[l.id] && FORMES[l.id].length;
+function places() { const z = map.getZoom(), mpp = 40075016 * Math.cos(map.getCenter().lat * Math.PI / 180) / (512 * 2 ** z), k = Math.max(0, Math.min(1, (z - 14) / .7));
+  for (const l of LIEUX) { l.el.style.visibility = z < 10 || (OBJ.marcheur.vu && metres(OBJ.marcheur.p, l.p) < 45) ? 'hidden' : ''; const h = forme(l) ? (l.type === 'resto' ? 3.5 : Math.max(...FORMES[l.id].map(x => x.h))) : 0; l.mk.setOffset([0, -h * k / mpp * Math.sin(map.getPitch() * Math.PI / 180) - (h ? 14 : 0)]); } }
 function fiche(l) { const e = $('fiche'), v = vus.has(l.id);
-  e.innerHTML = `<button class="x" type="button" aria-label="Fermer">✕</button><h2>${TYPES[l.type][1]} ${esc(l.nom)}</h2><p>${TYPES[l.type][2]}${v ? ' · déjà vue' : ''}${FORMES[l.id] ? '' : ' · pas de bâtiment trouvé à cet endroit, le point reste'}</p>` + (l.type === 'visite' ? `<button class="act" type="button">${v ? 'Remettre à voir' : 'Marquer comme vue'}</button>` : '');
+  e.innerHTML = `<button class="x" type="button" aria-label="Fermer">✕</button><h2>${TYPES[l.type][1]} ${esc(l.nom)}</h2><p>${TYPES[l.type][2]}${v ? ' · déjà vue' : ''}${FORMES[l.id] && !forme(l) ? ' · pas de bâtiment à cet endroit, le point reste' : ''}</p>` + (l.type === 'visite' ? `<button class="act" type="button">${v ? 'Remettre à voir' : 'Marquer comme vue'}</button>` : '');
   e.hidden = false; e.querySelector('.x').onclick = () => e.hidden = true; const a = e.querySelector('.act'); if (a) a.onclick = () => { v ? vus.delete(l.id) : vus.add(l.id); ranger('labo-vus', [...vus]); peindre(); e.hidden = true; }; }
 
 /* ───────── Objets 3D ───────── */
@@ -138,14 +148,6 @@ const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o });
 const piece = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
 const scene = o => { const s = new THREE.Scene(); s.add(new THREE.HemisphereLight(0xffffff, 0x8899bb, 2.2)); const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(-40, 90, 60); s.add(d, o); return s; };
 // Les modèles regardent vers −Z (le nord), Y vers le haut, et tiennent dans une taille de 1
-function avion() { const g = new THREE.Group(), blanc = mat('#ffffff'), bleu = mat('#2563eb'), gris = mat('#9aa7bd');
-  const c = piece(new THREE.CapsuleGeometry(.065, .72, 6, 14), blanc); c.rotation.x = Math.PI / 2; g.add(c);
-  const plaque = (pts, m, ep) => new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p => new THREE.Vector2(...p))), { depth: ep, bevelEnabled: false }), m);
-  const ailes = plaque([[0, -.14], [.5, .13], [.5, .2], [0, .1], [-.5, .2], [-.5, .13]], blanc, .016); ailes.rotation.x = Math.PI / 2; ailes.position.y = -.015; g.add(ailes);
-  const q = plaque([[0, .3], [.18, .4], [.18, .45], [0, .42], [-.18, .45], [-.18, .4]], bleu, .012); q.rotation.x = Math.PI / 2; q.position.y = .02; g.add(q);
-  const d = plaque([[-.27, .04], [-.4, .24], [-.46, .24], [-.43, .04]], bleu, .016); d.rotation.y = Math.PI / 2; d.position.x = -.008; g.add(d);
-  for (const s of [-1, 1]) { const r = piece(new THREE.CylinderGeometry(.034, .028, .13, 12), gris, s * .19, -.05, -.02); r.rotation.x = Math.PI / 2; g.add(r); }
-  g.add(piece(new THREE.BoxGeometry(.08, .025, .05), mat('#0b1a33'), 0, .04, -.375)); return g; }
 function marcheur(haut = '#f97316') { const g = new THREE.Group(), peau = mat('#e8b48c'), jean = mat('#27406e'), t = mat(haut), noir = mat('#2a1c14');
   const membre = (r, l, m, x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); p.add(piece(new THREE.CapsuleGeometry(r, l, 4, 10), m, 0, -(l / 2 + r * .6), 0)); g.add(p); return p; };
   const jG = membre(.055, .3, jean, -.065, .45), jD = membre(.055, .3, jean, .065, .45), bG = membre(.038, .24, t, -.165, .74), bD = membre(.038, .24, t, .165, .74);
@@ -153,22 +155,26 @@ function marcheur(haut = '#f97316') { const g = new THREE.Group(), peau = mat('#
   g.add(piece(new THREE.CapsuleGeometry(.115, .19, 6, 14), t, 0, .6, 0), piece(new THREE.SphereGeometry(.105, 18, 14), peau, 0, .89, 0));
   g.add(piece(new THREE.SphereGeometry(.112, 18, 10, 0, Math.PI * 2, 0, Math.PI * .5), noir, 0, .9, .012), piece(new THREE.BoxGeometry(.2, .25, .1), mat('#16a34a'), 0, .62, .15));
   g.userData.pas = a => { const s = Math.sin(a) * .65; jG.rotation.x = s; jD.rotation.x = -s; bG.rotation.x = -s * .8; bD.rotation.x = s * .8; g.position.y = Math.abs(Math.cos(a)) * .02; }; return g; }
-const OBJ = { avion: { o: avion(), px: 92 }, marcheur: { o: marcheur(), px: 74 } };
+const OBJ = { ombre: { o: ombre(), px: 185 }, avion: { o: avion(), px: 185 }, marcheur: { o: marcheur(), px: 74 } };
 for (const k in OBJ) Object.assign(OBJ[k], { s: scene(OBJ[k].o), vu: false, p: [0, 0], alt: 0, cap: 0, tangage: 0, roulis: 0 });
 const couche3d = { id: 'objets', type: 'custom', renderingMode: '3d',
-  onAdd(m, gl) { this.cam = new THREE.Camera(); this.r = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true }); this.r.autoClear = false; },
+  onAdd(m, gl) { this.cam = new THREE.Camera(); this.r = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true }); this.r.autoClear = false; const S = OBJ.avion.s; S.environment = reflets(this.r); S.environmentIntensity = .42; for (const c of S.children) if (c.isLight) c.intensity *= c.isHemisphereLight ? .08 : .62; this.r.resetState(); },
   render(gl, a) {
     const pp = new THREE.Matrix4().fromArray(a.defaultProjectionData.mainMatrix), z = map.getZoom();
     for (const k in OBJ) { const x = OBJ[k]; if (!x.vu) continue;
       const t = x.px * 40075016 * Math.cos(x.p[1] * Math.PI / 180) / (512 * 2 ** z);   // toujours la même taille à l’écran
       x.o.rotation.set(x.tangage, -x.cap * Math.PI / 180, x.roulis, 'YXZ');
-      this.cam.projectionMatrix = pp.clone().multiply(new THREE.Matrix4().fromArray(map.transform.getMatrixForModel(x.p, x.alt))).scale(new THREE.Vector3(t, t, t));
-      this.cam.projectionMatrixInverse.copy(this.cam.projectionMatrix).invert(); this.r.resetState(); gl.clear(gl.DEPTH_BUFFER_BIT); if (cache(x.p)) continue; this.r.render(x.s, this.cam); }
+      if (cache(x.p)) continue;
+      const mvp = pp.clone().multiply(new THREE.Matrix4().fromArray(map.transform.getMatrixForModel(x.p, x.alt))).scale(new THREE.Vector3(t, t, t)), inv = mvp.clone().invert(), c = this.cam;
+      // vraie direction du regard, pour que la lumière et les reflets du modèle soient justes
+      const p0 = new THREE.Vector3(0, 0, -1).applyMatrix4(inv), p1 = new THREE.Vector3(0, 0, 1).applyMatrix4(inv); c.matrixAutoUpdate = c.matrixWorldAutoUpdate = false;
+      c.matrixWorld.lookAt(p0, p1, new THREE.Vector3(0, 1, 0)); c.matrixWorldInverse.copy(c.matrixWorld).invert(); c.projectionMatrix = mvp.multiply(c.matrixWorld); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+      this.r.resetState(); gl.clear(gl.DEPTH_BUFFER_BIT); this.r.render(x.s, c); }
   } };
 const cache = p => map.getZoom() < 6 && map.transform.isLocationOccluded && map.transform.isLocationOccluded(new maplibregl.LngLat(p[0], p[1]));
 
 /* ───────── Animations ───────── */
-let tour = 0; const stop = () => { tour++; map.stop(); $('fiche').hidden = true; for (const k in OBJ) OBJ[k].vu = false; map.getSource('vol') && map.getSource('vol').setData(vide); map.triggerRepaint(); };
+const T4 = Math.PI * 4; let tour = 0; const stop = () => { tour++; map.stop(); $('fiche').hidden = true; for (const k in OBJ) OBJ[k].vu = false; map.getSource('vol') && map.getSource('vol').setData(vide); map.triggerRepaint(); };
 const actif = b => document.querySelectorAll('#bas button').forEach(x => x.classList.toggle('on', x.id === b));
 const anime = (ms, f, t) => new Promise(ok => { const d = performance.now(); const pas = n => { if (t !== tour) return ok(false); const k = Math.min(1, Math.max(0, (n - d) / ms)); f(k); k < 1 ? requestAnimationFrame(pas) : ok(true); }; requestAnimationFrame(pas); });
 const vole = (o, t) => new Promise(ok => { map.flyTo(o); map.once('moveend', () => ok(t === tour)); });
@@ -177,13 +183,15 @@ const ecart = (a, b) => ((b - a + 540) % 360) - 180;
 function arc(a, b) { const v = p => [Math.cos(p[1] * rad) * Math.cos(p[0] * rad), Math.cos(p[1] * rad) * Math.sin(p[0] * rad), Math.sin(p[1] * rad)], A = v(a), B = v(b), w = Math.acos(A[0] * B[0] + A[1] * B[1] + A[2] * B[2]);
   return t => { const i = Math.sin((1 - t) * w) / Math.sin(w), j = Math.sin(t * w) / Math.sin(w), c = A.map((x, n) => x * i + B[n] * j); return [Math.atan2(c[1], c[0]) / rad, Math.atan2(c[2], Math.hypot(c[0], c[1])) / rad]; }; }
 
-async function vol() { stop(); const t = tour; actif('b-vol'); mesure();
-  const a = [2.5479, 49.0097], b = [12.2389, 41.8003], f = arc(a, b), x = OBJ.avion; Object.assign(x, { p: a, alt: 0, cap: cap(a, f(.02)), tangage: 0, roulis: 0 });
-  if (!await vole({ center: a, zoom: 5.2, pitch: 45, bearing: 0, duration: 2200 }, t)) return; x.vu = true;
-  const fait = [a]; if (!await anime(11000, k => { const e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2; x.p = f(e); const c = e < .995 ? cap(x.p, f(e + .005)) : x.cap; x.roulis = Math.sin(k * Math.PI * 2) * -.12; x.cap = c; x.alt = Math.sin(e * Math.PI) ** .7 * 60000; x.tangage = Math.cos(e * Math.PI) * .22 * Math.min(1, k * 8, (1 - k) * 8);
-    fait.push(x.p); map.getSource('vol').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: fait } }); map.jumpTo({ center: x.p, zoom: 5.2 - Math.sin(k * Math.PI) * .5, bearing: 25 * Math.sin(k * Math.PI) }); }, t)) return;
-  finMesure('Avion'); toast('Arrivé à Rome. Touche « Balade » pour marcher.'); }
-
+async function vol() { stop(); const t = tour; actif('b-vol');
+  const a = [2.5479, 49.0097], b = [12.2389, 41.8003], f = arc(a, b), x = OBJ.avion, o = OBJ.ombre, c0 = cap(a, f(.02)); Object.assign(x, { p: a, alt: 0, cap: c0, tangage: 0, roulis: 0 }); Object.assign(o, { p: a, cap: c0 });
+  map.getSource('vol').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: Array.from({ length: 81 }, (_, i) => f(i / 80)) } });
+  if (!await vole({ center: a, zoom: 8.6, pitch: 62, bearing: c0 - 50, duration: 3000 }, t)) return; x.vu = o.vu = true; mesure();
+  const pente = k => Math.max(0, Math.min(1, k)), doux = k => k * k * (3 - 2 * k);
+  if (!await anime(17000, k => { const e = doux(doux(k)) * .5 + doux(k) * .5, n = performance.now(), h = doux(pente(k / .3)) * doux(pente((1 - k) / .3)), z = 8.6 - 2.9 * doux(pente(k / .38)) * doux(pente((1 - k) / .38));
+    x.p = o.p = f(e); x.cap = o.cap = e < .995 ? cap(x.p, f(e + .005)) : x.cap; x.roulis = Math.sin(k * T4) * .16 * h; x.tangage = .2 * (doux(pente(k / .12)) * doux(pente((.34 - k) / .14)) - .55 * doux(pente((k - .66) / .14)) * doux(pente((1 - k) / .1)));
+    map.jumpTo({ center: x.p, zoom: z, pitch: 62 - 6 * h, bearing: c0 - 50 + 95 * doux(k) }); x.alt = h * 62 * 40075016 * Math.cos(x.p[1] * rad) / (512 * 2 ** z); o.o.userData.m.opacity = 1 - .45 * h; x.o.userData.anime(n, h); }, t)) return;
+  finMesure('Avion'); }
 async function rome() { stop(); const t = tour; actif('b-rome'); if (!await vole({ center: [12.4786, 41.8984], zoom: innerWidth < 600 ? 15.25 : 16, pitch: 52, bearing: 48, duration: 4000 }, t)) return; toast('Touche un bâtiment colorié.'); }
 
 async function chemin() { const c = lire('labo-chemin-1'); if (c) return c;
@@ -216,5 +224,5 @@ map.on('error', e => { if (e.sourceId === 'sat' && sat && ++ratés === 4) { fond
 map.on('dragstart', () => { if ($('b-vol').classList.contains('on') || $('b-marche').classList.contains('on')) { tour++; actif(''); } });   // on reprend la main en touchant la carte
 var pret = new Promise(ok => map.on('load', ok));
 map.on('load', () => { map.addLayer(couche3d); for (const l of LIEUX) { l.el = document.createElement('div'); l.el.className = 'pin'; l.el.innerHTML = `<i>${TYPES[l.type][1]}</i>`; l.el.setAttribute('aria-label', l.nom); l.el.onclick = e => { e.stopPropagation(); fiche(l); }; l.mk = new maplibregl.Marker({ element: l.el }).setLngLat(l.p).addTo(map); }
-  peindre(); actif('b-globe'); map.on('move', places); map.on('idle', cherche); map.on('click', 'bat', e => { const l = LIEUX.find(y => y.id === e.features[0].properties.id); if (l) fiche(l); }); });
+  peindre(); actif('b-globe'); setTimeout(() => { const e = document.querySelector('.maplibregl-ctrl-attrib'); if (e) { e.classList.remove('maplibregl-compact-show'); e.removeAttribute('open'); } }, 5000); map.on('move', places); map.on('moveend', cherche); map.on('click', 'bat', e => { const l = LIEUX.find(y => y.id === e.features[0].properties.id); if (l) fiche(l); }); });
 Object.assign(window, { LABO: { OBJ, FORMES, LIEUX, vus, cherche } });

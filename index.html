@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#081226">
 <title>Labo du globe</title>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <div id="carte"></div>
@@ -15,19 +15,20 @@
   <div id="cherche"><input id="q" type="search" placeholder="Chercher une ville" autocomplete="off" aria-label="Chercher une ville"><div id="res"></div></div>
   <button id="b-fond" type="button">Satellite</button>
 </div>
+<div id="villes" hidden></div>
 <div id="cote"><button id="b-leg" type="button" aria-expanded="false" aria-controls="leg">Légende</button><button id="b-tp" type="button">Transports</button><button id="b-dl" type="button">Hors ligne</button><div id="leg" hidden></div></div>
 <div id="modes" hidden></div>
 <div id="fps" aria-hidden="true"></div>
 <div id="bas">
   <button id="b-globe" type="button"><span>🌍</span>Globe</button>
-  <button id="b-vol" type="button"><span>✈️</span>Vol</button>
-  <button id="b-rome" type="button"><span>🏛️</span>Bâtiments</button>
-  <button id="b-marche" type="button"><span>🚶</span>Balade</button>
-  <button id="b-trajets" type="button"><span>🚆</span>Trajets</button>
+  <button id="b-rome" type="button"><span>🗺️</span>Préparer</button>
+  <button id="b-simu" type="button"><span>▶️</span>Simuler</button>
+  <button id="b-live" type="button"><span>📍</span>En direct</button>
+  <button id="b-trajets" type="button"><span>🧪</span>Essais</button>
 </div>
 <div id="fiche" hidden></div>
 <div id="toast" role="status"></div>
 <script src="vendor/maplibre-gl.js"></script>
-<script type="module" src="labo.js?v=10"></script>
+<script type="module" src="labo.js?v=11"></script>
 </body>
 </html>

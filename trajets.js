@@ -1,8 +1,5 @@
 // Trajets : vrais tracés (routes, rails, lignes) et vrais véhicules.
 // Véhicules : 3D-Modelle von Michael van Bonn, 3dcity.live, CC BY 4.0 (couleurs changées, fichiers allégés).
-import * as THREE from './vendor/three.module.min.js';
-import { GLTFLoader } from './vendor/GLTFLoader.js';
-
 // ppm = taille à l’écran (points par mètre) ; rame = voitures dans l’ordre [modèle, longueur, retournée]
 export const VEH = {
   voiture: { ic: '🚗', nom: 'Voiture', ppm: 24, rame: [['voiture', 4.6]], c: { paint: '#1d4ed8' } },
@@ -42,10 +39,3 @@ export async function trace(t, depart) { const p = depart || t.p; let L = null;
   try { L = await (t.ligne ? ligne(t) : t.rail ? rail(p) : route(p)); } catch (e) { if (t.ligne && t.v === 'bus') try { L = await route(p); } catch (e2) {} }
   if (L && L.length > 2 && long(L) < metres(p[0], p[p.length - 1]) * 4) return { L: L.map(q => [+q[0].toFixed(5), +q[1].toFixed(5)]).filter((q, i, A) => !i || q[0] !== A[i - 1][0] || q[1] !== A[i - 1][1]) }; return { L: t.secours || p, simple: 1 }; }
 
-/* ───────── modèles ───────── */
-const cache = {}, charge = n => cache[n] || (cache[n] = new GLTFLoader().loadAsync(`data/vehicules/${n}.glb`).then(g => g.scene).catch(e => { delete cache[n]; throw e; }));
-let tache; const ombre = (l, w) => { if (!tache) { const c = document.createElement('canvas'); c.width = 128; c.height = 64; const x = c.getContext('2d'); x.shadowColor = 'rgba(0,0,0,.75)'; x.shadowBlur = 9; x.shadowOffsetX = 500; x.fillRect(-486, 14, 100, 36); tache = new THREE.CanvasTexture(c); }
-  const o = new THREE.Mesh(new THREE.PlaneGeometry(l * 1.28, w * 1.78), new THREE.MeshBasicMaterial({ map: tache, transparent: true, depthWrite: false })); o.rotation.set(-Math.PI / 2, 0, Math.PI / 2); return o; };
-export async function rame(v) { const V = VEH[v]; return Promise.all(V.rame.map(async ([n, l, inv]) => { const s = (await charge(n)).clone(true), g = new THREE.Group(); s.rotation.y = inv ? -Math.PI / 2 : Math.PI / 2;
-    s.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; o.material = o.material.clone(); const m = o.material, c = V.c[m.name]; if (c) m.color.set(c); m.metalness = /rim|steel|chrome/.test(m.name) ? .6 : 0; m.roughness = /glass|gloss|screen/.test(m.name) ? .28 : /paint|lower|upper|front|band/.test(m.name) ? .35 : .7; });
-    g.add(ombre(l, 2.8), s); return { g, l }; })); }

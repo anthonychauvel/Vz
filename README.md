@@ -11,3 +11,4 @@ Cloudflare Pages : aucun framework, aucune commande de build, dossier de sortie 
 - Véhicules : Michael van Bonn, [3dcity.live](https://3dcity.live), CC BY 4.0 (couleurs changées, fichiers allégés)
 - Hors ligne : `sw.js` et `hors-ligne.js`. L’utilisateur télécharge seulement les villes de son voyage (OpenFreeMap : 3 000 morceaux, 50 Mo, 4 demandes à la fois au plus)
 - Transports publics : `transports.js`, une petite base par ville (tracés et arrêts d’OpenStreetMap, ODbL), sans horaires
+- Simulation : `simu.js` (choix jour par jour), `voyage.js` (lecture de l’export Vezoria sur le téléphone), `moteur3d.js` (toute la 3D, chargée seulement ici). `live.js` : voyageurs en images. Personnages : Quaternius (CC0). Aéroports : OurAirports (domaine public)

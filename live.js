@@ -1,6 +1,6 @@
 // Carte en direct : les voyageurs sont de simples images (6 Ko chacune), sans aucune 3D. Et les lignes de transport autour de toi, en calque.
 import { metres } from './trajets.js?v=5';
-const ECART = 40;   // points à l’écran entre deux personnes
+const ECART = 62;   // points à l’écran entre deux personnes
 export function gens(map) { let G = [], raf = 0;
   const pose = () => { const P = G.map(g => map.project(g.p)), vus = new Set();   // ceux qui se touchent forment un groupe ; dans un groupe, chacun a sa place, toujours dans le même ordre
     G.forEach((g, i) => { if (vus.has(i)) return; const K = [i]; vus.add(i); for (let a = 0; a < K.length; a++) G.forEach((_, j) => { if (!vus.has(j) && Math.hypot(P[j].x - P[K[a]].x, (P[j].y - P[K[a]].y) * 1.4) < ECART) { vus.add(j); K.push(j); } }); K.sort((a, b) => a - b); const cx = K.reduce((s, k) => s + P[k].x, 0) / K.length, cy = K.reduce((s, k) => s + P[k].y, 0) / K.length; K.forEach((k, n) => { G[k].but = K.length > 1 ? [cx + (n - (K.length - 1) / 2) * ECART - P[k].x, cy - P[k].y] : [0, 0]; }); });

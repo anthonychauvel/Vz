@@ -25,7 +25,7 @@ button{cursor:pointer;touch-action:manipulation}
 .pin i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 2px 6px #0007;font-style:normal;font-size:15px}
 .maplibregl-ctrl-bottom-right{bottom:calc(env(safe-area-inset-bottom) + 86px)}
 #cote{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 64px);right:12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-#b-leg,#b-dl,#b-tp{min-height:44px;padding:0 14px;border:0;border-radius:14px;background:#14213d;color:#fff;box-shadow:0 2px 12px #0005}
+#b-leg,#b-dl,#b-tp,#b-opt{min-height:44px;padding:0 14px;border:0;border-radius:14px;background:#14213d;color:#fff;box-shadow:0 2px 12px #0005}
 #leg{width:min(270px,calc(100vw - 24px));padding:6px;background:#fff;border-radius:16px;box-shadow:0 4px 20px #0006}
 #leg button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 8px;border:0;background:none;color:inherit;text-align:left}
 #leg span{flex:1}#leg em{font-style:normal}#leg [aria-pressed=false] span,#leg [aria-pressed=false] b{opacity:.55;text-decoration:line-through}
@@ -62,3 +62,5 @@ button{cursor:pointer;touch-action:manipulation}
 .fichier{display:grid;place-items:center;text-align:center;cursor:pointer;margin-top:8px}.fichier input{position:absolute;width:1px;height:1px;opacity:0}.st{padding:1px 7px;border-radius:7px;background:var(--c);color:#14213d;font-weight:600}
 #fiche.bas{max-height:36vh}
 .simu #cote,.simu #haut,.simu #villes{display:none}.simu #fps{margin-top:-52px}
+#b-opt{width:46px;padding:0;font-size:20px}body:not(.opt) #b-leg,body:not(.opt) #b-tp,body:not(.opt) #b-dl{display:none}
+.lg{line-height:1.35;margin:2px 0}.grp{display:block;line-height:2}

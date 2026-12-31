@@ -7,6 +7,7 @@ export const VEH = {
   bus: { ic: '🚌', nom: 'Bus', ppm: 13, ex: 1.4, mini: 36, rame: [['bus', 12.2]], c: { paint: '#1d4ed8', band: '#f8fafc' } },
   tram: { ic: '🚋', nom: 'Tram', ppm: 9, ex: 1.3, mini: 48, rame: [['tram-tete', 10.3], ['tram-milieu', 10.3], ['tram-tete', 10.3, 1]], c: { lower: '#0d9488' } },
   metro: { ic: '🚇', nom: 'Métro', ppm: 3.7, ex: 1.2, mini: 66, sous: 1, rame: [['train-tete', 27], ['train-milieu', 27], ['train-tete', 27, 1]], c: { front: '#6d28d9', stripe: '#6d28d9', paint: '#e8ebf0' } },
+  bateau: { ic: '⛴️', nom: 'Bateau', ppm: 9, ex: 1.5, mini: 46, rame: [['bateau', 24]], c: {} },
   train: { ic: '🚆', nom: 'Train', ppm: 3.7, ex: 1.2, mini: 84, rail: 1, rame: [['train-tete', 27], ['train-milieu', 27], ['train-milieu', 27], ['train-tete', 27, 1]], c: { front: '#1e3a8a', stripe: '#f97316', paint: '#f1f4f8' } }
 };
 // statut : mêmes couleurs que Vezoria (à réserver, réservé, payé)
@@ -15,6 +16,7 @@ export const TRAJETS = [
   { id: 'bus', v: 'bus', nom: 'Ligne 64 · Termini → Saint-Pierre', p: [[12.5010, 41.9012], [12.4600, 41.8995]], s: 'paid', ligne: ['bus', '^64$'] },
   { id: 'metro', v: 'metro', nom: 'Ligne A · Termini → Ottaviano', p: [[12.5013, 41.9010], [12.4587, 41.9094]], s: 'paid', ligne: ['subway', '^(M?A|MEA)$'], secours: [[12.5013, 41.9010], [12.4953, 41.9027], [12.4886, 41.9037], [12.4830, 41.9071], [12.4763, 41.9114], [12.4669, 41.9119], [12.4587, 41.9094]] },
   { id: 'tram', v: 'tram', nom: 'Ligne 8 · Venezia → Trastevere', p: [[12.4806, 41.8953], [12.4664, 41.8725]], s: 'booked', ligne: ['tram', '^8$'], secours: [[12.4806, 41.8953], [12.4757, 41.8938], [12.4720, 41.8899], [12.4690, 41.8850], [12.4668, 41.8790], [12.4664, 41.8725]] },
+  { id: 'bateau', v: 'bateau', nom: 'La Valette → Les Trois Cités', p: [[14.5132, 35.8950], [14.5203, 35.8842]], s: 'todo' },
   { id: 'voiture', v: 'voiture', nom: 'Rome → Tivoli', p: [[12.5010, 41.9012], [12.7985, 41.9631]], s: 'todo' },
   { id: 'train', v: 'train', nom: 'Rome → Florence', p: [[12.5020, 41.9009], [11.2479, 43.7764]], s: 'booked', rail: 1 }
 ];
@@ -34,8 +36,13 @@ async function ligne(t) { const [a, b] = t.p, x = t.p.map(p => p[0]), y = t.p.ma
   if (!best) throw new Error('ligne'); return best.c; }
 const route = async p => (await json(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${p.map(q => q.join(',')).join(';')}?overview=full&geometries=geojson`)).routes[0].geometry.coordinates;
 const rail = async p => (await json('https://brouter.de/brouter?lonlats=' + p.map(q => q.join(',')).join('|') + '&profile=rail&alternativeidx=0&format=geojson', {}, 40000)).features[0].geometry.coordinates.map(q => [q[0], q[1]]);
+// à pied, avec les traversées en bateau repérées : { L, m, S: [{ b: 1 si bateau, L, m, nom }] }. Un bateau n’est jamais une marche.
+export async function pietons(p, ms = 9000) { const j = await json('https://routing.openstreetmap.de/routed-foot/route/v1/foot/' + p.map(q => q.map(x => x.toFixed(5)).join(',')).join(';') + '?overview=false&steps=true&geometries=geojson', {}, ms), S = [];
+  for (const l of j.routes[0].legs) for (const e of l.steps) { const g = e.geometry.coordinates, b = e.mode === 'ferry' ? 1 : 0; let d = S[S.length - 1]; if (!d || d.b !== b) S.push(d = { b, L: g.slice(0, 1), m: 0, nom: '' }); d.L.push(...g.slice(d.L.length > 1 || d.L[0] === g[0] ? 1 : 0)); d.m += e.distance; if (b && e.name && !d.nom) d.nom = e.name; }
+  const T = S.filter(d => d.L.length > 1 && d.m > 1); for (const d of T) d.m = Math.round(d.m); if (!T.length) throw new Error('vide'); return { L: T.flatMap(d => d.L), m: T.reduce((s, d) => s + d.m, 0), S: T }; }
+const bac = async p => { const B = (await pietons(p, 25000)).S.filter(d => d.b).sort((a, b) => b.m - a.m)[0]; if (!B) throw new Error('bateau'); return B.L; };
 // renvoie { L, simple } ; simple = vrai tracé introuvable, on dessine une ligne simplifiée (et on le dit)
 export async function trace(t, depart) { const p = depart || t.p; let L = null;
-  try { L = await (t.ligne ? ligne(t) : t.rail ? rail(p) : route(p)); } catch (e) { if (t.ligne && t.v === 'bus') try { L = await route(p); } catch (e2) {} }
-  if (L && L.length > 2 && long(L) < metres(p[0], p[p.length - 1]) * 4) return { L: L.map(q => [+q[0].toFixed(5), +q[1].toFixed(5)]).filter((q, i, A) => !i || q[0] !== A[i - 1][0] || q[1] !== A[i - 1][1]) }; return { L: t.secours || p, simple: 1 }; }
+  try { L = await (t.ligne ? ligne(t) : t.rail ? rail(p) : t.v === 'bateau' ? bac(p) : route(p)); } catch (e) { if (t.ligne && t.v === 'bus') try { L = await route(p); } catch (e2) {} }
+  if (L && L.length > (t.v === 'bateau' ? 1 : 2) && long(L) < metres(p[0], p[p.length - 1]) * 4) return { L: L.map(q => [+q[0].toFixed(5), +q[1].toFixed(5)]).filter((q, i, A) => !i || q[0] !== A[i - 1][0] || q[1] !== A[i - 1][1]) }; return { L: t.secours || p, simple: 1 }; }
 

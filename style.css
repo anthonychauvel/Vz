@@ -70,3 +70,12 @@ button{cursor:pointer;touch-action:manipulation}
 .hor{float:right;margin:2px 34px 0 8px;font-weight:700;font-variant-numeric:tabular-nums;color:#1d4ed8;font-size:16px}
 .fil{margin:0 0 12px;padding:0;list-style:none;font-size:14px}.fil li{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid #e6ebf4}.fil b{min-width:62px;font-variant-numeric:tabular-nums}.fil span{flex:1}.fil small{color:#55607a}
 .simu #fiche{max-height:62vh}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#fiche .duo .act{margin:0;font-size:15px;padding:0 8px}
+.ruban{display:flex;gap:1px;height:16px;margin:6px 0;border-radius:8px;overflow:hidden;background:#e6ebf4}.ruban i,.leg i{background:#dbe2ee}.ruban .v,.leg .v{background:#22c55e}.ruban .t,.leg .t{background:#94a3b8}.ruban .r,.leg .r{background:#f97316}
+#fiche .leg{margin:0 0 4px;font-size:13px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px}.leg i:first-child{margin-left:0}
+strong.vert{color:#15803d}strong.orange{color:#b45309}strong.rouge{color:#b91c1c}
+.ed li{flex-wrap:wrap;align-items:center;gap:0 8px;min-height:32px;padding:2px 0}.ed b{min-width:58px}.ed .t span,.ed .l span,.ed .f span{color:#55607a;font-size:13px}.ed small{display:block}.ed .nom{flex:1;min-width:0;min-height:48px;padding:4px 0;border:0;background:none;color:inherit;text-align:left;font-size:15px;font-weight:600}.ed .nom small{font-weight:400}.ed .r span{font-weight:600}.ed .r small{font-weight:400}
+.ed .non{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:#fdecec;color:#b91c1c;font-size:15px}.regl{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}.regl button{flex:1;min-height:44px;padding:0 10px;border:1.5px solid #b9c3d6;border-radius:12px;background:#fff;color:inherit;font-size:14px;white-space:nowrap}.regl button:disabled{opacity:.4}
+#fiche.calcul{opacity:.55;pointer-events:none}
+.simu #fiche.rec{max-height:52vh}

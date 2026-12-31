@@ -9,8 +9,8 @@ export const VEH = {
   taxi: { ic: '🚕', nom: 'Taxi', ppm: 24, rame: [['taxi', 4.6]], c: { paint: '#f5f7fa' } },
   bus: { ic: '🚌', nom: 'Bus', ppm: 13, rame: [['bus', 12.2]], c: { paint: '#1d4ed8', band: '#f8fafc' } },
   tram: { ic: '🚋', nom: 'Tram', ppm: 9, rame: [['tram-tete', 10.3], ['tram-milieu', 10.3], ['tram-tete', 10.3, 1]], c: { lower: '#0d9488' } },
-  metro: { ic: '🚇', nom: 'Métro', ppm: 4.4, sous: 1, rame: [['train-tete', 27], ['train-milieu', 27], ['train-tete', 27, 1]], c: { front: '#6d28d9', stripe: '#6d28d9', paint: '#e8ebf0' } },
-  train: { ic: '🚆', nom: 'Train', ppm: 4.4, rame: [['train-tete', 27], ['train-milieu', 27], ['train-milieu', 27], ['train-tete', 27, 1]], c: { front: '#1e3a8a', stripe: '#f97316', paint: '#f1f4f8' } }
+  metro: { ic: '🚇', nom: 'Métro', ppm: 3.7, sous: 1, rame: [['train-tete', 27], ['train-milieu', 27], ['train-tete', 27, 1]], c: { front: '#6d28d9', stripe: '#6d28d9', paint: '#e8ebf0' } },
+  train: { ic: '🚆', nom: 'Train', ppm: 3.7, rame: [['train-tete', 27], ['train-milieu', 27], ['train-milieu', 27], ['train-tete', 27, 1]], c: { front: '#1e3a8a', stripe: '#f97316', paint: '#f1f4f8' } }
 };
 // statut : mêmes couleurs que Vezoria (à réserver, réservé, payé)
 export const TRAJETS = [

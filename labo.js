@@ -3,7 +3,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { avion, ombre, reflets } from './avion.js?v=2';
 import { voyageur } from './perso.js?v=3';
 import { CREDIT, tuile, couvert } from './orthos.js?v=4';
-import { VEH, TRAJETS, trace, rame, overpass } from './trajets.js?v=1';
+import { VEH, TRAJETS, trace, rame, overpass } from './trajets.js?v=2';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -220,7 +220,9 @@ const couche3d = { id: 'objets', type: 'custom', renderingMode: '3d',
   render(gl, a) {
     const pp = new THREE.Matrix4().fromArray(a.defaultProjectionData.mainMatrix), z = map.getZoom();
     const prof = p => pp.clone().multiply(new THREE.Matrix4().fromArray(map.transform.getMatrixForModel(p, 0))).elements[15];   // le plus loin d’abord
+    let fait = false;   // les wagons d’une même rame partagent la profondeur : ils se cachent correctement entre eux
     for (const x of Object.values(OBJ).filter(x => x.vu).map(x => [prof(x.p), x]).sort((a, b) => b[0] - a[0]).map(a => a[1])) {
+      const wagon = x.l > 0;
       const t = x.px * 40075016 * Math.cos(x.p[1] * Math.PI / 180) / (512 * 2 ** z);   // toujours la même taille à l’écran
       x.o.rotation.set(x.tangage, -x.cap * Math.PI / 180, x.roulis, 'YXZ');
       if (cache(x.p)) continue;
@@ -228,7 +230,7 @@ const couche3d = { id: 'objets', type: 'custom', renderingMode: '3d',
       // vraie direction du regard, pour que la lumière et les reflets du modèle soient justes
       const p0 = new THREE.Vector3(0, 0, -1).applyMatrix4(inv), p1 = new THREE.Vector3(0, 0, 1).applyMatrix4(inv); c.matrixAutoUpdate = c.matrixWorldAutoUpdate = false;
       c.matrixWorld.lookAt(p0, p1, new THREE.Vector3(0, 1, 0)); c.matrixWorldInverse.copy(c.matrixWorld).invert(); c.projectionMatrix = mvp.multiply(c.matrixWorld); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
-      this.r.resetState(); gl.clear(gl.DEPTH_BUFFER_BIT); this.r.render(x.s, c); }
+      this.r.resetState(); if (!wagon || !fait) gl.clear(gl.DEPTH_BUFFER_BIT); fait = fait || wagon; this.r.render(x.s, c); }
   } };
 const cache = p => map.getZoom() < 6 && map.transform.isLocationOccluded && map.transform.isLocationOccluded(new maplibregl.LngLat(p[0], p[1]));
 
@@ -284,7 +286,11 @@ async function trajet(t) { stop(); const n = tour, V = VEH[t.v]; actif('b-trajet
   const carte = () => { ouvre(`<h2>${V.ic} ${esc(t.nom)}</h2><p>${V.nom} · ${km(tot)} km${R.simple ? ' · tracé simplifié, le vrai n’a pas été trouvé' : ''}</p>${pastilles(STATUT, statut(t))}`).querySelectorAll('[data-s]').forEach(b => b.onclick = () => { ST[t.id] = b.dataset.s; ranger('labo-trajets-1', ST); teinte(); carte(); }); }, teinte = () => { for (const l of ['trajet', 'trace']) map.setPaintProperty(l, 'line-color', COUL[statut(t)]); };
   $('toast').classList.remove('on'); teinte(); carte(); sousSol(!!V.sous); map.getSource('trajet').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: L } });
   const lat = Math.cos(L[0][1] * rad), zoomPour = m => Math.log2(40075016 * lat / (512 * m)), zc = Math.max(7.5, Math.min(16.2, zoomPour(tot / 5.5 / innerHeight))), zp = Math.max(zc, 15.8), secs = Math.max(13, Math.min(22, 9 + Math.log2(tot / 1000 + 1) * 2)), S = W.map((w, i) => { const x = OBJ['w' + i]; x.o.clear(); x.o.add(w.g); Object.assign(x, { px: V.ppm, p: L[0], alt: 0, tangage: 0, roulis: 0, l: w.l }); return x; });
-  const place = (d, z) => { const e = V.ppm * 40075016 * lat / (512 * 2 ** z); let r = 0; for (const x of S) { const m = d - (r + x.l / 2) * e; r += x.l; x.vu = m > -x.l * e * .4; const a = ou(m - x.l * .4 * e).p, b = ou(m + x.l * .4 * e).p; x.p = ou(m).p; if (metres(a, b) > 1) x.cap = cap(a, b); } };
+  // attelage : chaque wagon commence exactement là où finit le précédent. Le tracé est prolongé tout droit avant le départ, et adouci selon la taille de la rame (dessinée plus grande que nature).
+  const cote = (a, b, m) => { const q = metres(a, b) || 1; return [a[0] + (a[0] - b[0]) / q * m, a[1] + (a[1] - b[1]) / q * m]; }, dir0 = ou(Math.min(tot, 80)).p, dir1 = ou(Math.max(0, tot - 80)).p;
+  const brut = d => d < 0 ? cote(L[0], dir0, -d) : d > tot ? cote(L[L.length - 1], dir1, d - tot) : ou(d).p;
+  const voie = (d, w) => { if (S.length < 2) return brut(d); let x = 0, y = 0, n = 0; for (let k = -4; k <= 4; k++) { const g = 5 - Math.abs(k), q = brut(d + k * w / 4); x += q[0] * g; y += q[1] * g; n += g; } return [x / n, y / n]; };
+  const place = (d, z) => { const e = V.ppm * 40075016 * lat / (512 * 2 ** z), w = S[0].l * e * .75; let s = d, a = voie(s, w); for (const x of S) { const l = x.l * e; let t = s - l, b = voie(t, w); for (let i = 0; i < 8; i++) { const m = l - metres(a, b); if (Math.abs(m) < l * .004) break; t -= m; b = voie(t, w); } x.vu = true; x.p = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (metres(a, b) > .5) x.cap = cap(b, a); a = b; s = t; } };
   const doux = k => k * k * (3 - 2 * k), pente = k => Math.max(0, Math.min(1, k)), vise = (d, z) => { const e = 40075016 * lat / (512 * 2 ** z); return cap(ou(d - e * 60).p, ou(Math.min(tot, d + e * 260)).p); };
   let br = vise(0, zp) - 32; if (!await vole({ center: L[0], zoom: zp, pitch: 58, bearing: br, padding: { top: 70, bottom: 230, left: 0, right: 0 }, duration: 3000 }, n)) return; mesure(); let av = performance.now();
   if (!await anime(secs * 1000, k => { const now = performance.now(), dt = Math.min(.1, (now - av) / 1000); av = now; const h = doux(pente(k / .2)) * doux(pente((1 - k) / .2)), z = zp + (zc - zp) * h;
@@ -313,4 +319,4 @@ map.on('dragstart', () => { if ($('b-vol').classList.contains('on') || $('b-marc
 var pret = new Promise(ok => map.on('load', ok));
 map.on('load', () => { map.addLayer(couche3d); for (const l of LIEUX) { l.el = document.createElement('div'); l.el.className = 'pin'; l.el.innerHTML = `<i>${l.ic}</i>`; l.el.setAttribute('aria-label', l.nom); l.el.onclick = e => { e.stopPropagation(); fiche(l); }; l.mk = new maplibregl.Marker({ element: l.el }).setLngLat(l.p).addTo(map); }
   peindre(); actif('b-globe'); setTimeout(() => { const e = document.querySelector('.maplibregl-ctrl-attrib'); if (e) { e.classList.remove('maplibregl-compact-show'); e.removeAttribute('open'); } }, 5000); map.on('move', places); map.on('moveend', cherche); map.on('idle', hauteurs); map.on('click', e => { if (choix) parToucher([e.lngLat.lng, e.lngLat.lat]); }); map.on('click', 'bat', e => { if (choix) return; const l = LIEUX.find(y => y.id === e.features[0].properties.id); if (l) fiche(l); }); });
-Object.assign(window, { LABO: { trajet, TRAJETS, parAdresse, OBJ, FORMES, LIEUX, vus, cherche } });
+Object.assign(window, { LABO: { trajet, ranger, TRAJETS, parAdresse, OBJ, FORMES, LIEUX, vus, cherche } });

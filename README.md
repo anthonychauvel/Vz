@@ -1,0 +1,9 @@
+# Labo du globe
+
+Essais hors de Vezoria : globe à nous, bâtiments coloriés, objets 3D. Voyage de démo, aucun vrai carnet, aucune clé, pas d'Esri.
+
+Cloudflare Pages : aucun framework, aucune commande de build, dossier de sortie `/`.
+
+- `labo.js` : tout le code ; `data/` : image de la Terre, pays, villes ; `vendor/` : MapLibre et Three.js
+- Terre : NASA Blue Marble. Pays et villes : Natural Earth (domaine public)
+- Encore chargé par internet : plan des rues (OpenFreeMap), satellite proche (EOxCloudless 2016, CC BY 4.0), trajet à pied (routing.openstreetmap.de)

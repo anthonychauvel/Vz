@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#081226">
+<title>Labo du globe</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="carte"></div>
+<div id="haut">
+  <div id="cherche"><input id="q" type="search" placeholder="Chercher une ville" autocomplete="off" aria-label="Chercher une ville"><div id="res"></div></div>
+  <button id="b-fond" type="button">Satellite</button>
+</div>
+<div id="fps" aria-hidden="true"></div>
+<div id="bas">
+  <button id="b-globe" type="button"><span>🌍</span>Globe</button>
+  <button id="b-vol" type="button"><span>✈️</span>Paris → Rome</button>
+  <button id="b-rome" type="button"><span>🏛️</span>Bâtiments</button>
+  <button id="b-marche" type="button"><span>🚶</span>Balade</button>
+</div>
+<div id="fiche" hidden></div>
+<div id="toast" role="status"></div>
+<script src="vendor/maplibre-gl.js"></script>
+<script type="module" src="labo.js"></script>
+</body>
+</html>

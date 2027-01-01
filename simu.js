@@ -3,7 +3,7 @@
 import { tour, repartir, km as kmOrdre, duree as dureeOrdre } from './ordre.js?v=4';
 import { gare } from './gares.js?v=4';
 import { metres, trace } from './trajets.js?v=15';
-import { TYPES as TP, trouve, portion, regional, depuisR, ligneEntre, liaisonPrete, regionalPret, minutesR, attente } from './transports.js?v=13';
+import { TYPES as TP, trouve, portion, regional, depuisR, ligneEntre, liaisonPrete, regionalPret, minutesR, attente } from './transports.js?v=14';
 import { jours, memeVille, aeroports } from './voyage.js?v=23';
 import { arrivee, ecartH } from './fuseaux.js?v=1';
 import { liaison, durees } from './liaisons.js?v=3';

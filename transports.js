@@ -39,9 +39,10 @@ async function range_(ville, B) { B.poids = new Blob([JSON.stringify(B)]).size; 
 /* ───────── lignes préparées d’avance par le robot : un petit fichier par ville, sans attente ni file au service public ───────── */
 // d’abord à côté de l’appli (Cloudflare), sinon chez le robot
 const DEPOTS = [new URL('lignes/', globalThis.location ? location.href : 'https://anthonychauvel.github.io/Vz/').href, 'https://anthonychauvel.github.io/Vz/lignes/', 'https://raw.githubusercontent.com/anthonychauvel/Vz/main/lignes/'];
-const lis = async (f, ms) => { for (const d of DEPOTS) try { const r = await fetch(d + f, { signal: AbortSignal.timeout(ms) }); if (r.ok) return await r.json(); } catch (e) {} return null; };
-let SOM = null; const sommaire = () => SOM = SOM || lis('index.json', 6000).then(S => { if (!S) setTimeout(() => SOM = null, 60000); return S; });
-export async function prete(ville, g) { const S = await sommaire(); if (!S) return null; const v = S.villes.map(x => [metres(x.p, ville.p), x]).sort((a, b) => a[0] - b[0])[0]; if (!v || v[0] > 9000) return null; if (g && g.robot === v[1].d) return g;
+const lis = async (f, ms, D = DEPOTS) => { for (const d of D) try { const r = await fetch(d + f, { signal: AbortSignal.timeout(ms) }); if (r.ok) return await r.json(); } catch (e) {} return null; };
+const SOM = {}, sommaire = (n, D) => SOM[n] = SOM[n] || lis('index.json', 6000, D).then(S => { if (!S || !S.villes) { setTimeout(() => delete SOM[n], 60000); return null; } return S; });
+// la copie de l’appli d’abord ; une ville toute neuve n’est parfois encore que chez le robot
+export async function prete(ville, g) { let v = null; for (const [n, D] of [[0, DEPOTS.slice(0, 1)], [1, DEPOTS.slice(1)]]) { const S = await sommaire(n, D), x = S && S.villes.map(x => [metres(x.p, ville.p), x]).sort((a, b) => a[0] - b[0])[0]; if (x && x[0] <= 9000) { v = x; break; } } if (!v) return null; if (g && g.robot === v[1].d) return g;
   const F = await lis(v[1].f + '.json?' + v[1].d, 20000); if (!F || !F.L || !F.L.length) return null; return range_(ville, { bac: 1, v2: 1, robot: v[1].d, centre: v[1].p, ville: ville.nom, date: v[1].d.split('-').reverse().join('/'), incomplet: 0, L: F.L }); }
 // le robot prend les bus du centre ; ceux qui passent près d’un lieu plus éloigné s’ajoutent ensuite, sans faire attendre
 export async function complete(ville, B, lieux) { const P = lieux.filter(p => metres(p, B.centre) > 2400), cle = P.map(p => p.map(x => x.toFixed(3))).join(' '); if (!P.length || B.plus === cle) return B; const k = 13 / 111.32, o = k / Math.cos(ville.p[1] * Math.PI / 180), bb = [ville.p[1] - k, ville.p[0] - o, ville.p[1] + k, ville.p[0] + o].map(v => v.toFixed(4)).join(',');

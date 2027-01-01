@@ -260,3 +260,16 @@
 01-01T21:05:38    … overpass.private.coffee 0 s http 504
 01-01T21:05:44    … overpass.private.coffee 0 s http 504
 01-01T21:05:57    … overpass.kumi.systems 0 s http 504
+01-01T21:06:29    … overpass-api.de 2 s fetch failed
+01-01T21:06:59    … overpass.private.coffee 0 s http 504
+01-01T21:07:29    … overpass.kumi.systems 0 s http 504
+01-01T21:07:30    … overpass-api.de 1 s fetch failed
+01-01T21:07:36    … overpass.private.coffee 0 s http 504
+01-01T21:08:10 ✅ Bâle : {"tram":15,"bus":28,"bateau":19} (incomplet) · 303 Ko · 176 s
+01-01T21:08:28    … overpass.kumi.systems 0 s http 504
+01-01T21:08:34    … overpass.kumi.systems 0 s http 504
+01-01T21:08:47    … overpass-api.de 1 s fetch failed
+01-01T21:09:17    … overpass.private.coffee 0 s http 504
+01-01T21:09:48    … overpass.kumi.systems 0 s http 504
+01-01T21:10:18    … overpass-api.de 1 s fetch failed
+01-01T21:10:18 ✅ Berne : {"tram":9,"train":39,"bus":43,"bateau":8,"cable":1} · 498 Ko · 128 s

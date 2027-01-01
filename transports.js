@@ -1,6 +1,6 @@
 // Lignes de transport public d’une ville : métro, tram, train, bus, bateau. Source : OpenStreetMap (ODbL). Tracés et arrêts, sans horaires.
 // Une petite base par ville, faite à la première demande et gardée sur le téléphone (utilisable hors ligne).
-import { metres, overpass } from './trajets.js?v=7';
+import { metres, overpass } from './trajets.js?v=9';
 const BASE = 'labo-transports', CLE = n => new URL('data/transports/' + n + '.json', location.href).href;
 export const TYPES = { metro: ['🚇', 'Métro', '#6d28d9'], tram: ['🚋', 'Tram', '#0d9488'], train: ['🚆', 'Train', '#1e3a8a'], bus: ['🚌', 'Bus', '#2563eb'], bateau: ['⛴️', 'Bateau', '#0369a1'] };
 const TYPE = { subway: 'metro', monorail: 'metro', light_rail: 'tram', tram: 'tram', funicular: 'tram', train: 'train', bus: 'bus', trolleybus: 'bus', ferry: 'bateau' };

@@ -1,6 +1,6 @@
 // Le voyage affiché dans le labo : la démo (Rome), ou TON voyage lu dans l’export de Vezoria (.zip).
 // Le fichier est lu sur le téléphone, jamais envoyé. On n’en garde que le nécessaire pour la carte : ni prix, ni référence, ni document, ni photo.
-import { metres } from './trajets.js?v=7';
+import { metres } from './trajets.js?v=9';
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
 async function lisZip(f, nom) { const b = await f.arrayBuffer(), v = new DataView(b); if (v.byteLength > 2 && v.getUint8(0) === 123) return new TextDecoder().decode(b); let e = b.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('zip');
   let p = v.getUint32(e + 16, true); const n = v.getUint16(e + 10, true); for (let i = 0; i < n; i++) { const m = v.getUint16(p + 10, true), t = v.getUint32(p + 20, true), l = v.getUint16(p + 28, true), x = v.getUint16(p + 30, true), c = v.getUint16(p + 32, true), o = v.getUint32(p + 42, true), s = new TextDecoder().decode(new Uint8Array(b, p + 46, l)); if (s === nom || s.endsWith('/' + nom)) { const d = o + 30 + v.getUint16(o + 26, true) + v.getUint16(o + 28, true), z = new Uint8Array(b, d, t); if (!m) return new TextDecoder().decode(z); return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); } p += 46 + l + x + c; } throw new Error('carnet'); }
@@ -27,7 +27,9 @@ export async function importe(f) { const J = JSON.parse(await lisZip(f, 'carnet.
   const QUI = R.filter(r => r.type === 'profile').map(g => g.id), BY = {}, met = (w, P) => { const i = Math.max(0, QUI.indexOf(w)); (BY[i] = BY[i] || []).push(...P.filter(p => p && isFinite(+p[0]) && isFinite(+p[1])).map(p => [+(+p[1]).toFixed(5), +(+p[0]).toFixed(5), +p[2] || 0])); };
   for (const r of R) { if (r.type === 'trk' && mien(r)) met(r.who || String(r.id).split(':')[3] || '', r.pts || []); else if (r.type === 'souv' && mien(r)) met(r.createdBy || '', (r.pts || []).filter(p => p[2])); }
   const traces = Object.entries(BY).map(([i, L]) => { L.sort((a, b) => a[2] - b[2]); let d = null, O = L.filter(p => !d || metres(d, p) > 15 ? (d = p, true) : false); const k = Math.ceil(O.length / 3000); if (k > 1) O = O.filter((_, n) => n % k === 0 || n === O.length - 1); return { i: +i, L: O }; }).filter(x => x.L.length > 1);
-  return { traces, qv: 1, id: 'v' + t.id, titre: String(t.titre || 'Mon voyage').slice(0, 60), debut: villes[0].debut, fin: villes[villes.length - 1].fin, gens: G.length ? G : [{ nom: 'Toi', c: '#f97316' }], villes, T }; }
+  // zone « chez moi » posée dans Vezoria : on la respecte ici aussi
+  const zones = R.filter(r => r.type === 'homez' && !r.deleted && mien(r) && Array.isArray(r.z) && r.z.length > 2).map(r => [+r.z[1], +r.z[0], +r.z[2]]);
+  return { traces, zones, qv: 1, id: 'v' + t.id, titre: String(t.titre || 'Mon voyage').slice(0, 60), debut: villes[0].debut, fin: villes[villes.length - 1].fin, gens: G.length ? G : [{ nom: 'Toi', c: '#f97316' }], villes, T }; }
 export const memeVille = (a, b) => { a = norm(a); b = norm(b); return !!a && !!b && (a === b || a.includes(b) || b.includes(a)); };
 export const jours = T => { const O = [], f = new Date(T.fin + 'T12:00:00Z'); for (let d = new Date(T.debut + 'T12:00:00Z'); d <= f && O.length < 90; d = new Date(+d + 864e5)) O.push(d.toISOString().slice(0, 10)); return O; };
 // grands aéroports préférés au plus proche (Fiumicino plutôt que Ciampino) ; un code écrit dans le trajet, « Londres (LHR) », passe avant tout

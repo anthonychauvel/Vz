@@ -34,15 +34,18 @@ async function ligne(t) { const [a, b] = t.p, x = t.p.map(p => p[0]), y = t.p.ma
   const j = await overpass(`[out:json][timeout:25];relation["route"="${t.ligne[0]}"]["ref"~"${t.ligne[1]}"](${bb});out geom;`); let best = null;
   for (const r of j.elements) for (const L of chaine((r.members || []).filter(m => m.type === 'way' && m.geometry && !/platform|stop/.test(m.role || '')).map(m => m.geometry.filter(Boolean).map(g => [g.lon, g.lat])))) { const [i, di] = proche(L, a), [k, dk] = proche(L, b); if (i === k) continue; const c = i < k ? L.slice(i, k + 1) : L.slice(k, i + 1).reverse(), n = di + dk + (i < k ? 0 : 150); if (di < 600 && dk < 600 && long(c) < metres(a, b) * 2.6 && (!best || n < best.n)) best = { n, c }; }
   if (!best) throw new Error('ligne'); return best.c; }
-const route = async p => (await json(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${p.map(q => q.join(',')).join(';')}?overview=full&geometries=geojson`)).routes[0].geometry.coordinates;
+// deux services publics : si le premier ne répond pas, on essaie le second
+const route = async p => { const q = `/route/v1/driving/${p.map(q => q.join(',')).join(';')}?overview=full&geometries=geojson`; let j; try { j = await json('https://routing.openstreetmap.de/routed-car' + q, {}, 8000); } catch (e) { j = await json('https://router.project-osrm.org' + q, {}, 8000); } return j.routes[0].geometry.coordinates; };
 const rail = async p => (await json('https://brouter.de/brouter?lonlats=' + p.map(q => q.join(',')).join('|') + '&profile=rail&alternativeidx=0&format=geojson', {}, 40000)).features[0].geometry.coordinates.map(q => [q[0], q[1]]);
 // à pied, avec les traversées en bateau repérées : { L, m, S: [{ b: 1 si bateau, L, m, nom }] }. Un bateau n’est jamais une marche.
 export async function pietons(p, ms = 9000) { const j = await json('https://routing.openstreetmap.de/routed-foot/route/v1/foot/' + p.map(q => q.map(x => x.toFixed(5)).join(',')).join(';') + '?overview=false&steps=true&geometries=geojson', {}, ms), S = [];
   for (const l of j.routes[0].legs) for (const e of l.steps) { const g = e.geometry.coordinates, b = e.mode === 'ferry' ? 1 : 0; let d = S[S.length - 1]; if (!d || d.b !== b) S.push(d = { b, L: g.slice(0, 1), m: 0, nom: '' }); d.L.push(...g.slice(d.L.length > 1 || d.L[0] === g[0] ? 1 : 0)); d.m += e.distance; if (b && e.name && !d.nom) d.nom = e.name; }
   const T = S.filter(d => d.L.length > 1 && d.m > 1); for (const d of T) d.m = Math.round(d.m); if (!T.length) throw new Error('vide'); return { L: T.flatMap(d => d.L), m: T.reduce((s, d) => s + d.m, 0), S: T }; }
 const bac = async p => { const B = (await pietons(p, 25000)).S.filter(d => d.b).sort((a, b) => b.m - a.m)[0]; if (!B) throw new Error('bateau'); return B.L; };
+import { parRues } from './rues.js?v=1';
 // renvoie { L, simple } ; simple = vrai tracé introuvable, on dessine une ligne simplifiée (et on le dit)
 export async function trace(t, depart) { const p = depart || t.p; let L = null;
   try { L = await (t.ligne ? ligne(t) : t.rail ? rail(p) : t.v === 'bateau' ? bac(p) : route(p)); } catch (e) { if (t.ligne && t.v === 'bus') try { L = await route(p); } catch (e2) {} }
+  if (!L && !t.rail && !t.sous && /^(voiture|taxi|bus)$/.test(t.v)) try { const R = await parRues(p, true); if (R) L = R.L; } catch (e) {}
   if (L && L.length > (t.v === 'bateau' ? 1 : 2) && long(L) < metres(p[0], p[p.length - 1]) * 4) return { L: L.map(q => [+q[0].toFixed(5), +q[1].toFixed(5)]).filter((q, i, A) => !i || q[0] !== A[i - 1][0] || q[1] !== A[i - 1][1]) }; return { L: t.secours || p, simple: 1 }; }
 

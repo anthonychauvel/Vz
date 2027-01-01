@@ -1,5 +1,5 @@
 // Carte en direct : les voyageurs sont de simples images (6 Ko chacune), sans aucune 3D. Et les lignes de transport autour de toi, en calque.
-import { metres } from './trajets.js?v=7';
+import { metres } from './trajets.js?v=9';
 const ECART = 62;   // points à l’écran entre deux personnes
 // Jusqu’à 4 personnes : chacun son personnage. Au-delà : toi et ceux que tu suis en personnage, les autres en pastilles, et ceux qui se touchent à l’écran en une seule bulle avec leur nombre.
 export const MAX = 4, initiales = n => { const m = String(n || '?').trim().split(/\s+/); return ((m[0] || '?')[0] + (m[1] ? m[1][0] : (m[0] || '')[1] || '')).toUpperCase(); };

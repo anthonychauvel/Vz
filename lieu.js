@@ -1,6 +1,6 @@
 // La fiche d’un lieu, comme dans Vezoria : photo et résumé (Wikipédia), horaires, site, téléphone, accès (OpenStreetMap).
 // Gardée 30 jours sur le téléphone, donc lisible hors ligne. Lecture des horaires : même code que Vezoria.
-import { overpass } from './trajets.js?v=13';
+import { overpass } from './trajets.js?v=14';
 const OH_D = ['Mo','Tu','We','Th','Fr','Sa','Su'], OH_M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 // horaires OpenStreetMap (« Mo-Fr 09:00-18:00; Sa 10:00-17:00; Su off ») → plages du jour donné ; null = inconnu
 export function ohDay(oh, iso){

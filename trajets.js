@@ -7,6 +7,7 @@ export const VEH = {
   bus: { ic: '🚌', nom: 'Bus', ppm: 13, ex: 1.4, mini: 36, rame: [['bus', 12.2]], c: { paint: '#1d4ed8', band: '#f8fafc' } },
   tram: { ic: '🚋', nom: 'Tram', ppm: 9, ex: 1.3, mini: 48, rame: [['tram-tete', 10.3], ['tram-milieu', 10.3], ['tram-tete', 10.3, 1]], c: { lower: '#0d9488' } },
   metro: { ic: '🚇', nom: 'Métro', ppm: 3.7, ex: 1.2, mini: 66, sous: 1, rame: [['metro-tete', 20], ['metro-milieu', 20], ['metro-tete', 20, 1]], c: { front: '#6d28d9', stripe: '#6d28d9', paint: '#e8ebf0' } },
+  cabine: { ic: '🚡', nom: 'Téléphérique', ppm: 16, ex: 1.5, mini: 34, rame: [['cabine', 5.6]], c: { paint: '#facc15' } },
   bateau: { ic: '⛴️', nom: 'Bateau', ppm: 9, ex: 1.5, mini: 46, rame: [['bateau', 24]], c: {} },
   train: { ic: '🚆', nom: 'Train', ppm: 3.7, ex: 1.2, mini: 84, rail: 1, rame: [['train-tete', 27], ['train-milieu', 27], ['train-milieu', 27], ['train-tete', 27, 1]], c: { front: '#1e3a8a', stripe: '#f97316', paint: '#f1f4f8' } }
 };

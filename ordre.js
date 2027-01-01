@@ -1,6 +1,6 @@
 // Le meilleur ordre des visites : le moins de route possible, en partant de l’hôtel et en y revenant.
 // Une réservation garde son heure. Entre les jours d’une même ville, on rapproche les visites voisines sans surcharger une journée.
-import { metres } from './trajets.js?v=13';
+import { metres } from './trajets.js?v=14';
 export const duree = (a, b) => { const m = metres(a, b) * 1.3; return m < 1800 ? m / 72 : m < 11700 ? 22 + m / 260 : 45 + m / 900; };
 export const km = (L, a, b = a) => { let s = 0, p = a; for (const x of L) { s += metres(p, x.p); p = x.p; } return L.length ? (s + metres(p, b)) * 1.3 / 1000 : 0; };
 // coût d’un ordre, en minutes : la route, plus ce qu’il ne faut pas faire (rater une réservation, arriver devant une porte fermée, attendre)

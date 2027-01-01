@@ -1,7 +1,7 @@
 // Véhicules 3D dessinés pour Vezoria, entièrement par ce code : aucun fichier, aucun modèle repris. Chargés seulement pour la simulation.
 // Mesures en mètres, sol à y = 0, ils avancent vers −Z.
 import * as THREE from './vendor/three.module.min.js';
-import { VEH } from './trajets.js?v=13';
+import { VEH } from './trajets.js?v=14';
 const T2 = Math.PI * 2, mat = (c, r = .45, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, ...o });
 function toile(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 const mesh = (g, geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; }, boite = (g, w, h, l, x, y, z, m) => mesh(g, new THREE.BoxGeometry(w, h, l), m, x, y, z);
@@ -63,11 +63,14 @@ const TRAIN = C => ({ w: 2.95, h: 4, sol: .55, angle: 5, fond: C.paint, jupe: C.
 const METRO = C => ({ w: 2.7, h: 3.55, sol: .5, angle: 7, fond: C.paint, jupe: C.paint, filet: C.stripe, avant: C.front, porte: C.front, bas: 1.25, v0: 1.7, v1: 2.85, pas: 1.7, lp: 1.4, ph: .55 });
 const tot = (n, p) => l => Array.from({ length: n }, (_, i) => p + (l - p) * (i + .35) / n);
 const DESSIN = {
-  voiture: (l, C) => voiture(l, C), taxi: (l, C) => voiture(l, C, true), bus, bateau: l => bateau(l),
+  voiture: (l, C) => voiture(l, C), taxi: (l, C) => voiture(l, C, true), bus, bateau: l => bateau(l), cabine: (l, C) => cabine(l, C),
   'tram-tete': (l, C) => rail(l, { ...TRAM(C), nez: 1.7, pointe: .62, pb: [.16, 1.45], portes: tot(2, 2.2), clim: [.12] }), 'tram-milieu': (l, C) => rail(l, { ...TRAM(C), nez: 0, portes: tot(2, .6), panto: 1 }),
   'train-tete': (l, C) => rail(l, { ...TRAIN(C), nez: 6.2, pointe: .3, pb: [2.5, 4.6], portes: l => [7.2, l - 2.6], clim: [.2] }), 'train-milieu': (l, C) => rail(l, { ...TRAIN(C), nez: 0, portes: l => [1.2, l - 2.4], panto: 1, clim: [-.25, .25] }),
   'metro-tete': (l, C) => rail(l, { ...METRO(C), nez: 1.5, pointe: .72, pb: [.1, 1.05], portes: tot(4, 1.9) }), 'metro-milieu': (l, C) => rail(l, { ...METRO(C), nez: 0, portes: tot(4, .3), clim: [-.2, .2] })
 };
+// téléphérique : une cabine vitrée suspendue à son câble
+function cabine(l, C) { const g = new THREE.Group(), w = 2.7, b = 1.2, h = 2.9, c = mat(C.paint, .35), v = mat('#17223a', .12), f = mat('#374151', .6); g.add(caisse(l, t => { const e = Math.sqrt(Math.min(1, Math.min(t, 1 - t) * l / .7)); return [w * (.8 + .2 * e), b, b + h * (.94 + .06 * e)]; }, 6, P => { P.fond(C.paint); P.rect(0, l, b, b + .5, '#1f2937'); fenetres(P, .25, l - .25, b + 1.05, b + 2.35, 1.3); }));
+  for (const z of [-l / 2 - .01, l / 2 + .01]) boite(g, w * .7, 1.25, .05, 0, b + 1.7, z, v); boite(g, .3, 3, .3, 0, b + h + 1.4, 0, f); boite(g, .5, .4, 2.6, 0, b + h + 2.9, 0, f); for (const s of [-.9, 0, .9]) { const r = mesh(g, new THREE.CylinderGeometry(.3, .3, .2, 16), c, 0, b + h + 3.2, s); r.rotation.z = Math.PI / 2; } boite(g, .07, .07, 60, 0, b + h + 3.5, 0, f); return g; }
 // navette en bateau : dessinée ici, sans fichier. Avance vers −Z comme les autres.
 function bateau(l) { const g = new THREE.Group(), M = (c, r = .5) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 }), w = l * .27, coque = (k, y, h, m) => { const s = new THREE.Shape(), a = w / 2 * k, z = l / 2 * k; s.moveTo(-a, -z); s.lineTo(a, -z); s.lineTo(a, z * .35); s.quadraticCurveTo(a * .9, z * .8, 0, z); s.quadraticCurveTo(-a * .9, z * .8, -a, z * .35); const o = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 10 }), m); o.rotation.x = -Math.PI / 2; o.position.y = y; g.add(o); }, boite = (x, y, z, px, py, pz, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(x, y, z), m); o.position.set(px, py, pz); g.add(o); }, blanc = M('#f8fafc', .4), bleu = M('#1d4ed8', .4), vitre = M('#1e293b', .2);
   coque(.97, 0, .9, bleu); coque(1, .9, .55, blanc); coque(.94, 1.45, .06, M('#c9a77a', .8)); boite(w * .74, 1.9, l * .5, 0, 2.45, l * .1, blanc); boite(w * .76, .75, l * .46, 0, 2.65, l * .1, vitre); boite(w * .8, .14, l * .55, 0, 3.47, l * .1, blanc); boite(w * .5, 1.5, l * .14, 0, 4.25, -l * .06, blanc); boite(w * .52, .6, l * .145, 0, 4.45, -l * .062, vitre); boite(w * .56, .12, l * .17, 0, 5.05, -l * .06, bleu); boite(w * .2, 1.3, l * .06, 0, 4.1, l * .2, M('#f97316'));

@@ -1,13 +1,13 @@
 // Labo du globe : essais hors de Vezoria. Voyage de démo, aucun vrai carnet, aucune clé, aucun service Esri.
 import { CREDIT, tuile, couvert } from './orthos.js?v=5';
 import { parRues } from './rues.js?v=1';
-import { VEH, TRAJETS, trace, overpass, pietons } from './trajets.js?v=13';
-import { TYPES as TP, construis, garde as tpGarde, trouve, portion } from './transports.js?v=9';
-import { importe, memeVille } from './voyage.js?v=21';
-import { itineraire as trajetGuide, suiveur } from './guide.js?v=6';
-import { infos, connue, ohDay, ohNow, photo as photoDe, url as lienSur } from './lieu.js?v=9';
-import { cartes } from './cartes.js?v=23';
-import { gens, arrets, MAX, initiales } from './live.js?v=9';
+import { VEH, TRAJETS, trace, overpass, pietons } from './trajets.js?v=14';
+import { TYPES as TP, construis, garde as tpGarde, trouve, portion } from './transports.js?v=10';
+import { importe, memeVille } from './voyage.js?v=22';
+import { itineraire as trajetGuide, suiveur } from './guide.js?v=7';
+import { infos, connue, ohDay, ohNow, photo as photoDe, url as lienSur } from './lieu.js?v=10';
+import { cartes } from './cartes.js?v=24';
+import { gens, arrets, MAX, initiales } from './live.js?v=10';
 import { VOYAGE, liste, telecharge, taille, efface } from './hors-ligne.js?v=1';
 
 const $ = id => document.getElementById(id);
@@ -98,8 +98,8 @@ const style = {
     { id: 'eau', type: 'fill', source: 'plan', 'source-layer': 'water', minzoom: 8, metadata: { plan: 1 }, filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'fill-color': '#a9d3ea', 'fill-opacity': Z(8.4, 0, 9.4, 1) } },
     { id: 'riviere', type: 'line', source: 'plan', 'source-layer': 'waterway', minzoom: 9, metadata: { plan: 1 }, filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'line-color': '#a9d3ea', 'line-width': Z(9, 0.6, 16, 4) } },
     // de loin, Sentinel prend le relais de l’image de la NASA dans les deux modes ; de près, seulement en mode Satellite
-    { id: 'sat-loin', type: 'raster', source: 'sat', minzoom: 4.8, maxzoom: 10, paint: { 'raster-opacity': Z(4.8, 0, 5.8, 1, 8.8, 1, 9.8, 0) } },
-    { id: 'sat', type: 'raster', source: 'sat', minzoom: 5, layout: { visibility: 'none' }, paint: { 'raster-opacity': Z(5, 0, 6, 1, 14.1, 1, 14.8, 0) } },
+    { id: 'sat-loin', type: 'raster', source: 'sat', minzoom: 4.8, maxzoom: 10, paint: { 'raster-fade-duration': 0, 'raster-opacity': Z(4.8, 0, 5.8, 1, 8.8, 1, 9.8, 0) } },
+    { id: 'sat', type: 'raster', source: 'sat', minzoom: 5, layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 0, 'raster-opacity': Z(5, 0, 6, 1, 14.1, 1, 14.8, 0) } },
     { id: 'pres', type: 'raster', source: 'pres', minzoom: 11, layout: { visibility: 'none' }, paint: { 'raster-opacity': Z(11, 0, 12, 1) } },
     route('chemin', ['path', 'track'], '#d9cdb8', Z(14, 0.6, 18, 3), 14),
     route('rue', ['minor', 'service', 'pedestrian'], '#ffffff', Z(12, 0.5, 15, 3, 18, 12), 12),
@@ -400,8 +400,11 @@ async function trajet(t) { stop(!!t.muet); const n = tour, V = VEH[t.v]; if (!t.
 const AV = {}; function avance(k, dz) { const c = dz.toFixed(2); if (!AV[c]) { const doux = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, T = [0]; for (let i = 1; i <= 400; i++) { const x = (i - .5) / 400; T.push(T[i - 1] + 2 ** (dz * doux(x / .2) * doux((1 - x) / .2)) * Math.min(1, x / .06, (1 - x) / .06)); } AV[c] = T.map(v => v / T[400]); } const i = Math.min(399, Math.floor(k * 400)), f = k * 400 - i; return AV[c][i] + (AV[c][i + 1] - AV[c][i]) * f; }
 
 /* ───────── Lignes de transport public ───────── */
-const MOYEN = { metro: 'metro', tram: 'tram', train: 'train', bus: 'bus', bateau: 'bateau' }; let BT = null, tpVoir = false, tpLigne = null, tpPres = null; const tpF = new Set(['metro', 'tram', 'train', 'bateau']);
-const chargeTP = async neuf => { if (BT && !neuf) return BT; const v = VILLE, g = !neuf && await tpGarde(v), b = (g && (g.v2 || !navigator.onLine) && g) || await construis(v, LIEUX.filter(l => etat(l) !== 'no' && metres(l.p, v.p) < 12000).slice(0, 14).map(l => l.p)).catch(e => { if (g) return g; throw e; }); if (v === VILLE) BT = b; if (b) MEMO[v.nom] = { b, t: Date.now() }; return b; };
+const MOYEN = { metro: 'metro', tram: 'tram', train: 'train', bus: 'bus', bateau: 'bateau', cable: 'cabine' }; let BT = null, tpVoir = false, tpLigne = null, tpPres = null; const tpF = new Set(['metro', 'tram', 'train', 'bateau', 'cable']), TPV = {};
+const chargeTP = async neuf => { if (BT && !neuf) return BT; const v = VILLE, g = !neuf && await tpGarde(v),
+  // ce qui est déjà gardé sert tout de suite ; ce qui manque se charge derrière. Sinon on rend la main dès que le métro et les trams sont là.
+  charge = () => TPV[v.nom] = TPV[v.nom] || new Promise((ok, ko) => construis(v, LIEUX.filter(l => etat(l) !== 'no' && metres(l.p, v.p) < 12000).slice(0, 14).map(l => l.p), ok).then(b => { if (v.nom === VILLE.nom && BT !== b) BT = b; ok(b); }, ko)).finally(() => setTimeout(() => delete TPV[v.nom], 90000)); if (g && (!g.v2 || g.incomplet) && navigator.onLine) charge().catch(() => {});
+  const b = g && (!g.incomplet || !navigator.onLine || g.L.some(l => l.t === 'metro' || l.t === 'tram')) ? g : await charge().catch(e => { if (g) return g; throw e; }); if (v === VILLE) BT = b; if (b) MEMO[v.nom] = { b, t: Date.now() }; return b; };
 function dessineTP() { const F = [], A = new Map(); if (BT && tpPres) { for (const l of tpPres.L) for (const d of l.D) { F.push({ type: 'Feature', properties: { i: BT.L.indexOf(l), c: l.c, on: 1, o: l.t === 'metro' ? 9 : 1 }, geometry: { type: 'MultiLineString', coordinates: d.g } }); for (const s of d.s) if (metres([s[1], s[2]], tpPres.p) < 900) A.set(s[0], { type: 'Feature', properties: { n: s[0], c: l.c }, geometry: { type: 'Point', coordinates: [s[1], s[2]] } }); } } else if (BT && tpVoir) BT.L.forEach((l, o) => { if (tpLigne ? tpLigne !== l && l.t === 'bus' : !tpF.has(l.t)) return; if (!tpF.has(l.t) && tpLigne !== l) return; const on = !tpLigne ? 1 : tpLigne === l ? 2 : 0; for (const d of l.D) { F.push({ type: 'Feature', properties: { i: o, c: l.c, on, o: on * 1000 + (l.t === 'metro' ? 500 : 0) - o }, geometry: { type: 'MultiLineString', coordinates: d.g } }); if (on && (on === 2 || l.t !== 'bus')) for (const s of d.s) A.set(s[0] + '|' + l.c + (on === 2 ? '' : l.t), { type: 'Feature', properties: { n: s[0], c: l.c }, geometry: { type: 'Point', coordinates: [s[1], s[2]] } }); } });
   map.getSource('tp').setData({ type: 'FeatureCollection', features: F }); map.getSource('tp-a').setData({ type: 'FeatureCollection', features: [...A.values()] }); $('b-tp').classList.toggle('on', tpVoir); }
 const clair = c => { const h = c.length === 4 ? c.replace(/[0-9a-f]/gi, x => x + x) : c, v = parseInt(h.slice(1), 16); return (v >> 16) * .3 + (v >> 8 & 255) * .59 + (v & 255) * .11 > 150; }, badge = l => `<span class="lg" style="background:${l.c};color:${clair(l.c) ? '#14213d' : '#fff'}">${esc(l.ref)}</span>`;
@@ -434,7 +437,7 @@ function choixVille() { const e = ouvre(`<h2>📍 Quelle ville ?</h2><div class=
 let calqueOui = lire('labo-calque') !== 0; function calque(p, utiles) { const L = p && calqueOui && BT ? new Set(utiles || arrets(BT, p).flatMap(a => [...a.L])) : null; tpPres = L && L.size ? { p, L } : null; if (!p) { tpVoir = false; tpLigne = null; } dessineTP(); return tpPres; }
 
 /* ───────── Simuler mon voyage (chargé à la demande) ───────── */
-const MEMO = {}; let SIM = null; async function simuler() { stop(); actif('b-simu'); calque(null); if (!SIM) { const m = await import('./simu.js?v=36').catch(() => toast('La simulation n’a pas pu être chargée.')); if (!m) return;
+const MEMO = {}; let SIM = null; async function simuler() { stop(); actif('b-simu'); calque(null); if (!SIM) { const m = await import('./simu.js?v=37').catch(() => toast('La simulation n’a pas pu être chargée.')); if (!m) return;
     SIM = m.simulation({ retiens: ranger, suivi, auj: () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), dejaLignes: () => BT, gardeLu: k => lire('labo-t-' + k), nomGare: async p => { try { const j = await (await fetch(`https://photon.komoot.io/reverse?lon=${p[0].toFixed(4)}&lat=${p[1].toFixed(4)}&osm_tag=railway:station&osm_tag=railway:halt&radius=2&limit=1&lang=fr`, { signal: AbortSignal.timeout(6000) })).json(), n = j.features[0].properties.name || ''; return n.replace(/^(gare|station|estaci[oó]n|stazione)\s+(de |d’|d')?/i, '').slice(0, 40); } catch (e) { return ''; } }, jourDe: (l, d) => { l.date = d; note(l, { jour: d }); }, look, choixPerso, map, $, esc, voyage: TRIP, COUL, VEH, hotelDe, va: async (v, p) => { ville(v); if (p && (map.getZoom() < 12 || metres(map.getCenter().toArray(), p) > 15000)) map.flyTo({ center: p, zoom: 15.4, pitch: 45, padding: { top: 60, bottom: Math.round(innerHeight * .4), left: 0, right: 0 }, duration: 1800 }); }, ville: async (n, p) => { const q = norm(n.replace(/\(.*?\)/g, '')); if (!q) return null; const L = VILLES.filter(v => v.q.includes(' ' + q)).sort((a, b) => (b.pop > 1e5) - (a.pop > 1e5) || metres(a.p, p) - metres(b.p, p)); return L.length ? L[0].p : null; }, importe: importeVoyage, demo: () => { try { LS.removeItem('labo-voyage-perso'); LS.removeItem('labo-simu-' + TRIP.id); } catch (e) {} location.reload(); }, ouvre, toast, lire, ranger, badge, etat, payant, STATUT, MOYEN, calque, stop: () => { LEC.pause = false; LEC.dit = null; stop(); actif('b-simu'); }, passe: () => { LEC.pause = false; passe = true; map.stop(); }, LEC, page, calme: b => { if (b === calme) return; if (b) C0 = VC; calme = b; if (!b) { const v = VC; if (v !== C0) { VC = C0; ville(v); } peindre(); } }, vignette, remplit, connue, ohDay, pil: h => { pilT = h || ''; },
       // tourne doucement autour du lieu pendant la visite
       autour: async (p, ms) => { const t = tour; map.getSource('trajet').setData(vide); if (!await vole({ center: p, zoom: 16.9, pitch: 60, bearing: map.getBearing(), padding: { top: 60, bottom: Math.round(innerHeight * .4), left: 0, right: 0 }, duration: 1200 }, t)) return false; const b0 = map.getBearing(); let av = performance.now(); return anime(ms, k => { const n = performance.now(); for (const g of GR) if (OBJ[g] && OBJ[g].vu) OBJ[g].o.userData.temps(Math.min(.1, (n - av) / 1000)); av = n; map.jumpTo({ bearing: b0 + 70 * k }); }, t); }, vol, trajet: async t => { const ok = await trajet(t); return ok; }, lignes: () => chargeTP().catch(() => null), villeEnCours: () => VILLE.nom, lignesGarde: async () => { if (BT) return BT; const v = VILLE, m = MEMO[v.nom]; if (m && (m.b || Date.now() - m.t < 20000)) { BT = m.b; return BT; } const b = await tpGarde(v); MEMO[v.nom] = { b, t: Date.now() }; if (b && v === VILLE) BT = b; return b; },
@@ -557,6 +560,8 @@ let sat = false, ratés = 0, photo = false; const ROUTES = ['chemin', 'rue', 'ra
 // photo = vraie photo aérienne disponible ici : on la garde jusqu’au plus près, avec seulement les noms et les bâtiments du voyage. Sinon, de très près, la carte passe en plan.
 function couches() { const pr = sat && (photo || !!ESRI); for (const l of ['sat', 'sat-loin']) map.setLayoutProperty(l, 'visibility', l === 'sat-loin' ? 'visible' : sat ? 'visible' : 'none'); map.setLayoutProperty('pres', 'visibility', pr && !ESRI ? 'visible' : 'none');
   map.setPaintProperty('sat', 'raster-opacity', pr ? Z(5, 0, 6, 1) : Z(5, 0, 6, 1, 14.1, 1, 14.8, 0)); for (const l of ['bat-tous', 'toits']) map.setLayoutProperty(l, 'visibility', pr ? 'none' : 'visible');
+  // sous la photo, rien de clair : sinon elle paraît délavée le temps que les images arrivent
+  for (const l of ['verdure', 'parc', 'eau', 'riviere']) map.setLayoutProperty(l, 'visibility', pr ? 'none' : 'visible'); map.setPaintProperty('fond', 'background-color', pr ? Z(8.4, '#0b2a4a', 9.2, '#26322a') : Z(8.4, '#0b2a4a', 9.2, '#f2efe8'));
   for (const l of ROUTES) { map.setLayoutProperty(l, 'visibility', pr ? 'none' : 'visible'); map.setLayerZoomRange(l, sat ? 14.2 : ZR[l], 24); } }
 async function verifie() { if (ESRI || !sat || map.getZoom() < 10) return; const c = map.getCenter(), v = await couvert(c.lng, c.lat); if (v !== photo) { photo = v; couches(); } }
 // Une photo satellite est prise d’en haut : inclinée, elle a l’air de travers. En satellite, la carte reste à plat, le nord en haut, sauf si on choisit « Incliner (3D) ».

@@ -1,7 +1,7 @@
 // Le voyage affiché dans le labo : la démo (Rome), ou TON voyage lu dans l’export de Vezoria (.zip).
 // Le fichier est lu sur le téléphone, jamais envoyé. On n’en garde que le nécessaire pour la carte : ni prix, ni référence, ni document, ni photo.
 import { excursion } from './excursions.js?v=1';
-import { metres } from './trajets.js?v=13';
+import { metres } from './trajets.js?v=14';
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
 async function lisZip(f, nom) { const b = await f.arrayBuffer(), v = new DataView(b); if (v.byteLength > 2 && v.getUint8(0) === 123) return new TextDecoder().decode(b); let e = b.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('zip');
   let p = v.getUint32(e + 16, true); const n = v.getUint16(e + 10, true); for (let i = 0; i < n; i++) { const m = v.getUint16(p + 10, true), t = v.getUint32(p + 20, true), l = v.getUint16(p + 28, true), x = v.getUint16(p + 30, true), c = v.getUint16(p + 32, true), o = v.getUint32(p + 42, true), s = new TextDecoder().decode(new Uint8Array(b, p + 46, l)); if (s === nom || s.endsWith('/' + nom)) { const d = o + 30 + v.getUint16(o + 26, true) + v.getUint16(o + 28, true), z = new Uint8Array(b, d, t); if (!m) return new TextDecoder().decode(z); return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); } p += 46 + l + x + c; } throw new Error('carnet'); }

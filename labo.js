@@ -6,7 +6,7 @@ import { TYPES as TP, construis, garde as tpGarde, trouve, portion } from './tra
 import { importe, memeVille } from './voyage.js?v=15';
 import { itineraire as trajetGuide, suiveur } from './guide.js?v=4';
 import { infos, connue, ohDay, ohNow, photo as photoDe, url as lienSur } from './lieu.js?v=4';
-import { cartes } from './cartes.js?v=9';
+import { cartes } from './cartes.js?v=10';
 import { gens, arrets, MAX, initiales } from './live.js?v=7';
 import { VOYAGE, liste, telecharge, taille, efface } from './hors-ligne.js?v=1';
 
@@ -225,7 +225,7 @@ let cible = null; const pale = c => '#' + [1, 3, 5].map(i => Math.round(parseInt
 let C0 = null, calme = false;   // pendant un calcul, on ne redessine rien
 function peindre() { if (calme) return;
   // pendant la simulation : vert = déjà visité, couleur vive = où on va, pâle = le reste. Un bâtiment partagé par plusieurs lieux prend la couleur la plus importante.
-  const simu = document.body.classList.contains('simu'), vu = l => simu ? vus.has(l.id) : !!suivi(l).vu || !!(CA && CA.fait(l)), passee = l => !simu && suivi(l).skip, rang = l => cible === l.id && !vu(l) ? 2 : vu(l) ? 1 : 0, teint = l => vu(l) ? VU : passee(l) ? '#aab2c0' : cible && cible !== l.id ? pale(couleur(l)) : couleur(l), B = new Map();
+  const simu = document.body.classList.contains('simu'), vu = l => simu ? vus.has(l.id) : !!suivi(l).vu || !!(CA && CA.fait(l)), passee = l => !simu && suivi(l).skip, rang = l => cible === l.id && !vu(l) ? 2 : vu(l) ? 1 : 0, teint = l => vu(l) ? VU : passee(l) ? '#aab2c0' : CA && CA.autreJour(l) ? pale(couleur(l)) : cible && cible !== l.id ? pale(couleur(l)) : couleur(l), B = new Map();
   for (const l of LIEUX) if (visible(l) || simu && vu(l)) for (const x of (FORMES[l.id] || []).length ? FORMES[l.id] : PROV[l.id] || []) { const k = x.h + '|' + x.b + '|' + JSON.stringify(x.p[0].slice(0, 3)), r = rang(l); if (!B.has(k) || B.get(k).r < r) B.set(k, { r, l, x }); }
   const F = [...B.values()].map(({ l, x }) => ({ type: 'Feature', properties: { id: l.id, c: teint(l), h: x.h + 1.2, b: x.b }, geometry: { type: 'Polygon', coordinates: serre(x.p) } }));
   map.getSource('bat').setData({ type: 'FeatureCollection', features: F }); if (CA) CA.peint();
@@ -234,9 +234,9 @@ function peindre() { if (calme) return;
 // l’icône se pose sur le toit
 const forme = l => FORMES[l.id] && FORMES[l.id].length;
 // noms des lieux, comme dans Vezoria : la carte cache d’elle-même ceux qui se touchent
-let nomsVus = ''; function noms() { const b = document.body.classList, on = ['b-rome', 'b-live'].some(k => $(k).classList.contains('on')) && !b.contains('guidage') && !b.contains('film') && !(CA && CA.prod), F = on ? LIEUX.filter(l => !l.vide && l.el && l.el.style.visibility !== 'hidden').map(l => ({ type: 'Feature', properties: { n: l.nom, g: l.el.classList.contains('pt') ? 1 : 0, o: l.type === 'hotel' ? 3 : payant(l) ? 1 : 2 }, geometry: { type: 'Point', coordinates: l.p } })) : [], k = JSON.stringify(F.map(f => [f.properties, f.geometry.coordinates])); if (k === nomsVus) return; nomsVus = k; const src = map.getSource('noms'); if (src) src.setData({ type: 'FeatureCollection', features: F }); else nomsVus = ''; }
+let nomsVus = ''; function noms() { const b = document.body.classList, on = ['b-rome', 'b-live'].some(k => $(k).classList.contains('on')) && !b.contains('guidage') && !b.contains('film') && !(CA && CA.prod), F = on ? LIEUX.filter(l => !l.vide && l.el && l.el.style.visibility !== 'hidden').map(l => ({ type: 'Feature', properties: { n: l.nom, g: l.el.classList.contains('pt') ? 1 : 0, o: l.el.classList.contains('aj') ? 4 : l.type === 'hotel' ? 3 : payant(l) ? 1 : 2 }, geometry: { type: 'Point', coordinates: l.p } })) : [], k = JSON.stringify(F.map(f => [f.properties, f.geometry.coordinates])); if (k === nomsVus) return; nomsVus = k; const src = map.getSource('noms'); if (src) src.setData({ type: 'FeatureCollection', features: F }); else nomsVus = ''; }
 function places() { const z = map.getZoom(), mpp = 40075016 * Math.cos(map.getCenter().lat * Math.PI / 180) / (512 * 2 ** z), k = Math.max(0, Math.min(1, (z - 14) / .7));
-  for (const l of LIEUX) { l.el.classList.toggle('pt', z < 14 && !(CA && CA.grand(l))); l.el.style.zIndex = CA && CA.grand(l) ? 5 : ''; l.el.style.visibility = !visible(l) || CA && CA.sansRepere(l) || z < (document.body.classList.contains('carte') ? 10.8 : 11.5) || (OBJ.marcheur && OBJ.marcheur.vu && metres(OBJ.marcheur.p, l.p) < 45) ? 'hidden' : ''; l.el.classList.toggle('mini', !!forme(l) && z > 14.6); const h = forme(l) ? Math.max(...FORMES[l.id].map(x => x.h)) : 0; l.mk.setOffset([0, -h * k / mpp * Math.sin(map.getPitch() * Math.PI / 180) - (h ? 14 : 0)]); } noms(); }
+  for (const l of LIEUX) { const aj = !!(CA && CA.autreJour(l)); l.el.classList.toggle('pt', (z < 14 || aj) && !(CA && CA.grand(l))); l.el.classList.toggle('aj', aj); l.el.style.zIndex = CA && CA.grand(l) ? 5 : ''; l.el.style.visibility = !visible(l) || CA && CA.sansRepere(l) || z < (document.body.classList.contains('carte') ? 10.8 : 11.5) || (OBJ.marcheur && OBJ.marcheur.vu && metres(OBJ.marcheur.p, l.p) < 45) ? 'hidden' : ''; l.el.classList.toggle('mini', !!forme(l) && z > 14.6); const h = forme(l) ? Math.max(...FORMES[l.id].map(x => x.h)) : 0; l.mk.setOffset([0, -h * k / mpp * Math.sin(map.getPitch() * Math.PI / 180) - (h ? 14 : 0)]); } noms(); }
 const ouvre = h => { const e = $('fiche'); $('modes').hidden = true; e.className = ''; e.innerHTML = `<button class="x" type="button" aria-label="Fermer">✕</button>${h}`; e.hidden = false; e.querySelector('.x').onclick = () => e.hidden = true; return e; };
 const pastilles = (T, s) => `<div class="pas">${Object.entries(T).map(([k, n]) => `<button type="button" data-s="${k}" class="${k === s ? 'on' : ''}" style="--c:${COUL[k]}">${n}</button>`).join('')}</div>`;
 /* ───────── La fiche complète d’un lieu, par-dessus la carte (la simulation attend dessous) ───────── */

@@ -1,16 +1,3 @@
-01-01T20:39:38    … overpass.private.coffee 0 s http 504
-01-01T20:40:08    … overpass.kumi.systems 0 s http 504
-01-01T20:40:39    … overpass-api.de 1 s fetch failed
-01-01T20:40:39 ✅ Dresde : {"train":24,"bateau":12} (incomplet) · 152 Ko · 371 s
-01-01T20:40:40    … overpass.private.coffee 0 s http 504
-01-01T20:40:47    … overpass.kumi.systems 0 s http 504
-01-01T20:40:59    … overpass-api.de 1 s fetch failed
-01-01T20:41:30    … overpass.private.coffee 0 s http 504
-01-01T20:42:00    … overpass.kumi.systems 0 s http 504
-01-01T20:42:30    … overpass-api.de 1 s fetch failed
-01-01T20:42:40    … overpass.private.coffee 0 s http 504
-01-01T20:42:46    … overpass.private.coffee 0 s http 504
-01-01T20:42:59    … overpass.kumi.systems 0 s http 504
 01-01T20:43:29    … overpass-api.de 1 s fetch failed
 01-01T20:44:00    … overpass.private.coffee 0 s http 504
 01-01T20:44:30    … overpass.kumi.systems 0 s http 504
@@ -398,3 +385,16 @@
 01-01T23:14:27 ✅ Sarajevo : {"tram":6,"bus":19} · 110 Ko · 0 s
 01-01T23:14:29 ✅ Banja Luka : {"train":2,"bus":1} · 12 Ko · 0 s
 01-01T23:14:29 ✅ Zenica : {"bus":5} · 100 Ko · 0 s
+01-01T23:14:32 ✅ Tuzla : {"bus":4} · 40 Ko · 0 s
+01-01T23:14:56 ⬇️ montenegro 35 Mo, 24 s
+01-01T23:14:58 ✅ Dubrovnik : {"bus":18,"bateau":11} · 148 Ko · 0 s
+01-01T23:15:56 ⬇️ serbia 246 Mo, 59 s
+01-01T23:15:59 ✅ Belgrade : {"tram":12,"train":65,"bus":74,"bateau":4} · 620 Ko · 0 s
+01-01T23:16:01 ✅ Niš : {"train":15,"bus":16} · 109 Ko · 0 s
+01-01T23:16:03 ✅ Novi Sad : {"train":34,"bus":21,"bateau":3} · 145 Ko · 0 s
+01-01T23:16:04 ✅ Kragujevac : {"train":11,"bus":22} · 140 Ko · 0 s
+01-01T23:16:05 ✅ Čačak : {"train":12,"bus":6} · 40 Ko · 0 s
+01-01T23:16:35 ⬇️ bulgaria 181 Mo, 30 s
+01-01T23:16:37 ✅ Sofia : {"metro":4,"tram":17,"train":2,"bus":58} · 395 Ko · 0 s
+01-01T23:16:39 ✅ Plovdiv : {"train":1,"bus":29} · 176 Ko · 0 s
+01-01T23:16:41 ✅ Varna : {"train":2,"bus":42,"bateau":2} · 252 Ko · 0 s

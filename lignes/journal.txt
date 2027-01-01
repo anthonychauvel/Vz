@@ -349,3 +349,17 @@
 01-01T21:32:55    … overpass.kumi.systems 0 s http 504
 01-01T21:33:25    … overpass-api.de 1 s fetch failed
 01-01T21:33:25 ✅ Florence : {"train":2,"bus":78} (incomplet) · 471 Ko · 377 s
+01-01T21:33:32    … overpass.private.coffee 0 s http 504
+01-01T21:33:38    … overpass.private.coffee 0 s http 504
+01-01T21:33:51    … overpass.kumi.systems 0 s http 504
+01-01T21:34:21    … overpass-api.de 1 s fetch failed
+01-01T21:34:51    … overpass.private.coffee 0 s http 504
+01-01T21:35:22    … overpass.kumi.systems 0 s http 504
+01-01T21:35:22    … overpass-api.de 1 s fetch failed
+01-01T21:35:29    … overpass.private.coffee 0 s http 504
+01-01T21:35:41    … overpass.kumi.systems 0 s http 504
+01-01T21:36:11    … overpass-api.de 1 s fetch failed
+01-01T21:36:42    … overpass.private.coffee 0 s http 504
+01-01T21:37:12    … overpass.kumi.systems 0 s http 504
+01-01T21:37:13    … overpass-api.de 1 s fetch failed
+01-01T21:37:29 ✅ Venise : {"tram":3,"bateau":98} (incomplet) · 76 Ko · 242 s

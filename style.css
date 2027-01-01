@@ -10,7 +10,7 @@ button{cursor:pointer;touch-action:manipulation}
 #res p{margin:0;padding:10px 14px;border-top:1px solid #e6eaf2;color:#55607a}
 #b-fond{height:46px;padding:0 14px;border:0;border-radius:14px;background:#14213d;color:#fff;box-shadow:0 2px 12px #0005}
 #fps{position:fixed;z-index:4;top:calc(env(safe-area-inset-top) + 64px);left:12px;padding:3px 8px;border-radius:8px;background:#081226cc;color:#fff;font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none}
-#bas{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:520px;margin:auto;padding:6px;background:#fff;border-radius:18px;box-shadow:0 4px 20px #0006}
+#bas{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;max-width:520px;margin:auto;padding:6px;background:#fff;border-radius:18px;box-shadow:0 4px 20px #0006}
 #bas button{min-height:56px;padding:4px 2px;border:0;border-radius:13px;background:none;color:inherit;font-size:12px;line-height:1.2}
 #bas span{display:block;font-size:20px}
 #bas button.on{background:#14213d;color:#fff}
@@ -165,3 +165,4 @@ body.opt #vue:not([hidden])~#fps{display:block!important;top:auto;bottom:calc(en
 .qui1.plein{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .film #b-ret{display:none}.pont .f-b>div:last-child{grid-template-columns:repeat(6,1fr)}
 .ensuite{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin-top:8px;padding:6px 12px;border:1.5px solid #b9c3d6;border-radius:12px;background:#fff;color:#14213d;font:inherit;font-size:14px;text-align:left;cursor:pointer}.ensuite small{color:#55607a}.ensuite span{flex:1;min-width:0}.ensuite b{font-size:20px}
+.st{display:inline-block;white-space:nowrap}

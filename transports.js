@@ -1,6 +1,6 @@
 // Lignes de transport public d’une ville : métro, tram, train, bus, bateau. Source : OpenStreetMap (ODbL). Tracés et arrêts, sans horaires.
 // Une petite base par ville, faite à la première demande et gardée sur le téléphone (utilisable hors ligne).
-import { metres, overpass } from './trajets.js?v=12';
+import { metres, overpass } from './trajets.js?v=13';
 const BASE = 'labo-transports', CLE = n => new URL('data/transports/' + n + '.json', location.href).href;
 export const TYPES = { metro: ['🚇', 'Métro', '#6d28d9'], tram: ['🚋', 'Tram', '#0d9488'], train: ['🚆', 'Train', '#1e3a8a'], bus: ['🚌', 'Bus', '#2563eb'], bateau: ['⛴️', 'Bateau', '#0369a1'] };
 const TYPE = { subway: 'metro', monorail: 'metro', light_rail: 'tram', tram: 'tram', funicular: 'tram', aerialway: 'tram', train: 'train', railway: 'train', bus: 'bus', trolleybus: 'bus', ferry: 'bateau' };
@@ -11,12 +11,12 @@ function morceaux(M) { const O = []; let a = null; for (const w of M) { if (w.le
 // « 00:05 », « 10 », « 00:15:00 » → minutes entre deux passages
 const inter = t => { const x = String(t || ''), m = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(x), v = m ? +m[1] * 60 + +m[2] : /^\d{1,3}$/.test(x) ? +x : 0; return v >= 1 && v <= 180 ? v : 0; };
 const coul = (c, t) => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c || '') ? c : TYPES[t][2];
-function lignesDe(R) {
+function lignesDe(R, sansG) {
   const N = new Map(); for (const e of R) if (e.type !== 'relation') { const p = e.center ? [e.center.lon, e.center.lat] : e.lat != null ? [e.lon, e.lat] : null; if (p) N.set(e.type[0] + e.id, [((e.tags || {}).name || '').slice(0, 60), ...net(p)]); }
   const L = new Map(), vu = new Set(); for (const r of R) { if (r.type !== 'relation' || vu.has(r.id)) continue; vu.add(r.id); const t = r.tags || {}, y = TYPE[t.route]; if (!y) continue; const ref = (t.ref || '').slice(0, 18) || (t.name || '?').split(/[:(]/)[0].trim().slice(0, 28) || '?';
-    const g = morceaux((r.members || []).filter(m => m.type === 'way' && m.geometry && !/platform|stop|entr/.test(m.role || '')).map(m => m.geometry.filter(Boolean).map(q => [q.lon, q.lat]))).map(P => allege(P).map(net)).filter(P => P.length > 1); if (!g.length) continue;
+    const g = morceaux((r.members || []).filter(m => m.type === 'way' && m.geometry && !/platform|stop|entr/.test(m.role || '')).map(m => m.geometry.filter(Boolean).map(q => [q.lon, q.lat]))).map(P => allege(P).map(net)).filter(P => P.length > 1); if (!g.length && !sansG) continue;
     const S = role => { const O = []; for (const m of r.members || []) { if (!role.test(m.role || '')) continue; const a = N.get(m.type[0] + m.ref); if (a && a[0] && (!O.length || O[O.length - 1][0] !== a[0])) O.push(a); } return O; }; let s = S(/^stop/), p2 = S(/^platform/); if (p2.length > s.length) s = p2;
-    const id = y + '|' + ref; if (!L.has(id)) L.set(id, { t: y, ref, c: coul(t.colour, y), op: (t.operator || t.network || '').slice(0, 40), D: [] }); { const l = L.get(id), v = inter(t.interval); if (v && !(l.iv < v)) l.iv = v; } L.get(id).D.push({ de: (t.from || (s[0] || [''])[0]).slice(0, 50), a: (t.to || (s[s.length - 1] || [''])[0]).slice(0, 50), g, s }); }
+    const id = y + '|' + ref; if (!L.has(id)) L.set(id, { t: y, ref, c: coul(t.colour, y), op: (t.operator || t.network || '').slice(0, 40), D: [] }); { const l = L.get(id), v = inter(t.interval); if (v && !(l.iv < v)) l.iv = v; } L.get(id).D.push({ ...(sansG ? { id: r.id } : {}), de: (t.from || (s[0] || [''])[0]).slice(0, 50), a: (t.to || (s[s.length - 1] || [''])[0]).slice(0, 50), g, s }); }
   return L; }
 export async function construis(ville, lieux) { const k = 13 / 111.32, o = k / Math.cos(ville.p[1] * Math.PI / 180), bb = [ville.p[1] - k, ville.p[0] - o, ville.p[1] + k, ville.p[0] + o].map(v => v.toFixed(4)).join(',');
   const q = R => `[out:json][timeout:60];(${R})->.r;.r out body geom(${bb});(node(r.r)(${bb});way(r.r:"platform")(${bb}););out tags center qt;`;
@@ -47,8 +47,8 @@ export function trouve(B, a, b, max = 4) { const pres = p => { const O = []; for
   const c3 = troisLignes(B, a, b); if (c3 && (!R.length || c3.min < Math.min(...R.map(x => x.min)) - 4)) R.push(c3);
   const vus = new Set(); return { pied: metres(a, b) * 1.3 / PIED, R: R.sort((x, y) => x.min - y.min).filter(r => { const k = r.E.map(e => e.l.t + e.l.ref).join('>'); return !vus.has(k) && vus.add(k); }).filter((r, _, T) => !T.some(d => d.E.length < r.E.length && d.min <= r.min)).slice(0, max) }; }
 // le tracé réel entre deux arrêts d’une ligne
-export function portion(d, i, k) { const p = [d.s[i][1], d.s[i][2]], q = [d.s[k][1], d.s[k][2]]; let best = null; for (const g of d.g) { const pr = x => { let m = 1e9, w = 0; for (let n = 1; n < g.length; n++) { const c = metres(g[n - 1], g[n]), a = metres(g[n - 1], x), b = metres(g[n], x), t = Math.max(0, Math.min(1, (a * a - b * b + c * c) / (2 * c * c || 1))), z = [g[n - 1][0] + (g[n][0] - g[n - 1][0]) * t, g[n - 1][1] + (g[n][1] - g[n - 1][1]) * t], v = metres(z, x); if (v < m) { m = v; w = [n, z]; } } return [m, ...w]; }, A = pr(p), B = pr(q); if (A[0] > 250 || B[0] > 250) continue; const av = A[1] < B[1] || (A[1] === B[1] && metres(g[A[1] - 1], A[2]) < metres(g[A[1] - 1], B[2])), L = av ? [A[2], ...g.slice(A[1], B[1]), B[2]] : [A[2], ...g.slice(B[1], A[1]).reverse(), B[2]], n = A[0] + B[0]; if (!best || n < best.n) best = { n, L }; }
-  return best && best.L.length > 1 ? best.L : d.s.slice(i, k + 1).map(s => [s[1], s[2]]); }
+export function portion(d, i, k, tol = 250, vide) { const p = [d.s[i][1], d.s[i][2]], q = [d.s[k][1], d.s[k][2]]; let best = null; for (const g of d.g) { const pr = x => { let m = 1e9, w = 0; for (let n = 1; n < g.length; n++) { const c = metres(g[n - 1], g[n]), a = metres(g[n - 1], x), b = metres(g[n], x), t = Math.max(0, Math.min(1, (a * a - b * b + c * c) / (2 * c * c || 1))), z = [g[n - 1][0] + (g[n][0] - g[n - 1][0]) * t, g[n - 1][1] + (g[n][1] - g[n - 1][1]) * t], v = metres(z, x); if (v < m) { m = v; w = [n, z]; } } return [m, ...w]; }, A = pr(p), B = pr(q); if (A[0] > tol || B[0] > tol) continue; const av = A[1] < B[1] || (A[1] === B[1] && metres(g[A[1] - 1], A[2]) < metres(g[A[1] - 1], B[2])), L = av ? [A[2], ...g.slice(A[1], B[1]), B[2]] : [A[2], ...g.slice(B[1], A[1]).reverse(), B[2]], n = A[0] + B[0]; if (!best || n < best.n) best = { n, L }; }
+  return best && best.L.length > 1 ? best.L : vide ? null : d.s.slice(i, k + 1).map(s => [s[1], s[2]]); }
 
 /* ───────── jusqu’à trois lignes : de proche en proche, en gardant le meilleur temps à chaque arrêt ───────── */
 function troisLignes(B, a, b) { const D = [], G = new Map(), CE = .003, cel = (x, y) => Math.floor(x / CE) + ',' + Math.floor(y / CE); if (!B.L.length) return null;
@@ -69,12 +69,13 @@ function relie(L, la, lo, loin = 1500) { const X = []; for (const l of L) for (c
   for (const { x, N } of V) for (const [m, i] of N) for (const z of Z) for (const [n, k] of z.N) { if (x === z.x && i !== k) R.push({ c: acc(m) + roule(x, i, k) + bout_(n) + sens(i, k), E: [{ l: x.l, d: x.d, i, k }] }); }
   for (const { x, N } of V) for (const z of Z) { if (x.l === z.x.l) continue; for (let a = 0; a < x.d.s.length; a++) for (let b = 0; b < z.x.d.s.length; b++) { const q = metres(P(x.d.s[a]), P(z.x.d.s[b])); if (q > 350) continue; for (const [m, i] of N) { if (i === a) continue; for (const [n, k] of z.N) if (b !== k) R.push({ c: acc(m) + roule(x, i, a) + 3 + q * 1.25 / PIED + roule(z.x, b, k) + bout_(n) + sens(i, a) + sens(b, k), E: [{ l: x.l, d: x.d, i, k: a }, { l: z.x.l, d: z.x.d, i: b, k }] }); } } }
   R.sort((a, b) => a.c - b.c); return R[0] || null; }
-// une recherche par lieu, gardée sur le téléphone par l’appelant
-export async function regional(la, lo) { const c = p => p[1].toFixed(5) + ',' + p[0].toFixed(5), cherche = async f => (await overpass(`[out:json][timeout:60];${f}->.r;.r out body geom;(node(r.r);way(r.r:"platform"););out tags center qt;`, 60000)).elements, trie = R => [...lignesDe(R).values()].filter(l => l.D.some(d => d.s.length > 1));
-  // 1. une ligne qui va de la ville au lieu ; 2. sinon une correspondance (train puis crémaillère) ; 3. sinon la gare la plus proche, à moins de 6 km
-  const A = `relation["type"="route"]["route"~"${RAILS}"](around:1500,${c(lo)})`; let L = trie(await cherche(A)), x = relie(L, la, lo);
-  if (!x && L.length) { L = trie(await cherche(`${A}->.A;node(r.A)->.s;relation["type"="route"]["route"~"^(train|railway|light_rail|subway)$"](around.s:300)->.B;(.A;.B;)`)); x = relie(L, la, lo); }
-  if (!x) { L = trie(await cherche(`relation["type"="route"]["route"~"^(train|light_rail|subway)$"](around:6000,${c(lo)})`)); x = relie(L, la, lo, 6000); }
+// une recherche par lieu, gardée sur le téléphone par l’appelant. D’abord seulement les noms et les arrêts (petit, rapide) ; le tracé ensuite, pour les lignes choisies.
+export async function regional(la, lo) { const c = p => p[1].toFixed(5) + ',' + p[0].toFixed(5), T = '["route"~"^(train|railway|light_rail|subway)$"]', ARR = m => `(node(around${m})["railway"~"^(stop|station|halt)$"];node(around${m})["public_transport"="stop_position"];)->.t;relation(bn.t)${T}->.B;`;
+  const cherche = async f => { let E; try { E = (await overpass(`[out:json][timeout:25];${f}->.r;.r out body;(node(r.r:"stop");node(r.r:"stop_entry_only");node(r.r:"stop_exit_only");node(r.r:"platform"););out qt;way(r.r:"platform");out tags center qt;`, 28000, 1)).elements; } catch (e) { if (e.errors && e.errors.some(x => x.message === 'vide')) return []; throw e; } return [...lignesDe(E, 1).values()].filter(l => l.D.some(d => d.s.length > 1)); };
+  // 1. les lignes près du lieu et leurs correspondances (train puis crémaillère) ; 2. sinon une gare à moins de 6 km, puis de 16 km
+  let x = relie(await cherche(`relation["route"~"${RAILS}"](around:1500,${c(lo)})->.A;node(r.A)->.s;${ARR('.s:300')}(.A;.B;)`), la, lo);
+  for (const m of [6000, 16000]) if (!x && m < metres(la, lo) * .45) x = relie(await cherche(`${ARR(':' + m + ',' + c(lo))}(.B;)`), la, lo, m);
+  if (x) { const I = [...new Set(x.E.map(e => e.d.id))]; try { const E = (await overpass(`[out:json][timeout:25];relation(id:${I.join(',')});out geom;`, 28000, 1)).elements; for (const e of x.E) { const q = E.find(y => y.id === e.d.id); if (q) e.d.g = [...lignesDe([q]).values()].flatMap(l => l.D.flatMap(d => d.g)); } } catch (e) {} }
   if (!x) return null;
   // côté ville, on garde tous les arrêts de la première ligne : le meilleur dépend d’où on part (hôtel, visite) et du métro
   return { E: x.E.map((e, n) => { const av = e.i < e.k; let i = e.i; if (!n) { const pas = av ? -1 : 1; while (e.d.s[i + pas] && metres([e.d.s[i + pas][1], e.d.s[i + pas][2]], la) < 12000) i += pas; for (let q = i; q !== e.k; q -= pas) if (metres([e.d.s[q][1], e.d.s[q][2]], la) < 12000) { i = q; break; } }
@@ -82,3 +83,10 @@ export async function regional(la, lo) { const c = p => p[1].toFixed(5) + ',' + 
 // un morceau de ligne prêt à jouer, de l’arrêt i jusqu’au bout
 export const depuisR = (e, i) => { const s = e.s.slice(i), d = { g: [e.L], s: e.s }; return { l: e.l, de: s[0], a: s[s.length - 1], dir: e.dir, n: s.length - 1, m: lng(s, 0, s.length - 1), L: i ? portion(d, i, e.s.length - 1) : e.L }; };
 export const minutesR = E => E.reduce((s, e, i) => s + (i ? 4 : 0) + att(e.l) + e.m / (VIT[e.l.t] * (e.l.t === 'train' && e.m < 9000 ? .4 : 1)), 0), attente = att;
+
+// le vrai tracé d’une liaison connue (Elizabeth line, RER B, Leonardo Express…) : la ligne qui passe près des deux bouts, celle du bon nom d’abord
+export async function ligneEntre(a, b, nom, metro) { const c = p => p[1].toFixed(5) + ',' + p[0].toFixed(5), n = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), N = n(nom).replace(/^(rer|metro|train|ligne|navette)\s+/, ''), dd = metres(a, b);
+  const E = (await overpass(`[out:json][timeout:25];relation["route"~"^(${metro ? 'subway|light_rail|tram|monorail' : 'train|railway|light_rail'})$"](around:900,${c(a)})(around:900,${c(b)});out tags bb;`, 28000, 1)).elements.filter(e => e.type === 'relation');
+  const note = e => { const t = e.tags || {}, B = e.bounds, taille = B ? metres([B.minlon, B.minlat], [B.maxlon, B.maxlat]) / dd : 9; return ([t.ref, t.name, t.line, t.network].some(x => N && (n(x) === N || N.length > 2 && n(x).includes(N))) ? 0 : 50) + taille; }; E.sort((x, y) => note(x) - note(y));
+  for (const e of E.slice(0, 3)) { const q = (await overpass(`[out:json][timeout:25];relation(id:${e.id});out geom;`, 28000, 1)).elements[0], g = q ? [...lignesDe([q], 1).values()].flatMap(l => l.D.flatMap(d => d.g)) : [], L = portion({ g, s: [['', ...a], ['', ...b]] }, 0, 1, 900, 1); if (L && L.length > 5 && lng(L.map(p => ['', ...p]), 0, L.length - 1) < dd * 2.2) return L; }
+  return null; }

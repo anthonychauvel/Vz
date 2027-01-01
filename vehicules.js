@@ -1,7 +1,7 @@
 // Véhicules 3D dessinés pour Vezoria, entièrement par ce code : aucun fichier, aucun modèle repris. Chargés seulement pour la simulation.
 // Mesures en mètres, sol à y = 0, ils avancent vers −Z.
 import * as THREE from './vendor/three.module.min.js';
-import { VEH } from './trajets.js?v=12';
+import { VEH } from './trajets.js?v=13';
 const T2 = Math.PI * 2, mat = (c, r = .45, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, ...o });
 function toile(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 const mesh = (g, geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; }, boite = (g, w, h, l, x, y, z, m) => mesh(g, new THREE.BoxGeometry(w, h, l), m, x, y, z);

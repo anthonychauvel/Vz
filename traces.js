@@ -1,6 +1,6 @@
 // Le tracé découpé en morceaux : à pied, en voiture, en train, en avion, en bateau. Les mêmes règles et le même rangement que Vezoria
 // (« @début-fin » = mode choisi à la main), pour que le choix fait ici se voie là-bas, et l’inverse.
-import { metres, trace } from './trajets.js?v=12';
+import { metres, trace } from './trajets.js?v=13';
 export const MOD = { foot: ['🚶', 'À pied'], car: ['🚗', 'Voiture ou bus'], rail: ['🚆', 'Train'], plane: ['✈️', 'Avion'], boat: ['⛴️', 'Bateau'] };
 const DEPUIS = { avion: 'plane', train: 'rail', bus: 'car', voiture: 'car', taxi: 'car', bateau: 'boat', pied: 'foot' }, TROU = 2500, H = 3600e3;
 export const long = P => P.reduce((s, p, i) => i ? s + metres(P[i - 1], p) : 0, 0);

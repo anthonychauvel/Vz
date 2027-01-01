@@ -25,7 +25,10 @@ export const metres = (a, b) => { const k = Math.cos((a[1] + b[1]) / 2 * Math.PI
 const long = L => L.reduce((s, p, i) => i ? s + metres(L[i - 1], p) : 0, 0);
 const json = async (u, o, ms = 25000) => { const r = await fetch(u, { ...o, signal: AbortSignal.timeout(ms) }); if (!r.ok) throw new Error('http ' + r.status); return r.json(); };
 // deux serveurs d’abord, un troisième en secours
-export const overpass = (q, ms = 30000) => demande_(q, ms, ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']).catch(() => demande_(q, ms, ['https://overpass.private.coffee/api/interpreter']));
+// pas plus de deux demandes à la fois (au-delà, le service refuse) ; ce que l’utilisateur attend passe devant
+let ovN = 0; const ovF = []; const ovVa = () => { while (ovN < 2 && ovF.length) { const x = ovF.shift(); ovN++; x(); } };
+export const overpass = (q, ms, vite) => new Promise((ok, ko) => { ovF[vite ? 'unshift' : 'push'](() => overpass_(q, ms).then(ok, ko).finally(() => { ovN--; ovVa(); })); ovVa(); });
+const overpass_ = (q, ms = 30000) => demande_(q, ms, ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']).catch(() => demande_(q, ms, ['https://overpass.private.coffee/api/interpreter']));
 const demande_ = (q, ms, U) => Promise.any(U.map(u => json(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, ms).then(j => { if (!j.elements || !j.elements.length) throw new Error('vide'); return j; })));
 
 // met bout à bout les tronçons d’une ligne, dans l’ordre
@@ -39,7 +42,7 @@ async function ligne(t) { const [a, b] = t.p, x = t.p.map(p => p[0]), y = t.p.ma
 // deux services publics : si le premier ne répond pas, on essaie le second
 const route = async p => { const q = `/route/v1/driving/${p.map(q => q.join(',')).join(';')}?overview=full&geometries=geojson`; let j; try { j = await json('https://routing.openstreetmap.de/routed-car' + q, {}, 8000); } catch (e) { j = await json('https://router.project-osrm.org' + q, {}, 8000); } return j.routes[0].geometry.coordinates; };
 // par les gares de la ligne : sans elles, Heathrow → Paddington passait par la Piccadilly line. Un détour (mauvaise voie) : on garde la ligne de gare en gare.
-const long_ = L => L.reduce((s, q, i) => i ? s + metres(L[i - 1], q) : 0, 0), railVia = async V => { const L = await rail(V); return long_(L) < long_(V) * 1.25 ? L : V; };
+const long_ = L => L.reduce((s, q, i) => i ? s + metres(L[i - 1], q) : 0, 0), railVia = async V => { const L = await rail(V); if (!(long_(L) < long_(V) * 1.25)) throw new Error('détour'); return L; };
 const rail = async p => (await json('https://brouter.de/brouter?lonlats=' + p.map(q => q.join(',')).join('|') + '&profile=rail&alternativeidx=0&format=geojson', {}, 40000)).features[0].geometry.coordinates.map(q => [q[0], q[1]]);
 // à pied, avec les traversées en bateau repérées : { L, m, S: [{ b: 1 si bateau, L, m, nom }] }. Un bateau n’est jamais une marche.
 export async function pietons(p, ms = 9000) { const j = await json('https://routing.openstreetmap.de/routed-foot/route/v1/foot/' + p.map(q => q.map(x => x.toFixed(5)).join(',')).join(';') + '?overview=false&steps=true&geometries=geojson', {}, ms), S = [];

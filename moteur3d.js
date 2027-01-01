@@ -2,7 +2,7 @@
 import * as THREE from './vendor/three.module.min.js';
 import { avion, ombre, reflets } from './avion.js?v=2';
 import { voyageur } from './perso.js?v=5';
-export { rame } from './vehicules.js?v=6';
+export { rame } from './vehicules.js?v=7';
 
 const scene = o => { const s = new THREE.Scene(); s.add(new THREE.HemisphereLight(0xffffff, 0x8899bb, 2.2)); const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(-40, 90, 60); s.add(d, o); return s; };
 // Les modèles regardent vers −Z (le nord), Y vers le haut, et tiennent dans une taille de 1

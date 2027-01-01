@@ -1,15 +1,3 @@
-01-01T20:56:13    … overpass.private.coffee 0 s http 504
-01-01T20:56:19    … overpass.kumi.systems 0 s http 504
-01-01T20:56:32    … overpass-api.de 1 s fetch failed
-01-01T20:57:02    … overpass.private.coffee 0 s http 504
-01-01T20:57:32    … overpass.kumi.systems 0 s http 504
-01-01T20:58:04    … overpass-api.de 2 s fetch failed
-01-01T20:58:04 ✅ Zurich : {"metro":1,"tram":19,"train":42,"bateau":14,"cable":2} (incomplet) · 454 Ko · 397 s
-01-01T20:58:06    … overpass.private.coffee 0 s http 504
-01-01T20:58:12    … overpass.kumi.systems 0 s http 504
-01-01T20:58:25    … overpass-api.de 1 s fetch failed
-01-01T20:58:55    … overpass.private.coffee 0 s http 504
-01-01T20:59:25    … overpass.kumi.systems 0 s http 504
 01-01T20:59:56    … overpass-api.de 1 s fetch failed
 01-01T20:59:56    … overpass.private.coffee 0 s http 504
 01-01T21:00:03    … overpass.kumi.systems 0 s http 504
@@ -398,3 +386,15 @@
 01-01T23:23:25 ✅ Mersin : {"bateau":2} · 1 Ko · 0 s
 01-01T23:23:25 ✅ Eskişehir : {"tram":4} · 11 Ko · 0 s
 01-01T23:23:26 ✅ Şanlıurfa : {} · 0 Ko · 0 s
+01-01T23:23:28 ✅ Malatya : {"bus":3,"bateau":1} · 17 Ko · 0 s
+01-01T23:23:31 ✅ Sultangazi : {"metro":12,"tram":10,"train":3,"bus":46,"bateau":80} · 554 Ko · 1 s
+01-01T23:23:35 ✅ Maltepe : {"metro":12,"tram":10,"train":2,"bus":35,"bateau":83} · 495 Ko · 1 s
+01-01T23:23:35 ✅ Erzurum : {} · 0 Ko · 0 s
+01-01T23:24:08 ⬇️ egypt 180 Mo, 33 s
+01-01T23:24:09 ✅ Le Caire : {"metro":5,"train":1,"bateau":3} · 32 Ko · 0 s
+01-01T23:24:09 ✅ Alexandrie : {} · 0 Ko · 0 s
+01-01T23:24:09 ✅ Louxor : {"bateau":4} · 2 Ko · 0 s
+01-01T23:25:08 ⬇️ morocco 245 Mo, 59 s
+01-01T23:25:10 ✅ Marrakech : {"bus":37} · 179 Ko · 0 s
+01-01T23:25:12 ✅ Casablanca : {"tram":4,"train":5,"bus":36} · 239 Ko · 0 s
+01-01T23:25:13 ✅ Rabat : {"tram":2,"train":4,"bus":32} · 206 Ko · 0 s

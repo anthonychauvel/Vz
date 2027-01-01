@@ -34,3 +34,18 @@
 01-01T19:50:28    … overpass-api.de 1 s fetch failed
 01-01T19:51:13    … overpass.private.coffee 32 s http 504
 01-01T19:52:06 ✅ Anvers : {"tram":12,"train":16,"bus":44,"bateau":10} · 442 Ko · 120 s
+01-01T19:52:12    … overpass.kumi.systems 0 s http 504
+01-01T19:52:23    … overpass.kumi.systems 0 s http 504
+01-01T19:53:08    … overpass.kumi.systems 0 s http 504
+01-01T19:53:14    … overpass.kumi.systems 0 s http 504
+01-01T19:53:26    … overpass-api.de 1 s fetch failed
+01-01T19:53:57    … overpass.private.coffee 0 s http 504
+01-01T19:54:27    … overpass.kumi.systems 0 s http 504
+01-01T19:54:58    … overpass-api.de 1 s fetch failed
+01-01T19:54:58 ✅ Gand : {"tram":4,"train":19,"bus":58} · 607 Ko · 170 s
+01-01T19:55:22    … overpass.private.coffee 0 s http 504
+01-01T19:55:28    … overpass.private.coffee 0 s http 504
+01-01T19:55:28 ❌ Londres → harry potter studio http 504
+01-01T19:55:28    … overpass.kumi.systems 0 s http 504
+01-01T19:55:35    … overpass-api.de 1 s fetch failed
+01-01T19:55:47    … overpass.private.coffee 0 s http 504

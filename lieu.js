@@ -28,7 +28,7 @@ export function ohDay(oh, iso){
 }
 export const ohNow = (ranges, hm) => (ranges || []).some(r=>{ const [a, b] = r.replace('+', '').split('-'); return hm >= a.padStart(5, '0') && hm < (b === '24:00' ? '24:00' : b.padStart(5, '0')); });
 
-const lire = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, ranger = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lire = k => { try { return JSON.parse(LS.getItem(k)); } catch (e) { return null; } }, ranger = (k, v) => { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), VIDES = new Set('de du des la le les l d et a au aux en the of and di del della von der die das el los las san saint sainte st ste'.split(' ')), mots = x => norm(x).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(z => z.length > 1 && !VIDES.has(z));
 // l’article doit vraiment parler de CE lieu, jamais de la commune ou du quartier
 const accord = (nom, titre) => { const n = mots(nom), t = new Set(mots(titre)); return n.length ? n.filter(z => t.has(z)).length / n.length : 0; };

@@ -153,3 +153,7 @@ body.opt #vue:not([hidden])~#fps{display:block!important;top:auto;bottom:calc(en
 .quib{display:flex;align-items:center;gap:6px;margin:4px 0 6px;font-size:16px}.quib small{padding:1px 8px;border-radius:9px;background:#fff4d6;color:#7a4b00;font-size:13px}.tete{flex:none;width:34px;height:34px;border:3px solid var(--c);border-radius:50%;overflow:hidden;background:#eef2f9}.tete img{display:block;width:52px;height:auto;margin:-1px 0 0 -12px}.tete+.tete{margin-left:-12px}#fiche .act:disabled{opacity:.45}
 .j1{display:block;font-weight:400;font-size:11px;color:#55607a}
 .pin.aj:not(.pt):not(.mini) i{width:26px;height:26px;border-width:2px;font-size:13px}
+#b-ret{position:fixed;z-index:6;left:12px;top:calc(env(safe-area-inset-top,0px) + 10px);width:46px;height:46px;border:0;border-radius:50%;background:#14213d;color:#fff;font-size:18px;box-shadow:0 3px 12px #0005}
+.simu #b-ret,.guidage #b-ret,.film #b-ret{opacity:.85}.recit{white-space:pre-wrap}
+.pont #top{left:66px}.pont #vue,.pont #b-trajets{display:none!important}
+.pont #haut{left:66px}

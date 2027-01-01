@@ -1,14 +1,3 @@
-01-01T21:03:43    … overpass-api.de 1 s fetch failed
-01-01T21:04:13    … overpass.private.coffee 0 s http 504
-01-01T21:04:44    … overpass.kumi.systems 0 s http 504
-01-01T21:05:14    … overpass-api.de 1 s fetch failed
-01-01T21:05:14 ✅ Genève : {"train":21,"bateau":8} (incomplet) · 209 Ko · 429 s
-01-01T21:05:38    … overpass.private.coffee 0 s http 504
-01-01T21:05:44    … overpass.private.coffee 0 s http 504
-01-01T21:05:57    … overpass.kumi.systems 0 s http 504
-01-01T21:06:29    … overpass-api.de 2 s fetch failed
-01-01T21:06:59    … overpass.private.coffee 0 s http 504
-01-01T21:07:29    … overpass.kumi.systems 0 s http 504
 01-01T21:07:30    … overpass-api.de 1 s fetch failed
 01-01T21:07:36    … overpass.private.coffee 0 s http 504
 01-01T21:08:10 ✅ Bâle : {"tram":15,"bus":28,"bateau":19} (incomplet) · 303 Ko · 176 s
@@ -398,3 +387,14 @@
 01-01T23:27:48 ✅ Abou Dabi : {"bus":6} · 28 Ko · 0 s
 01-01T23:27:49 ✅ Doha : {"metro":3,"tram":7,"bus":1,"bateau":2} · 36 Ko · 0 s
 01-01T23:27:50 ✅ Riyadh : {"metro":6,"tram":1} · 27 Ko · 0 s
+01-01T23:27:53 ✅ Dubai AE : {"metro":6,"tram":2,"bus":2,"bateau":16} · 50 Ko · 0 s
+01-01T23:27:54 ✅ Jeddah : {"bateau":1} · 1 Ko · 0 s
+01-01T23:27:55 ✅ Sharjah : {"metro":6,"tram":2,"bus":3,"bateau":16} · 53 Ko · 0 s
+01-01T23:27:56 ✅ Mecca : {"metro":1,"bus":11} · 79 Ko · 0 s
+01-01T23:27:56 ✅ Medina : {} · 0 Ko · 0 s
+01-01T23:28:50 ⬇️ kanto 534 Mo, 53 s
+01-01T23:28:55 ✅ Tokyo : {"metro":34,"tram":6,"train":100,"bus":47,"bateau":19} · 1015 Ko · 1 s
+01-01T23:29:00 ✅ Yokohama : {"metro":30,"tram":4,"train":56,"bus":26,"bateau":26} · 702 Ko · 1 s
+01-01T23:29:05 ✅ Saitama : {"metro":29,"tram":6,"train":83,"bus":40,"bateau":9} · 730 Ko · 1 s
+01-01T23:29:08 ✅ Chiba : {"metro":22,"tram":2,"train":39,"bus":15,"bateau":15} · 410 Ko · 0 s
+01-01T23:29:13 ✅ Honchō : {"metro":33,"tram":4,"train":81,"bus":48,"bateau":20} · 757 Ko · 1 s

@@ -25,3 +25,12 @@
 01-01T19:48:42    … overpass-api.de 0 s http 429
 01-01T19:48:49    … overpass.kumi.systems 0 s http 504
 01-01T19:49:03 ✅ Brest : {"tram":2,"train":3,"bus":52,"bateau":7,"cable":1} · 410 Ko · 30 s
+01-01T19:49:11 ✅ Rotterdam → moulins de zaanse schans ES (Rotterdam Centraal → Amsterdam Centraal) + S73 (Amsterdam Centraal → Zaandijk Zaanse Schans)
+01-01T19:49:29 ✅ Grenoble : {"tram":6,"train":8,"bus":90} · 1048 Ko · 18 s
+01-01T19:49:35    … overpass-api.de 0 s http 429
+01-01T19:50:06 ✅ Bruxelles : {"metro":4,"tram":19,"train":32,"bus":90,"bateau":9} · 906 Ko · 37 s
+01-01T19:50:06    … overpass.private.coffee 0 s http 504
+01-01T19:50:22    … overpass-api.de 0 s http 429
+01-01T19:50:28    … overpass-api.de 1 s fetch failed
+01-01T19:51:13    … overpass.private.coffee 32 s http 504
+01-01T19:52:06 ✅ Anvers : {"tram":12,"train":16,"bus":44,"bateau":10} · 442 Ko · 120 s

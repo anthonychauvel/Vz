@@ -121,3 +121,20 @@
 01-01T20:24:29    … overpass.kumi.systems 0 s http 504
 01-01T20:24:48    … overpass.kumi.systems 0 s http 504
 01-01T20:25:13 ✅ Hambourg : {"metro":4,"tram":4,"train":19,"bus":45,"bateau":14} · 548 Ko · 105 s
+01-01T20:25:15    … overpass.kumi.systems 0 s http 504
+01-01T20:25:21    … overpass.kumi.systems 0 s http 504
+01-01T20:25:21 ❌ Londres → stonehenge http 504
+01-01T20:25:21    … overpass-api.de 1 s fetch failed
+01-01T20:25:28    … overpass.private.coffee 0 s http 504
+01-01T20:25:40    … overpass.kumi.systems 0 s http 504
+01-01T20:26:11    … overpass-api.de 1 s fetch failed
+01-01T20:26:41    … overpass.private.coffee 0 s http 504
+01-01T20:27:11    … overpass.kumi.systems 0 s http 504
+01-01T20:27:12    … overpass-api.de 1 s fetch failed
+01-01T20:27:18    … overpass.private.coffee 0 s http 504
+01-01T20:27:30    … overpass.kumi.systems 0 s http 504
+01-01T20:28:01    … overpass-api.de 1 s fetch failed
+01-01T20:28:31    … overpass.private.coffee 0 s http 504
+01-01T20:29:02    … overpass.kumi.systems 0 s http 504
+01-01T20:29:02    … overpass-api.de 1 s fetch failed
+01-01T20:29:08    … overpass.private.coffee 0 s http 504

@@ -1,11 +1,3 @@
-01-01T19:29:45 ❌ LIS Métro, ligne rouge introuvable
-01-01T19:29:54 ➖ Marseille → pont du gard pas de train
-01-01T19:30:01    … overpass-api.de 0 s http 429
-01-01T19:30:08    … overpass.kumi.systems 1 s http 504
-01-01T19:30:21    … overpass.private.coffee 0 s http 504
-01-01T19:30:59 ✅ Nice : {"tram":4,"train":11,"bus":74,"bateau":11} · 998 Ko · 65 s
-01-01T19:31:12 ✅ Bordeaux : {"tram":6,"train":14,"bus":41,"bateau":4} · 374 Ko · 13 s
-01-01T19:31:19    … overpass-api.de 0 s http 429
 01-01T19:31:26    … overpass.kumi.systems 0 s http 504
 01-01T19:31:48    … overpass.private.coffee 0 s http 504
 01-01T19:31:57 ✅ Toulouse : {"metro":2,"tram":1,"train":60,"bus":54,"cable":1} · 544 Ko · 45 s
@@ -395,3 +387,14 @@
 01-01T21:49:36 ⬇️ noord-brabant 208 Mo, 59 s
 01-01T21:50:01 ⬇️ utrecht 100 Mo, 25 s
 01-01T21:50:05 ✅ Rotterdam : {"metro":5,"tram":19,"train":14,"bus":31,"bateau":45} · 415 Ko · 1 s
+01-01T21:50:35 ⬇️ koeln-regbez 226 Mo, 27 s
+01-01T21:50:58 ⬇️ duesseldorf-regbez 218 Mo, 23 s
+01-01T21:51:05 ✅ Cologne : {"metro":7,"tram":26,"train":29,"bus":25,"bateau":8} · 393 Ko · 1 s
+01-01T21:51:10 ✅ Bonn : {"tram":20,"train":24,"bus":39,"bateau":9} · 527 Ko · 1 s
+01-01T21:52:16 ⬇️ sachsen 271 Mo, 66 s
+01-01T21:52:34 ⬇️ ustecky 113 Mo, 18 s
+01-01T21:52:39 ✅ Dresde : {"metro":1,"tram":14,"train":24,"bus":32,"bateau":14,"cable":1} · 667 Ko · 1 s
+01-01T21:53:00 ⬇️ thueringen 161 Mo, 20 s
+01-01T21:53:30 ⬇️ sachsen-anhalt 179 Mo, 30 s
+01-01T21:53:35 ✅ Leipzig : {"tram":23,"train":28,"bus":26,"bateau":14} · 507 Ko · 1 s
+01-01T21:53:40 ✅ Chemnitz : {"tram":10,"train":11,"bus":38,"bateau":4,"cable":1} · 597 Ko · 0 s

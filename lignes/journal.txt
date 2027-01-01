@@ -322,3 +322,21 @@
 01-01T21:23:55    … overpass-api.de 1 s fetch failed
 01-01T21:24:25    … overpass.private.coffee 0 s http 504
 01-01T21:24:56    … overpass.kumi.systems 0 s http 504
+01-01T21:25:27    … overpass-api.de 2 s fetch failed
+01-01T21:25:28    … overpass.private.coffee 0 s http 504
+01-01T21:25:34    … overpass.kumi.systems 0 s http 504
+01-01T21:25:47    … overpass-api.de 1 s fetch failed
+01-01T21:26:35 ✅ Milan : {"metro":5,"tram":18,"bateau":2} (incomplet) · 109 Ko · 318 s
+01-01T21:26:35    … overpass.private.coffee 0 s http 504
+01-01T21:26:41    … overpass.private.coffee 0 s http 504
+01-01T21:26:41 ❌ Prague → kutna hora http 504
+01-01T21:27:08 ✅ Naples : {"metro":3,"tram":13,"train":12,"bus":41,"bateau":21} · 311 Ko · 27 s
+01-01T21:27:08    … overpass.kumi.systems 0 s http 504
+01-01T21:27:15    … overpass.kumi.systems 0 s http 504
+01-01T21:27:27    … overpass-api.de 1 s fetch failed
+01-01T21:27:58    … overpass.private.coffee 0 s http 504
+01-01T21:28:28    … overpass.kumi.systems 0 s http 504
+01-01T21:28:58    … overpass-api.de 1 s fetch failed
+01-01T21:29:04    … overpass.private.coffee 0 s http 504
+01-01T21:29:10    … overpass.private.coffee 0 s http 504
+01-01T21:29:22    … overpass.kumi.systems 0 s http 504

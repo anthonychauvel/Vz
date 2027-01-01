@@ -340,3 +340,12 @@
 01-01T21:29:04    … overpass.private.coffee 0 s http 504
 01-01T21:29:10    … overpass.private.coffee 0 s http 504
 01-01T21:29:22    … overpass.kumi.systems 0 s http 504
+01-01T21:29:54    … overpass-api.de 2 s fetch failed
+01-01T21:30:25    … overpass.private.coffee 0 s http 504
+01-01T21:31:03    … overpass.kumi.systems 0 s http 504
+01-01T21:31:42    … overpass.kumi.systems 33 s http 504
+01-01T21:31:54    … overpass-api.de 1 s fetch failed
+01-01T21:32:24    … overpass.private.coffee 0 s http 504
+01-01T21:32:55    … overpass.kumi.systems 0 s http 504
+01-01T21:33:25    … overpass-api.de 1 s fetch failed
+01-01T21:33:25 ✅ Florence : {"train":2,"bus":78} (incomplet) · 471 Ko · 377 s

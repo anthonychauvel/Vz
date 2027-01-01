@@ -2,7 +2,7 @@
 // Rien n’est figé : chaque choix est rangé par trajet. Une visite retirée, une visite ajoutée, un hôtel enfin trouvé : le reste du plan est gardé, seul ce qui a changé est redemandé.
 import { metres, trace } from './trajets.js?v=7';
 import { TYPES as TP, trouve, portion } from './transports.js?v=4';
-import { jours, memeVille, aeroports } from './voyage.js?v=7';
+import { jours, memeVille, aeroports } from './voyage.js?v=8';
 import { liaison, durees } from './liaisons.js?v=1';
 const DEBUT = 9.5 * 60, FIN = 18.5 * 60, PAR_JOUR = 5;
 export function simulation(C) {

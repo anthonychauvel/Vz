@@ -10,6 +10,7 @@ const L = {
   AMS: ['train', 'Train', 'Amsterdam Centraal', 17, [4.7616, 52.3094], [4.9003, 52.3789]], FRA: ['train', 'S-Bahn', 'Francfort Hbf', 15, [8.5707, 50.0512], [8.6632, 50.1070]], MUC: ['train', 'S-Bahn', 'Marienplatz', 40, [11.7861, 48.3538], [11.5755, 48.1372]], BER: ['train', 'Train FEX', 'Berlin Hbf', 25, [13.5107, 52.3646], [13.3694, 52.5251]], VIE: ['train', 'Train', 'Wien Mitte', 22, [16.5633, 48.1205], [16.3852, 48.2063]], ZRH: ['train', 'Train', 'Zürich HB', 12, [8.5624, 47.4504], [8.5402, 47.3782]], GVA: ['train', 'Train', 'Genève-Cornavin', 8, [6.1112, 46.2310], [6.1424, 46.2104]], CPH: ['train', 'Train', 'København H', 15, [12.6493, 55.6296], [12.5645, 55.6728]], ARN: ['train', 'Arlanda Express', 'Stockholm Centrale', 20, [17.9294, 59.6498], [18.0581, 59.3303]], OSL: ['train', 'Train', 'Oslo S', 23, [11.0966, 60.1932], [10.7528, 59.9111]],
   IST: ['metro', 'Métro M11', 'Gayrettepe', 35, [28.7305, 41.2568], [29.0135, 41.0685], ['subway', 'M11']], NTE: ['bus', 'Navette', 'gare de Nantes', 25, [-1.6010, 47.1580], [-1.5416, 47.2175]]
 };
+export const CODES = Object.keys(L);
 export const liaison = code => { const x = L[code]; return x && { v: x[0], nom: x[1], gare: x[2], min: x[3], p: [x[4], x[5]], ligne: x[6], via: x[7] }; };
 
 // combien de temps sur place : le tour, ou la visite complète. Des habitudes, pas des horaires.

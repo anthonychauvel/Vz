@@ -28,7 +28,9 @@ const json = async (u, o, ms = 25000) => { const r = await fetch(u, { ...o, sign
 // deux serveurs d’abord, un troisième en secours
 // pas plus de deux demandes à la fois (au-delà, le service refuse) ; ce que l’utilisateur attend passe devant
 let ovN = 0; const ovF = []; const ovVa = () => { while (ovN < 2 && ovF.length) { const x = ovF.shift(); ovN++; x(); } };
-export const overpass = (q, ms, vite) => new Promise((ok, ko) => { ovF[vite ? 'unshift' : 'push'](() => overpass_(q, ms).then(ok, ko).finally(() => { ovN--; ovVa(); })); ovVa(); });
+// le robot (robot/lignes.mjs) passe par sa propre file, plus lente et plus patiente
+let voie = null; export const parLeRobot = f => { voie = f; };
+export const overpass = (q, ms, vite) => voie ? voie(q) : new Promise((ok, ko) => { ovF[vite ? 'unshift' : 'push'](() => overpass_(q, ms).then(ok, ko).finally(() => { ovN--; ovVa(); })); ovVa(); });
 const overpass_ = (q, ms = 30000) => demande_(q, ms, ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']).catch(() => demande_(q, ms, ['https://overpass.private.coffee/api/interpreter']));
 const demande_ = (q, ms, U) => Promise.any(U.map(u => json(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, ms).then(j => { if (!j.elements || !j.elements.length) throw new Error('vide'); return j; })));
 

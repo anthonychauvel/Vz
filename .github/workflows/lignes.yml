@@ -1,0 +1,40 @@
+name: Lignes de transport
+on:
+  workflow_dispatch:
+    inputs:
+      villes:
+        description: 'Villes à refaire (séparées par des virgules). Vide = celles qui manquent.'
+        required: false
+  schedule:
+    - cron: '23 2 * * *'
+  push:
+    branches: [main]
+    paths: ['robot/**', '.github/workflows/lignes.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: lignes
+  cancel-in-progress: false
+jobs:
+  lignes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          git config user.name "robot-lignes"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node robot/lignes.mjs
+        env:
+          VILLES: ${{ inputs.villes }}
+          MINUTES: 300
+      - name: Mettre le site à jour
+        if: always()
+        continue-on-error: true
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
+        env:
+          GH_TOKEN: ${{ github.token }}

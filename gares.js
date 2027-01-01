@@ -1,5 +1,5 @@
 // La gare où le train arrive vraiment : la grande gare de la ville, ou celle de la ligne (à Paris et à Londres, elle change selon la destination).
-import { metres } from './trajets.js?v=14';
+import { metres } from './trajets.js?v=15';
 const n0 = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
 // villes | gare | longitude, latitude
 const T = `paris|Gare de Lyon|2.3735,48.8443;londres,london|St Pancras International|-0.1264,51.5316;bruxelles,brussel,brussels|Bruxelles-Midi|4.3363,50.8357;amsterdam|Amsterdam Centraal|4.9003,52.3789;rotterdam|Rotterdam Centraal|4.4689,51.9249;la haye,den haag|Den Haag Centraal|4.3247,52.0808;utrecht|Utrecht Centraal|5.1101,52.0894;anvers,antwerpen|Anvers-Central|4.4211,51.2172;gand,gent|Gand-Saint-Pierre|3.7105,51.0357;bruges,brugge|Gare de Bruges|3.2166,51.1972;liege|Liège-Guillemins|5.5666,50.6245;luxembourg|Gare de Luxembourg|6.1343,49.5999

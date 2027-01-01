@@ -1,9 +1,9 @@
 // Ce que la prod fait déjà sur ses cartes, apporté au labo : photos (à afficher ou masquer), tracé, « Et maintenant ? », souvenirs, film, trajets entre villes, quartier conseillé.
 // Et la vue « Prod » : les mêmes repères et boutons que Vezoria aujourd’hui, redessinés ici pour comparer. Ce n’est pas le code de Vezoria.
-import { metres } from './trajets.js?v=14';
-import { morceaux, prevus, choisit, MOD, suit, dejaFaits, long as longT } from './traces.js?v=5';
-import { memeVille, aeroport, aeroNom, chargeApt } from './voyage.js?v=22';
-import { durees } from './liaisons.js?v=2';
+import { metres } from './trajets.js?v=15';
+import { morceaux, prevus, choisit, MOD, suit, dejaFaits, long as longT } from './traces.js?v=6';
+import { memeVille, aeroport, aeroNom, chargeApt } from './voyage.js?v=23';
+import { durees } from './liaisons.js?v=3';
 import { range, retire, toutes, exif, reduit } from './souvenirs.js?v=1';
 const MODES = { avion: ['✈️', 'Avion'], train: ['🚆', 'Train'], bus: ['🚌', 'Bus'], voiture: ['🚗', 'Voiture'], bateau: ['⛴️', 'Bateau'], taxi: ['🚕', 'Taxi'], autre: ['🧭', 'Autre'] }, LEG = { todo: '#f97316', booked: '#facc15', paid: '#22c55e', none: '#e2e8f0' }, FC = F => ({ type: 'FeatureCollection', features: F }), F1 = (type, coordinates, properties = {}) => ({ type: 'Feature', properties, geometry: { type, coordinates } });
 const kmD = m => m < 950 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : (m / 1000).toFixed(1).replace('.', ',') + ' km', mn = m => m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''), hm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(Math.round(m) % 60).padStart(2, '0');

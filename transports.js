@@ -1,6 +1,6 @@
 // Lignes de transport public d’une ville : métro, tram, train, bus, bateau. Source : OpenStreetMap (ODbL). Tracés et arrêts, sans horaires.
 // Une petite base par ville, faite à la première demande et gardée sur le téléphone (utilisable hors ligne).
-import { metres, overpass } from './trajets.js?v=14';
+import { metres, overpass } from './trajets.js?v=15';
 const BASE = 'labo-transports', CLE = n => new URL('data/transports/' + n + '.json', location.href).href;
 export const TYPES = { metro: ['🚇', 'Métro', '#6d28d9'], tram: ['🚋', 'Tram', '#0d9488'], train: ['🚆', 'Train', '#1e3a8a'], bus: ['🚌', 'Bus', '#2563eb'], bateau: ['⛴️', 'Bateau', '#0369a1'], cable: ['🚡', 'Téléphérique', '#0d9488'] };
 const TYPE = { subway: 'metro', monorail: 'metro', light_rail: 'tram', tram: 'tram', funicular: 'tram', aerialway: 'cable', gondola: 'cable', cable_car: 'cable', train: 'train', railway: 'train', bus: 'bus', trolleybus: 'bus', ferry: 'bateau' };
@@ -18,12 +18,12 @@ function lignesDe(R, sansG) {
     const S = role => { const O = []; for (const m of r.members || []) { if (!role.test(m.role || '')) continue; const a = N.get(m.type[0] + m.ref); if (a && a[0] && (!O.length || O[O.length - 1][0] !== a[0])) O.push(a); } return O; }; let s = S(/^stop/), p2 = S(/^platform/); if (p2.length > s.length) s = p2;
     const id = y + '|' + ref; if (!L.has(id)) L.set(id, { t: y, ref, c: coul(t.colour, y), op: (t.operator || t.network || '').slice(0, 40), D: [] }); { const l = L.get(id), v = inter(t.interval); if (v && !(l.iv < v)) l.iv = v; } L.get(id).D.push({ ...(sansG ? { id: r.id } : {}), de: (t.from || (s[0] || [''])[0]).slice(0, 50), a: (t.to || (s[s.length - 1] || [''])[0]).slice(0, 50), g, s }); }
   return L; }
-export async function construis(ville, lieux, tot) { const k = 13 / 111.32, o = k / Math.cos(ville.p[1] * Math.PI / 180), bb = [ville.p[1] - k, ville.p[0] - o, ville.p[1] + k, ville.p[0] + o].map(v => v.toFixed(4)).join(',');
-  const q = R => `[out:json][timeout:60];(${R})->.r;.r out body geom(${bb});(node(r.r)(${bb});way(r.r:"platform")(${bb}););out tags center qt;`;
+export async function construis(ville, lieux, tot, { km = 13, bus = 300, robot = 0 } = {}) { const loin = robot ? '["service"!~"long_distance|high_speed|night|international|car"]' : '', k = km / 111.32, o = k / Math.cos(ville.p[1] * Math.PI / 180), bb = [ville.p[1] - k, ville.p[0] - o, ville.p[1] + k, ville.p[0] + o].map(v => v.toFixed(4)).join(',');
+  const q = R => `[out:json][timeout:${robot ? 170 : 60}];(${R})->.r;.r out body geom(${bb});(node(r.r)(${bb});way(r.r:"platform")(${bb}););out tags center qt;`;
   // tout le métro, tram, train et bateau de la ville ; pour les bus, les lignes utiles : celles qui passent à moins de 300 m d’un lieu du voyage
   // le métro et les trams d’abord : utilisables tout de suite ; les trains et les bus complètent ensuite la même base
   const T = Object.keys(TYPES), B = { bac: 1, v2: 1, ville: ville.nom, date: new Date().toLocaleDateString('fr-FR'), incomplet: 0, L: [] }, L = new Map(), range = () => { B.L.splice(0, B.L.length, ...[...L.values()].sort((a, b) => T.indexOf(a.t) - T.indexOf(b.t) || a.ref.localeCompare(b.ref, 'fr', { numeric: true }))); };
-  for (const x of [q(`relation["route"~"^(subway|monorail|light_rail|tram|funicular)$"](${bb});`), q(`relation["route"~"^(train|ferry|aerialway)$"](${bb});`), q(lieux.map(p => `relation["route"~"^(bus|trolleybus)$"](around:300,${p[1].toFixed(5)},${p[0].toFixed(5)});`).join(''))]) {
+  for (const x of [q(`relation["route"~"^(subway|monorail|light_rail|tram|funicular)$"](${bb});`), q(`relation["route"~"^(train|ferry|aerialway)$"]${loin}(${bb});`), q(lieux.map(p => `relation["route"~"^(bus|trolleybus)$"](around:${bus},${p[1].toFixed(5)},${p[0].toFixed(5)});`).join(''))]) {
     try { for (const [k, l] of lignesDe((await overpass(x, 70000)).elements)) if (!L.has(k)) L.set(k, l); } catch (e) { if (!(e.errors && e.errors.some(x => x.message === 'vide'))) B.incomplet++; } range(); if (L.size && tot) tot(B); }
   if (B.incomplet === 3) throw new Error('transports');
   // navettes en bateau : souvent de simples traversées dessinées sur l’eau, sans ligne déclarée. Sans réponse, on continue sans elles.
@@ -34,7 +34,19 @@ export async function construis(ville, lieux, tot) { const k = 13 / 111.32, o = 
       if (!D.length) continue; const id = 'bateau|' + (t.ref || nom || n), deja = [...L.values()].some(l => l.t === 'bateau' && l.D.some(d => d.s.length > 1 && D.some(x => metres(x.s[0].slice(1), d.s[0].slice(1)) < 250 && metres(x.s[1].slice(1), d.s[d.s.length - 1].slice(1)) < 250))); if (!deja && !L.has(id)) L.set(id, { t: 'bateau', ref: (t.ref || nom || 'Navette').slice(0, 18), c: coul(t.colour, 'bateau'), op: (t.operator || '').slice(0, 40), D }); }
   } catch (e) {}
   range(); if (!B.L.length) throw new Error('aucune ligne');
-  const j = JSON.stringify(B); B.poids = new Blob([j]).size; try { await (await caches.open(BASE)).put(CLE(ville.nom), new Response(JSON.stringify(B), { headers: { 'Content-Type': 'application/json' } })); } catch (e) {} return B; }
+  return robot ? B : range_(ville, B); }
+async function range_(ville, B) { B.poids = new Blob([JSON.stringify(B)]).size; try { await (await caches.open(BASE)).put(CLE(ville.nom), new Response(JSON.stringify(B), { headers: { 'Content-Type': 'application/json' } })); } catch (e) {} return B; }
+/* ───────── lignes préparées d’avance par le robot : un petit fichier par ville, sans attente ni file au service public ───────── */
+const DEPOTS = ['https://anthonychauvel.github.io/Vz/lignes/', 'https://raw.githubusercontent.com/anthonychauvel/Vz/main/lignes/'];
+const lis = async (f, ms) => { for (const d of DEPOTS) try { const r = await fetch(d + f, { signal: AbortSignal.timeout(ms) }); if (r.ok) return await r.json(); } catch (e) {} return null; };
+let SOM = null; const sommaire = () => SOM = SOM || lis('index.json', 6000).then(S => { if (!S) setTimeout(() => SOM = null, 60000); return S; });
+export async function prete(ville, g) { const S = await sommaire(); if (!S) return null; const v = S.villes.map(x => [metres(x.p, ville.p), x]).sort((a, b) => a[0] - b[0])[0]; if (!v || v[0] > 9000) return null; if (g && g.robot === v[1].d) return g;
+  const F = await lis(v[1].f + '.json?' + v[1].d, 20000); if (!F || !F.L || !F.L.length) return null; return range_(ville, { bac: 1, v2: 1, robot: v[1].d, centre: v[1].p, ville: ville.nom, date: v[1].d.split('-').reverse().join('/'), incomplet: 0, L: F.L }); }
+// le robot prend les bus du centre ; ceux qui passent près d’un lieu plus éloigné s’ajoutent ensuite, sans faire attendre
+export async function complete(ville, B, lieux) { const P = lieux.filter(p => metres(p, B.centre) > 2400), cle = P.map(p => p.map(x => x.toFixed(3))).join(' '); if (!P.length || B.plus === cle) return B; const k = 13 / 111.32, o = k / Math.cos(ville.p[1] * Math.PI / 180), bb = [ville.p[1] - k, ville.p[0] - o, ville.p[1] + k, ville.p[0] + o].map(v => v.toFixed(4)).join(',');
+  const E = (await overpass(`[out:json][timeout:60];(${P.map(p => `relation["route"~"^(bus|trolleybus)$"](around:300,${p[1].toFixed(5)},${p[0].toFixed(5)});`).join('')})->.r;.r out body geom(${bb});(node(r.r)(${bb});way(r.r:"platform")(${bb}););out tags center qt;`, 70000)).elements, vu = new Set(B.L.map(l => l.t + '|' + l.ref));
+  for (const [id, l] of lignesDe(E)) if (!vu.has(id)) B.L.push(l); B.plus = cle; return range_(ville, B); }
+let LI = null; export const liaisonPrete = async code => { LI = LI || lis('liaisons.json', 6000).then(x => { if (!x) setTimeout(() => LI = null, 60000); return x; }); const x = await LI, L = x && x[code]; return L && L.length > 5 ? L : null; };
 export async function garde(ville) { try { const r = await (await caches.open(BASE)).match(CLE(ville.nom)); return r ? await r.json() : null; } catch (e) { return null; } }
 
 /* ───────── itinéraire simple : à pied + une ligne, ou deux avec un changement. Durées estimées, sans horaires. ───────── */

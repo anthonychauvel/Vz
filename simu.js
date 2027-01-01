@@ -2,7 +2,7 @@
 // Rien n’est figé : chaque choix est rangé par trajet. Une visite retirée, une visite ajoutée, un hôtel enfin trouvé : le reste du plan est gardé, seul ce qui a changé est redemandé.
 import { metres, trace } from './trajets.js?v=7';
 import { TYPES as TP, trouve, portion } from './transports.js?v=4';
-import { jours, memeVille, aeroports } from './voyage.js?v=6';
+import { jours, memeVille, aeroports } from './voyage.js?v=7';
 import { liaison, durees } from './liaisons.js?v=1';
 const DEBUT = 9.5 * 60, FIN = 18.5 * 60, PAR_JOUR = 5;
 export function simulation(C) {
@@ -38,7 +38,7 @@ export function simulation(C) {
   function reprends(n) { const d = jourEn, m = mem, a = auto; C.stop(); lance(d, K0, n, m, a); }
   const note = (h, f, ic, t, s = '', k = 't', id = '') => J.push([Math.round(h), Math.round(f), ic, t, s, k, id]), fil = L => `<ol class="fil">${L.map(x => `<li><b>${min_(x[0])}</b><span>${x[2]} ${esc(x[3])}${x[1] > x[0] ? `<small> · ${mn(x[1] - x[0])}${x[4] ? ', ' + esc(x[4]) : ''}</small>` : ''}</span></li>`).join('')}</ol>`;
   function quitte() { enJeu = false; C.cible(null); C.pil(''); course++; auto = false; cible = 0; C.stop(); accueil(); }
-  const veh = (v, L, c, pil) => { C.pil(pil || C.VEH[v].ic); return C.trajet({ id: 'simu', v, muet: () => {}, L, c }); }, noms = T.gens.slice(0, 3).map(g => g.nom).join(' et ');
+  const veh = (v, L, c, pil) => { C.pil(pil || C.VEH[v].ic); return C.trajet({ id: 'simu', v, muet: () => {}, L, c }); }, noms = (N => N.length < 3 ? N.join(' et ') : N.length === 3 ? `${N[0]}, ${N[1]} et ${N[2]}` : `${N[0]}, ${N[1]} et ${N.length - 2} autres`)(T.gens.map(g => g.nom)), TROIS = () => S.perso.slice(0, 3).map(p => p % 3);
   const aeroPos = (a, ic) => ({ id: 'aero-' + a.code, ic, nom: 'Aéroport ' + a.nom, p: a.p, aero: 1, code: a.code });
   // un transfert vers ou depuis l’aéroport déjà noté dans le voyage : « Aéroport → Londres, train »
   const prevuAero = d => T.T.find(t => t.date === d && (/a[eé]roport/i.test(t.de) || /a[eé]roport/i.test(t.a)));
@@ -81,8 +81,8 @@ export function simulation(C) {
       ok = await joue(async () => { let R = v === 'train' ? await C.garde('simu-rail-' + k, () => trace({ v, rail: 1, p: [a.p, b.p] })) : null, w = v; if (!R || R.simple) { if (v === 'train') w = 'bus'; R = await C.garde('simu-' + k, () => trace({ v: 'taxi', p: [a.p, b.p] })); } return moi === course && veh(w, R.L); }, moi); }
     return ok && moi === course ? m.min : null; }
   // tous les voyageurs marchent ensemble, côte à côte
-  const marcheL = L => { C.pil('🚶 ' + esc(noms)); return C.groupe(L, S.perso); };
-  async function marche(P) { const moi = course, L = await C.chemin(P); if (moi !== course) return false; C.pil('🚶 ' + esc(noms)); return C.groupe(L, S.perso); }
+  const marcheL = L => { C.pil('🚶 ' + esc(noms)); return C.groupe(L, TROIS()); };
+  async function marche(P) { const moi = course, L = await C.chemin(P); if (moi !== course) return false; C.pil('🚶 ' + esc(noms)); return C.groupe(L, TROIS()); }
 
   /* ───────── sur place : le tour ou l’intérieur, et les repas ───────── */
   async function repas(d, h, l, moi) { const q = h >= 11.7 * 60 && h <= 14.5 * 60 ? 'midi' : h >= 18.7 * 60 && h <= 22 * 60 ? 'soir' : null; if (!q) return 0; const k = d + q, R = S.repas[k], T_ = { ici: q === 'midi' ? 60 : 80, vite: 25 }; if (R && !R.id) R.id = l.id; let r = R && R.id === l.id ? R.r : null; if (R && !r) return 0; if (!r && S.repas[k + l.id] === 0) return 0;
@@ -240,7 +240,7 @@ export function simulation(C) {
       ${sans.length ? `<p class="info">🏘️ Pas encore d’hôtel : ${sans.map(v => esc(v.nom)).join(', ')}. On part du quartier au milieu de tes visites. Quand tu en choisis un, tes journées sont gardées et les trajets se recalculent.</p>` : ''}
       ${suite ? `<button class="act" type="button" id="s-g">${faits.length ? 'Continuer : ' + leJour(suite) : 'Commencer'}</button>` : ''}${faits.length ? `<button class="act ${suite ? 'clair' : ''}" type="button" id="s-t">Revoir depuis le début</button>` : ''}
       ${aCaser ? `<button class="act ${suite ? 'clair' : ''}" type="button" id="s-r">🧩 Replacer ${aCaser} visite${aCaser > 1 ? 's' : ''} pas casée${aCaser > 1 ? 's' : ''}</button>` : ''}
-      <h3>Voyageurs</h3><div class="qui">${T.gens.map((g, i) => `<button type="button" data-g="${i}" aria-label="Changer le personnage de ${esc(g.nom)}"><img src="img/perso-${S.perso[i]}.webp" alt="" width="42" height="81"><span style="background:${g.c}">${esc(g.nom)}</span></button>`).join('')}<small>Touche un personnage pour changer. S’il est déjà pris, vous échangez.</small></div>
+      <h3>Voyageurs</h3><div class="qui">${T.gens.slice(0, 3).map((g, i) => `<button type="button" data-g="${i}" aria-label="Changer le personnage de ${esc(g.nom)}"><img src="img/perso-${S.perso[i]}.webp" alt="" width="42" height="81"><span style="background:${g.c}">${esc(g.nom)}</span></button>`).join('')}<small>${T.gens.length > 3 ? `Et ${T.gens.length - 3} autres : trois personnages marchent, l’étiquette compte tout le monde. ` : ''}Touche un personnage pour changer. S’il est déjà pris, vous échangez.</small></div>
       <h3>Les journées</h3><div class="jours">${D.map(d => { const v = vDe(d), L = duJour(d).filter(l => !l.libre), a = v.debut === d; return `<button type="button" data-j="${d}"><b>${T.demo ? 'J' + (D.indexOf(d) + 1) : d.slice(8) + '/' + d.slice(5, 7)}</b><span>${a ? `<strong>➜ ${esc(v.nom)}</strong> ` : ''}${L.length ? L.map(l => l.ic).join('') + ` ${L.length} visite${L.length > 1 ? 's' : ''}` : 'À décider'}</span><em>${S.fini[d] ? '✓' : ''}</em></button>`; }).join('')}</div>
       ${T.demo ? `<label class="seul">Hôtel<select id="s-h"><option value="1">Choisi</option><option value="0" ${S.sans.Rome ? 'selected' : ''}>Pas encore choisi</option></select></label>` : ''}
       <label class="act clair fichier">${T.demo ? '📂 Utiliser mon voyage Vezoria (.zip)' : '📂 Mettre à jour avec un nouvel export'}<input type="file" id="s-f" accept=".zip,.json,application/zip,application/json"></label><p class="petit">Le fichier est lu sur ton téléphone et n’est envoyé nulle part. Ni prix, ni référence, ni document gardés.</p>

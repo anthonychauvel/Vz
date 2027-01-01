@@ -4,7 +4,7 @@ import { tour, repartir, km as kmOrdre, duree as dureeOrdre } from './ordre.js?v
 import { gare } from './gares.js?v=1';
 import { metres, trace } from './trajets.js?v=12';
 import { TYPES as TP, trouve, portion } from './transports.js?v=7';
-import { jours, memeVille, aeroports } from './voyage.js?v=19';
+import { jours, memeVille, aeroports } from './voyage.js?v=20';
 import { arrivee, ecartH } from './fuseaux.js?v=1';
 import { liaison, durees } from './liaisons.js?v=2';
 const DEBUT = 9.5 * 60, FIN = 18.5 * 60, PAR_JOUR = 5;

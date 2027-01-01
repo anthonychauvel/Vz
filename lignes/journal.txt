@@ -103,3 +103,10 @@
 01-01T20:15:23 ✅ Birmingham → harry potter studio VT B (Birmingham New Street → Watford Junction)
 01-01T20:16:17    … overpass.private.coffee 0 s http 504
 01-01T20:17:18 ✅ La Haye : {"metro":5,"tram":19,"train":12,"bus":33,"bateau":35} · 432 Ko · 116 s
+01-01T20:18:19    … overpass.private.coffee 0 s http 504
+01-01T20:18:25    … overpass.private.coffee 1 s http 504
+01-01T20:19:11    … overpass.kumi.systems 33 s http 504
+01-01T20:19:41    … overpass-api.de 1 s fetch failed
+01-01T20:21:01 ✅ Berlin : {"metro":9,"tram":48,"train":28,"bus":39,"bateau":10} · 707 Ko · 221 s
+01-01T20:21:01    … overpass.private.coffee 0 s http 504
+01-01T20:21:13    … overpass.private.coffee 0 s http 504

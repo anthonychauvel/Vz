@@ -152,3 +152,17 @@
 01-01T20:32:42    … overpass.kumi.systems 0 s http 504
 01-01T20:32:55    … overpass-api.de 1 s fetch failed
 01-01T20:33:25    … overpass.private.coffee 0 s http 504
+01-01T20:33:57    … overpass.kumi.systems 2 s http 504
+01-01T20:34:27    … overpass-api.de 1 s fetch failed
+01-01T20:34:27 ✅ Francfort : {"metro":10,"tram":24,"train":58,"bus":41,"bateau":1} · 634 Ko · 171 s
+01-01T20:34:28    … overpass.private.coffee 0 s http 504
+01-01T20:34:34    … overpass.kumi.systems 0 s http 504
+01-01T20:34:46    … overpass-api.de 1 s fetch failed
+01-01T20:35:17    … overpass.private.coffee 0 s http 504
+01-01T20:35:47    … overpass.kumi.systems 0 s http 504
+01-01T20:36:18    … overpass-api.de 1 s fetch failed
+01-01T20:36:18    … overpass.private.coffee 0 s http 504
+01-01T20:36:57    … overpass.kumi.systems 0 s http 504
+01-01T20:37:03    … overpass.kumi.systems 0 s http 504
+01-01T20:37:16    … overpass-api.de 1 s fetch failed
+01-01T20:37:46    … overpass.private.coffee 0 s http 504

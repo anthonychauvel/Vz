@@ -204,3 +204,19 @@
 01-01T20:48:33    … overpass.kumi.systems 0 s http 504
 01-01T20:49:15 ✅ Stuttgart : {"tram":19,"train":33,"bus":21,"bateau":1} · 414 Ko · 92 s
 01-01T20:49:28 ✅ Vienne : {"metro":5,"tram":30,"train":31,"bus":55,"bateau":8} · 519 Ko · 13 s
+01-01T20:49:29    … overpass-api.de 0 s http 429
+01-01T20:49:36    … overpass-api.de 1 s fetch failed
+01-01T20:49:49    … overpass.private.coffee 1 s http 504
+01-01T20:50:20    … overpass.kumi.systems 1 s http 504
+01-01T20:51:03 ✅ Salzbourg : {"train":14,"bus":45,"bateau":15} · 537 Ko · 94 s
+01-01T20:51:20 ✅ Innsbruck : {"tram":7,"train":13,"bus":61,"bateau":10,"cable":3} · 638 Ko · 17 s
+01-01T20:51:20    … overpass-api.de 0 s http 429
+01-01T20:51:27    … overpass-api.de 1 s fetch failed
+01-01T20:51:27 ❌ Berlin → potsdam fetch failed
+01-01T20:51:27    … overpass.private.coffee 0 s http 504
+01-01T20:51:33    … overpass.kumi.systems 0 s http 504
+01-01T20:51:46    … overpass-api.de 1 s fetch failed
+01-01T20:52:21    … overpass.private.coffee 0 s http 504
+01-01T20:52:28    … overpass.private.coffee 0 s http 504
+01-01T20:52:40    … overpass.kumi.systems 0 s http 504
+01-01T20:53:11    … overpass-api.de 1 s fetch failed

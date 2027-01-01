@@ -25,6 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
       - run: |
           git config user.name "robot-lignes"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,7 +1,7 @@
 // Véhicules 3D : modèles de Michael van Bonn, 3dcity.live, CC BY 4.0 (couleurs changées, fichiers allégés). Chargés seulement pour la simulation.
 import * as THREE from './vendor/three.module.min.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
-import { VEH } from './trajets.js?v=9';
+import { VEH } from './trajets.js?v=10';
 
 /* ───────── modèles ───────── */
 const cache = {}, charge = n => cache[n] || (cache[n] = new GLTFLoader().loadAsync(`data/vehicules/${n}.glb`).then(g => g.scene).catch(e => { delete cache[n]; throw e; }));

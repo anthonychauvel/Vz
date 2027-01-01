@@ -24,7 +24,9 @@ export const TRAJETS = [
 export const metres = (a, b) => { const k = Math.cos((a[1] + b[1]) / 2 * Math.PI / 180); return Math.hypot((a[0] - b[0]) * 111320 * k, (a[1] - b[1]) * 111320); };
 const long = L => L.reduce((s, p, i) => i ? s + metres(L[i - 1], p) : 0, 0);
 const json = async (u, o, ms = 25000) => { const r = await fetch(u, { ...o, signal: AbortSignal.timeout(ms) }); if (!r.ok) throw new Error('http ' + r.status); return r.json(); };
-export const overpass = (q, ms = 30000) => Promise.any(['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'].map(u => json(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, ms).then(j => { if (!j.elements || !j.elements.length) throw new Error('vide'); return j; })));
+// deux serveurs d’abord, un troisième en secours
+export const overpass = (q, ms = 30000) => demande_(q, ms, ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']).catch(() => demande_(q, ms, ['https://overpass.private.coffee/api/interpreter']));
+const demande_ = (q, ms, U) => Promise.any(U.map(u => json(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, ms).then(j => { if (!j.elements || !j.elements.length) throw new Error('vide'); return j; })));
 
 // met bout à bout les tronçons d’une ligne, dans l’ordre
 function chaine(W) { const S = []; let a = null; for (const w of W) { if (w.length < 2) continue; if (!a) { a = w.slice(); continue; } const f = a[a.length - 1], d = [metres(f, w[0]), metres(f, w[w.length - 1])]; if (Math.min(...d) < 60) { a.push(...(d[0] <= d[1] ? w : w.slice().reverse())); continue; }

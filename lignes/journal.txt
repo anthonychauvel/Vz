@@ -363,3 +363,20 @@
 01-01T21:37:12    … overpass.kumi.systems 0 s http 504
 01-01T21:37:13    … overpass-api.de 1 s fetch failed
 01-01T21:37:29 ✅ Venise : {"tram":3,"bateau":98} (incomplet) · 76 Ko · 242 s
+01-01T21:37:30    … overpass.private.coffee 1 s http 504
+01-01T21:37:40    … overpass.private.coffee 0 s http 504
+01-01T21:37:47    … overpass.private.coffee 0 s http 504
+01-01T21:38:20    … overpass.kumi.systems 0 s http 504
+01-01T21:38:39 ✅ Turin : {"metro":1,"tram":10,"train":16,"bus":68,"bateau":2} · 442 Ko · 70 s
+01-01T21:38:39    … overpass.kumi.systems 0 s http 504
+01-01T21:38:46    … overpass.kumi.systems 0 s http 504
+01-01T21:38:46 ❌ Ljubljana → grottes de postojna http 504
+01-01T21:38:46    … overpass-api.de 1 s fetch failed
+01-01T21:39:02    … overpass.private.coffee 0 s http 504
+01-01T21:39:17    … overpass.private.coffee 0 s http 504
+01-01T21:39:23    … overpass.private.coffee 0 s http 504
+01-01T21:39:36    … overpass.kumi.systems 0 s http 504
+01-01T21:40:06    … overpass-api.de 1 s fetch failed
+01-01T21:40:37    … overpass.private.coffee 0 s http 504
+01-01T21:41:07    … overpass.kumi.systems 0 s http 504
+01-01T21:41:07 ✅ Bologne : {"metro":1,"train":12,"bus":67} · 784 Ko · 141 s

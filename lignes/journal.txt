@@ -1,16 +1,3 @@
-01-01T20:35:17    … overpass.private.coffee 0 s http 504
-01-01T20:35:47    … overpass.kumi.systems 0 s http 504
-01-01T20:36:18    … overpass-api.de 1 s fetch failed
-01-01T20:36:18    … overpass.private.coffee 0 s http 504
-01-01T20:36:57    … overpass.kumi.systems 0 s http 504
-01-01T20:37:03    … overpass.kumi.systems 0 s http 504
-01-01T20:37:16    … overpass-api.de 1 s fetch failed
-01-01T20:37:46    … overpass.private.coffee 0 s http 504
-01-01T20:38:18    … overpass.kumi.systems 2 s http 504
-01-01T20:38:48    … overpass-api.de 1 s fetch failed
-01-01T20:38:49    … overpass.private.coffee 0 s http 504
-01-01T20:38:55    … overpass.kumi.systems 0 s http 504
-01-01T20:39:07    … overpass-api.de 1 s fetch failed
 01-01T20:39:38    … overpass.private.coffee 0 s http 504
 01-01T20:40:08    … overpass.kumi.systems 0 s http 504
 01-01T20:40:39    … overpass-api.de 1 s fetch failed
@@ -398,3 +385,16 @@
 01-01T23:08:26 ✅ Nyíregyháza : {"train":1,"bus":61} · 252 Ko · 0 s
 01-01T23:10:02 ⬇️ austria 819 Mo, 94 s
 01-01T23:10:09 ✅ Bratislava : {"tram":4,"train":24,"bus":96,"bateau":9} · 677 Ko · 1 s
+01-01T23:10:15 ✅ Graz : {"tram":10,"train":9,"bus":82} · 1235 Ko · 1 s
+01-01T23:13:14 ⬇️ slovenia 316 Mo, 180 s
+01-01T23:13:17 ✅ Ljubljana : {"tram":1,"train":3,"bus":38} · 245 Ko · 0 s
+01-01T23:13:40 ⬇️ croatia 203 Mo, 23 s
+01-01T23:13:43 ✅ Zagreb : {"tram":20,"train":42,"bus":47} · 290 Ko · 0 s
+01-01T23:13:47 ✅ Trieste : {"tram":1,"train":9,"bus":70,"bateau":13} · 819 Ko · 0 s
+01-01T23:13:50 ✅ Pécs : {"train":4,"bus":91} · 493 Ko · 0 s
+01-01T23:13:53 ✅ Rijeka : {"train":5,"bus":42,"bateau":4} · 432 Ko · 0 s
+01-01T23:14:23 ⬇️ bosnia-herzegovina 164 Mo, 30 s
+01-01T23:14:25 ✅ Split : {"train":2,"bus":31,"bateau":13} · 274 Ko · 0 s
+01-01T23:14:27 ✅ Sarajevo : {"tram":6,"bus":19} · 110 Ko · 0 s
+01-01T23:14:29 ✅ Banja Luka : {"train":2,"bus":1} · 12 Ko · 0 s
+01-01T23:14:29 ✅ Zenica : {"bus":5} · 100 Ko · 0 s

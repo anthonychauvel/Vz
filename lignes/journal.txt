@@ -1,16 +1,3 @@
-01-01T21:07:30    … overpass-api.de 1 s fetch failed
-01-01T21:07:36    … overpass.private.coffee 0 s http 504
-01-01T21:08:10 ✅ Bâle : {"tram":15,"bus":28,"bateau":19} (incomplet) · 303 Ko · 176 s
-01-01T21:08:28    … overpass.kumi.systems 0 s http 504
-01-01T21:08:34    … overpass.kumi.systems 0 s http 504
-01-01T21:08:47    … overpass-api.de 1 s fetch failed
-01-01T21:09:17    … overpass.private.coffee 0 s http 504
-01-01T21:09:48    … overpass.kumi.systems 0 s http 504
-01-01T21:10:18    … overpass-api.de 1 s fetch failed
-01-01T21:10:18 ✅ Berne : {"tram":9,"train":39,"bus":43,"bateau":8,"cable":1} · 498 Ko · 128 s
-01-01T21:10:20    … overpass.private.coffee 0 s http 504
-01-01T21:10:26    … overpass.kumi.systems 0 s http 504
-01-01T21:10:26 ❌ Leipzig → potsdam http 504
 01-01T21:10:27    … overpass-api.de 1 s fetch failed
 01-01T21:10:44    … overpass.private.coffee 0 s http 504
 01-01T21:10:50    … overpass.private.coffee 0 s http 504
@@ -398,3 +385,16 @@
 01-01T23:29:05 ✅ Saitama : {"metro":29,"tram":6,"train":83,"bus":40,"bateau":9} · 730 Ko · 1 s
 01-01T23:29:08 ✅ Chiba : {"metro":22,"tram":2,"train":39,"bus":15,"bateau":15} · 410 Ko · 0 s
 01-01T23:29:13 ✅ Honchō : {"metro":33,"tram":4,"train":81,"bus":48,"bateau":20} · 757 Ko · 1 s
+01-01T23:29:18 ✅ Utsunomiya : {"train":18,"bus":47} · 434 Ko · 0 s
+01-01T23:30:26 ⬇️ kansai 359 Mo, 69 s
+01-01T23:30:29 ✅ Kyoto : {"metro":4,"tram":5,"train":17,"bus":93,"bateau":6,"cable":1} · 629 Ko · 0 s
+01-01T23:30:33 ✅ Osaka : {"metro":9,"tram":6,"train":52,"bus":20,"bateau":20} · 489 Ko · 1 s
+01-01T23:30:36 ✅ Kobe : {"metro":8,"tram":5,"train":43,"bus":24,"bateau":22} · 462 Ko · 0 s
+01-01T23:30:40 ✅ Hirakata : {"metro":9,"tram":7,"train":46,"bus":9,"bateau":18} · 402 Ko · 1 s
+01-01T23:31:13 ⬇️ chugoku 240 Mo, 33 s
+01-01T23:31:28 ⬇️ shikoku 94 Mo, 15 s
+01-01T23:31:31 ✅ Hiroshima : {"metro":2,"tram":9,"train":3,"bus":167,"bateau":21,"cable":2} · 1443 Ko · 1 s
+01-01T23:31:33 ✅ Okayama : {"tram":2,"train":12,"bateau":32} · 73 Ko · 0 s
+01-01T23:31:35 ✅ Himeji : {"train":10,"bus":41,"bateau":11} · 273 Ko · 0 s
+01-01T23:31:37 ✅ Matsuyama : {"tram":4,"train":6,"bus":3,"bateau":23} · 85 Ko · 0 s
+01-01T23:31:39 ✅ Kurashiki : {"tram":2,"train":14,"bateau":48} · 92 Ko · 0 s

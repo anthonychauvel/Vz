@@ -110,3 +110,14 @@
 01-01T20:21:01 ✅ Berlin : {"metro":9,"tram":48,"train":28,"bus":39,"bateau":10} · 707 Ko · 221 s
 01-01T20:21:01    … overpass.private.coffee 0 s http 504
 01-01T20:21:13    … overpass.private.coffee 0 s http 504
+01-01T20:21:43    … overpass.private.coffee 2 s http 504
+01-01T20:21:49    … overpass.private.coffee 0 s http 504
+01-01T20:22:02    … overpass.kumi.systems 0 s http 504
+01-01T20:22:32    … overpass-api.de 1 s fetch failed
+01-01T20:23:28 ✅ Munich : {"metro":8,"tram":18,"train":39,"bus":57,"bateau":17} · 685 Ko · 147 s
+01-01T20:23:28    … overpass.private.coffee 0 s http 504
+01-01T20:23:35    … overpass.private.coffee 0 s http 504
+01-01T20:23:54    … overpass.kumi.systems 0 s http 504
+01-01T20:24:29    … overpass.kumi.systems 0 s http 504
+01-01T20:24:48    … overpass.kumi.systems 0 s http 504
+01-01T20:25:13 ✅ Hambourg : {"metro":4,"tram":4,"train":19,"bus":45,"bateau":14} · 548 Ko · 105 s

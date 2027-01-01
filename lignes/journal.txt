@@ -1,1 +1,11 @@
 01-01T19:29:45 ❌ LIS Métro, ligne rouge introuvable
+01-01T19:29:54 ➖ Marseille → pont du gard pas de train
+01-01T19:30:01    … overpass-api.de 0 s http 429
+01-01T19:30:08    … overpass.kumi.systems 1 s http 504
+01-01T19:30:21    … overpass.private.coffee 0 s http 504
+01-01T19:30:59 ✅ Nice : {"tram":4,"train":11,"bus":74,"bateau":11} · 998 Ko · 65 s
+01-01T19:31:12 ✅ Bordeaux : {"tram":6,"train":14,"bus":41,"bateau":4} · 374 Ko · 13 s
+01-01T19:31:19    … overpass-api.de 0 s http 429
+01-01T19:31:26    … overpass.kumi.systems 0 s http 504
+01-01T19:31:48    … overpass.private.coffee 0 s http 504
+01-01T19:31:57 ✅ Toulouse : {"metro":2,"tram":1,"train":60,"bus":54,"cable":1} · 544 Ko · 45 s

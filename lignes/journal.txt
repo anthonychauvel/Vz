@@ -15,3 +15,4 @@
 01-01T19:32:35 ✅ Lille : {"metro":2,"tram":3,"train":27,"bus":39} · 471 Ko · 20 s
 01-01T19:32:47    … overpass-api.de 0 s http 429
 01-01T19:33:08 ✅ Strasbourg : {"tram":6,"train":31,"bus":37,"bateau":2} · 363 Ko · 33 s
+01-01T19:46:49 ❌ LIS Métro, ligne rouge introuvable

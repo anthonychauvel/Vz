@@ -38,6 +38,8 @@ async function ligne(t) { const [a, b] = t.p, x = t.p.map(p => p[0]), y = t.p.ma
   if (!best) throw new Error('ligne'); return best.c; }
 // deux services publics : si le premier ne répond pas, on essaie le second
 const route = async p => { const q = `/route/v1/driving/${p.map(q => q.join(',')).join(';')}?overview=full&geometries=geojson`; let j; try { j = await json('https://routing.openstreetmap.de/routed-car' + q, {}, 8000); } catch (e) { j = await json('https://router.project-osrm.org' + q, {}, 8000); } return j.routes[0].geometry.coordinates; };
+// par les gares de la ligne : sans elles, Heathrow → Paddington passait par la Piccadilly line. Un détour (mauvaise voie) : on garde la ligne de gare en gare.
+const long_ = L => L.reduce((s, q, i) => i ? s + metres(L[i - 1], q) : 0, 0), railVia = async V => { const L = await rail(V); return long_(L) < long_(V) * 1.25 ? L : V; };
 const rail = async p => (await json('https://brouter.de/brouter?lonlats=' + p.map(q => q.join(',')).join('|') + '&profile=rail&alternativeidx=0&format=geojson', {}, 40000)).features[0].geometry.coordinates.map(q => [q[0], q[1]]);
 // à pied, avec les traversées en bateau repérées : { L, m, S: [{ b: 1 si bateau, L, m, nom }] }. Un bateau n’est jamais une marche.
 export async function pietons(p, ms = 9000) { const j = await json('https://routing.openstreetmap.de/routed-foot/route/v1/foot/' + p.map(q => q.map(x => x.toFixed(5)).join(',')).join(';') + '?overview=false&steps=true&geometries=geojson', {}, ms), S = [];
@@ -47,7 +49,7 @@ const bac = async p => { const B = (await pietons(p, 25000)).S.filter(d => d.b).
 import { parRues } from './rues.js?v=1';
 // renvoie { L, simple } ; simple = vrai tracé introuvable, on dessine une ligne simplifiée (et on le dit)
 export async function trace(t, depart) { const p = depart || t.p; let L = null;
-  try { L = await (t.ligne ? ligne(t) : t.rail ? rail(p) : t.v === 'bateau' ? bac(p) : route(p)); } catch (e) { if (t.ligne && t.v === 'bus') try { L = await route(p); } catch (e2) {} }
+  try { L = await (t.ligne ? ligne(t) : t.via ? railVia(t.via) : t.rail ? rail(p) : t.v === 'bateau' ? bac(p) : route(p)); } catch (e) { if (t.ligne && t.v === 'bus') try { L = await route(p); } catch (e2) {} }
   if (!L && !t.rail && !t.sous && /^(voiture|taxi|bus)$/.test(t.v)) try { const R = await parRues(p, true); if (R) L = R.L; } catch (e) {}
   if (L && L.length > (t.v === 'bateau' ? 1 : 2) && long(L) < metres(p[0], p[p.length - 1]) * 4) return { L: L.map(q => [+q[0].toFixed(5), +q[1].toFixed(5)]).filter((q, i, A) => !i || q[0] !== A[i - 1][0] || q[1] !== A[i - 1][1]) }; return { L: t.secours || p, simple: 1 }; }
 

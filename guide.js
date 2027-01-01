@@ -1,5 +1,5 @@
 // Guidage pas à pas avec la vraie position : à pied rue par rue, en transport arrêt par arrêt. Aucune position n’est enregistrée.
-import { metres } from './trajets.js?v=11';
+import { metres } from './trajets.js?v=12';
 import { parRues } from './rues.js?v=1';
 import { portion } from './transports.js?v=7';
 export const cap = (a, b) => { const k = Math.PI / 180, x = Math.sin((b[0] - a[0]) * k) * Math.cos(b[1] * k), y = Math.cos(a[1] * k) * Math.sin(b[1] * k) - Math.sin(a[1] * k) * Math.cos(b[1] * k) * Math.cos((b[0] - a[0]) * k); return (Math.atan2(x, y) / k + 360) % 360; };

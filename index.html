@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#081226">
 <title>Labo du globe</title>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 <div id="carte"></div>
@@ -26,13 +26,15 @@
   <button id="b-simu" type="button"><span>▶️</span>Simuler</button>
   <button id="b-live" type="button"><span>📍</span>En direct</button>
   <button id="b-souv" type="button"><span>📸</span>Souvenirs</button>
+  <button id="b-reg" type="button" aria-haspopup="dialog"><span>⚙️</span>Réglages</button>
 </div>
 <button id="b-ret" type="button" aria-label="Revenir dans Vezoria" hidden>✕</button>
 <div id="fiche" hidden></div>
 <div id="page" role="dialog" aria-label="Fiche du lieu" hidden></div>
+<div id="regs" role="dialog" aria-label="Réglages" hidden></div>
 <div id="toast" role="status"></div>
 <script src="vendor/maplibre-gl.js"></script>
 <script src="stock.js?v=1"></script>
-<script type="module" src="depart.js?v=9"></script>
+<script type="module" src="depart.js?v=10"></script>
 </body>
 </html>

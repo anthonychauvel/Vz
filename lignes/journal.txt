@@ -1,14 +1,3 @@
-01-01T20:16:17    … overpass.private.coffee 0 s http 504
-01-01T20:17:18 ✅ La Haye : {"metro":5,"tram":19,"train":12,"bus":33,"bateau":35} · 432 Ko · 116 s
-01-01T20:18:19    … overpass.private.coffee 0 s http 504
-01-01T20:18:25    … overpass.private.coffee 1 s http 504
-01-01T20:19:11    … overpass.kumi.systems 33 s http 504
-01-01T20:19:41    … overpass-api.de 1 s fetch failed
-01-01T20:21:01 ✅ Berlin : {"metro":9,"tram":48,"train":28,"bus":39,"bateau":10} · 707 Ko · 221 s
-01-01T20:21:01    … overpass.private.coffee 0 s http 504
-01-01T20:21:13    … overpass.private.coffee 0 s http 504
-01-01T20:21:43    … overpass.private.coffee 2 s http 504
-01-01T20:21:49    … overpass.private.coffee 0 s http 504
 01-01T20:22:02    … overpass.kumi.systems 0 s http 504
 01-01T20:22:32    … overpass-api.de 1 s fetch failed
 01-01T20:23:28 ✅ Munich : {"metro":8,"tram":18,"train":39,"bus":57,"bateau":17} · 685 Ko · 147 s
@@ -398,3 +387,14 @@
 01-01T22:36:04 ⬇️ denmark 500 Mo, 118 s
 01-01T22:44:37 ⬇️ sweden 1125 Mo, 513 s
 01-01T22:44:41 ✅ Copenhague : {"metro":4,"tram":9,"train":23,"bus":31,"bateau":17} · 361 Ko · 0 s
+01-01T22:44:47 ✅ Stockholm : {"metro":7,"tram":7,"train":13,"bus":118,"bateau":187} · 1311 Ko · 1 s
+01-01T22:44:50 ✅ Göteborg : {"tram":14,"train":8,"bus":72,"bateau":49} · 688 Ko · 0 s
+01-01T22:44:53 ✅ Malmö : {"metro":4,"tram":9,"train":18,"bus":41,"bateau":15} · 397 Ko · 0 s
+01-01T22:44:55 ✅ Århus : {"tram":2,"train":4,"bus":21,"bateau":6} · 277 Ko · 0 s
+01-01T22:44:58 ✅ Uppsala : {"train":6,"bus":58} · 514 Ko · 0 s
+01-01T22:45:00 ✅ Odense : {"tram":1,"train":4,"bus":17,"bateau":2} · 109 Ko · 0 s
+01-01T22:45:02 ✅ Aalborg : {"train":3,"bus":10,"bateau":2} · 63 Ko · 0 s
+01-01T22:45:04 ✅ Västerås : {"train":2,"bus":23,"bateau":1} · 140 Ko · 0 s
+01-01T22:45:05 ✅ Örebro : {"train":4,"bus":13,"bateau":2} · 100 Ko · 0 s
+01-01T22:48:41 ⬇️ ostlandet 458 Mo, 216 s
+01-01T22:48:44 ✅ Oslo : {"metro":5,"tram":6,"train":16,"bus":52,"bateau":72} · 696 Ko · 1 s

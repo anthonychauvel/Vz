@@ -9,3 +9,9 @@
 01-01T19:31:26    … overpass.kumi.systems 0 s http 504
 01-01T19:31:48    … overpass.private.coffee 0 s http 504
 01-01T19:31:57 ✅ Toulouse : {"metro":2,"tram":1,"train":60,"bus":54,"cable":1} · 544 Ko · 45 s
+01-01T19:32:04 ✅ Amsterdam → moulins de zaanse schans S73 (Abcoude → Zaandijk Zaanse Schans)
+01-01T19:32:15 ✅ Nantes : {"tram":5,"train":10,"bus":46,"bateau":7} · 432 Ko · 12 s
+01-01T19:32:18    … overpass-api.de 0 s http 429
+01-01T19:32:35 ✅ Lille : {"metro":2,"tram":3,"train":27,"bus":39} · 471 Ko · 20 s
+01-01T19:32:47    … overpass-api.de 0 s http 429
+01-01T19:33:08 ✅ Strasbourg : {"tram":6,"train":31,"bus":37,"bateau":2} · 363 Ko · 33 s

@@ -6,7 +6,7 @@ import { TYPES as TP, construis, garde as tpGarde, trouve, portion } from './tra
 import { importe, memeVille } from './voyage.js?v=19';
 import { itineraire as trajetGuide, suiveur } from './guide.js?v=5';
 import { infos, connue, ohDay, ohNow, photo as photoDe, url as lienSur } from './lieu.js?v=8';
-import { cartes } from './cartes.js?v=17';
+import { cartes } from './cartes.js?v=18';
 import { gens, arrets, MAX, initiales } from './live.js?v=8';
 import { VOYAGE, liste, telecharge, taille, efface } from './hors-ligne.js?v=1';
 
@@ -596,6 +596,7 @@ map.on('load', () => { CA = cartes({ map, $, esc, TRIP, lire, ranger, toast, ouv
 if (lire('labo-sat')) pret.then(() => { const i = lire('labo-incl'); fond(true); if (i) incline(true); });
 if (PONT) pret.then(async () => { await new Promise(z => setTimeout(z, 300)); let R = null; try { R = JSON.parse(sessionStorage.getItem('labo-reprise')); sessionStorage.removeItem('labo-reprise'); } catch (e) {} const o = R || PONT.ou || {};
   const v = o.ville && TRIP.villes.find(v => v.ids.includes(o.ville)) || o.jour && TRIP.villes.filter(v => v.debut <= o.jour).pop(); if (v && v !== VC) ville(v); if (o.sat) fond(true);
+  if (PONT.phase() === 'past' && (!o.vue || o.vue === 'prep')) o.vue = 'souv';   // voyage fini : on ouvre sur ce qu’on a vécu
   if (o.vue === 'simu') { await simuler(); if (SIM) o.jour ? SIM.ouvre(o.jour) : o.ville && SIM.filtre(o.ville); } else if (o.vue === 'live') direct(); else if (o.vue === 'souv') $('b-souv').onclick(); else if (o.vue === 'globe') $('b-globe').onclick(); else await rome();
   if (R && R.c) map.jumpTo({ center: R.c, zoom: R.z, pitch: R.p, bearing: R.b }); if (PONT.lecture()) toast('🔒 Mode lecture : tu peux tout regarder, rien ne sera modifié.', 5000);
   let sig = PONT.sig(), dit = 0; PONT.surEcrit = () => { sig = PONT.sig(); }; setInterval(() => { if (document.hidden) return; const s = PONT.sig(); if (s === sig) return; if (document.body.classList.contains('guidage') || SIM && SIM.joue || !$('page').hidden) { if (!dit) { dit = 1; toast('🔄 Le voyage a changé : je mets la carte à jour dès que tu as fini.', 4000); } return; }

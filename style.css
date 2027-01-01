@@ -166,3 +166,7 @@ body.opt #vue:not([hidden])~#fps{display:block!important;top:auto;bottom:calc(en
 .film #b-ret{display:none}.pont .f-b>div:last-child{grid-template-columns:repeat(6,1fr)}
 .ensuite{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin-top:8px;padding:6px 12px;border:1.5px solid #b9c3d6;border-radius:12px;background:#fff;color:#14213d;font:inherit;font-size:14px;text-align:left;cursor:pointer}.ensuite small{color:#55607a}.ensuite span{flex:1;min-width:0}.ensuite b{font-size:20px}
 .st{display:inline-block;white-space:nowrap}
+.gain{font-size:18px}.gain s{color:#8a94a6}
+
+.tps{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 0}.tps label{display:grid;gap:3px;font-size:13px;min-width:0}.tps input{width:100%;min-width:0;height:46px;box-sizing:border-box;padding:0 10px;border:1.5px solid #b9c3d6;border-radius:12px;background:#fff;color:inherit;font-size:16px;-webkit-appearance:none;appearance:none}.tps input:disabled{opacity:.5}
+.tpsb{flex-basis:100%;display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px}.tpsb strong,.tpsb small{flex:1;text-align:center}.tpsb button{flex:1;min-height:44px;border:1.5px solid #b9c3d6;border-radius:12px;background:#fff;color:inherit;font-size:14px;white-space:nowrap}.tpsb button:disabled{opacity:.4}

@@ -232,3 +232,5 @@
 01-01T20:56:32    … overpass-api.de 1 s fetch failed
 01-01T20:57:02    … overpass.private.coffee 0 s http 504
 01-01T20:57:32    … overpass.kumi.systems 0 s http 504
+01-01T20:58:04    … overpass-api.de 2 s fetch failed
+01-01T20:58:04 ✅ Zurich : {"metro":1,"tram":19,"train":42,"bateau":14,"cable":2} (incomplet) · 454 Ko · 397 s

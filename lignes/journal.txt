@@ -189,3 +189,18 @@
 01-01T20:44:30    … overpass.kumi.systems 0 s http 504
 01-01T20:44:30    … overpass-api.de 1 s fetch failed
 01-01T20:44:37    … overpass.private.coffee 0 s http 504
+01-01T20:44:50    … overpass.kumi.systems 2 s http 504
+01-01T20:45:21    … overpass-api.de 1 s fetch failed
+01-01T20:45:51    … overpass.private.coffee 0 s http 504
+01-01T20:47:27    … overpass.kumi.systems 66 s runtime error: Query timed out in "query" at line 1 after 51 seconds.
+01-01T20:47:27 ✅ Leipzig : {"train":28} (incomplet) · 118 Ko · 407 s
+01-01T20:47:27    … overpass-api.de 1 s fetch failed
+01-01T20:47:37    … overpass.private.coffee 0 s http 504
+01-01T20:47:43    … overpass.private.coffee 0 s http 504
+01-01T20:47:43 ❌ Birmingham → stonehenge http 504
+01-01T20:47:43    … overpass.kumi.systems 0 s http 504
+01-01T20:47:50    … overpass-api.de 1 s fetch failed
+01-01T20:48:02    … overpass.private.coffee 0 s http 504
+01-01T20:48:33    … overpass.kumi.systems 0 s http 504
+01-01T20:49:15 ✅ Stuttgart : {"tram":19,"train":33,"bus":21,"bateau":1} · 414 Ko · 92 s
+01-01T20:49:28 ✅ Vienne : {"metro":5,"tram":30,"train":31,"bus":55,"bateau":8} · 519 Ko · 13 s

@@ -6,7 +6,7 @@ import { TYPES as TP, construis, garde as tpGarde, trouve, portion } from './tra
 import { importe, memeVille } from './voyage.js?v=20';
 import { itineraire as trajetGuide, suiveur } from './guide.js?v=5';
 import { infos, connue, ohDay, ohNow, photo as photoDe, url as lienSur } from './lieu.js?v=8';
-import { cartes } from './cartes.js?v=19';
+import { cartes } from './cartes.js?v=20';
 import { gens, arrets, MAX, initiales } from './live.js?v=8';
 import { VOYAGE, liste, telecharge, taille, efface } from './hors-ligne.js?v=1';
 

@@ -1,13 +1,3 @@
-01-01T20:22:02    … overpass.kumi.systems 0 s http 504
-01-01T20:22:32    … overpass-api.de 1 s fetch failed
-01-01T20:23:28 ✅ Munich : {"metro":8,"tram":18,"train":39,"bus":57,"bateau":17} · 685 Ko · 147 s
-01-01T20:23:28    … overpass.private.coffee 0 s http 504
-01-01T20:23:35    … overpass.private.coffee 0 s http 504
-01-01T20:23:54    … overpass.kumi.systems 0 s http 504
-01-01T20:24:29    … overpass.kumi.systems 0 s http 504
-01-01T20:24:48    … overpass.kumi.systems 0 s http 504
-01-01T20:25:13 ✅ Hambourg : {"metro":4,"tram":4,"train":19,"bus":45,"bateau":14} · 548 Ko · 105 s
-01-01T20:25:15    … overpass.kumi.systems 0 s http 504
 01-01T20:25:21    … overpass.kumi.systems 0 s http 504
 01-01T20:25:21 ❌ Londres → stonehenge http 504
 01-01T20:25:21    … overpass-api.de 1 s fetch failed
@@ -398,3 +388,13 @@
 01-01T22:45:05 ✅ Örebro : {"train":4,"bus":13,"bateau":2} · 100 Ko · 0 s
 01-01T22:48:41 ⬇️ ostlandet 458 Mo, 216 s
 01-01T22:48:44 ✅ Oslo : {"metro":5,"tram":6,"train":16,"bus":52,"bateau":72} · 696 Ko · 1 s
+01-01T22:49:15 ⬇️ vestlandet 259 Mo, 28 s
+01-01T22:49:17 ✅ Bergen : {"tram":5,"train":2,"bus":18,"bateau":34,"cable":1} · 175 Ko · 0 s
+01-01T22:49:18 ✅ Stavanger : {"train":1,"bateau":163} · 265 Ko · 0 s
+01-01T22:51:43 ⬇️ finland 783 Mo, 146 s
+01-01T22:52:42 ✅ Helsinki : {"metro":2,"tram":16,"train":13,"bus":145,"bateau":62} · 1203 Ko · 1 s
+01-01T22:52:46 ✅ Espoo : {"metro":2,"tram":16,"train":13,"bus":41,"bateau":62} · 475 Ko · 0 s
+01-01T22:52:48 ✅ Tampere : {"tram":2,"train":2,"bus":52,"bateau":31} · 407 Ko · 0 s
+01-01T22:52:51 ✅ Vantaa : {"metro":2,"tram":16,"train":13,"bus":36,"bateau":61} · 480 Ko · 1 s
+01-01T22:52:54 ✅ Turku : {"bus":61,"bateau":35} · 516 Ko · 0 s
+01-01T22:52:56 ✅ Oulu : {"bus":45} · 305 Ko · 0 s

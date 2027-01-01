@@ -1,15 +1,3 @@
-01-01T19:59:13    … overpass-api.de 1 s fetch failed
-01-01T19:59:43    … overpass.private.coffee 0 s http 504
-01-01T20:00:13    … overpass.kumi.systems 0 s http 504
-01-01T20:00:45    … overpass-api.de 2 s fetch failed
-01-01T20:00:46    … overpass.private.coffee 0 s http 504
-01-01T20:00:52    … overpass.kumi.systems 0 s http 504
-01-01T20:01:04    … overpass-api.de 1 s fetch failed
-01-01T20:01:35    … overpass.private.coffee 0 s http 504
-01-01T20:02:22    … overpass.kumi.systems 0 s http 504
-01-01T20:02:28    … overpass.kumi.systems 0 s http 504
-01-01T20:02:41    … overpass-api.de 1 s fetch failed
-01-01T20:03:11    … overpass.private.coffee 0 s http 504
 01-01T20:03:41    … overpass.kumi.systems 0 s http 504
 01-01T20:04:12    … overpass-api.de 1 s fetch failed
 01-01T20:04:12 ✅ Luxembourg : {"tram":5,"bus":113} (incomplet) · 812 Ko · 321 s
@@ -398,3 +386,15 @@
 01-01T22:27:59 ✅ Madrid : {"metro":14,"tram":4,"train":17,"bus":215} · 1519 Ko · 1 s
 01-01T22:28:03 ✅ Móstoles : {"metro":14,"tram":4,"train":16,"bus":42} · 562 Ko · 1 s
 01-01T22:28:06 ✅ Alcalá de Henares : {"metro":11,"tram":1,"train":13,"bus":34} · 391 Ko · 0 s
+01-01T22:28:09 ✅ Albacete : {"bus":12} · 38 Ko · 0 s
+01-01T22:29:31 ⬇️ cataluna 276 Mo, 82 s
+01-01T22:29:36 ✅ Barcelone : {"metro":14,"tram":9,"train":27,"bus":156,"bateau":13,"cable":3} · 1278 Ko · 1 s
+01-01T22:29:41 ✅ Terrassa : {"metro":14,"tram":9,"train":29,"bus":44,"bateau":9,"cable":3} · 594 Ko · 1 s
+01-01T22:29:43 ✅ Tarragona : {"train":10,"bus":33,"bateau":4} · 240 Ko · 0 s
+01-01T22:29:47 ✅ Mataró : {"metro":14,"tram":9,"train":26,"bus":26,"bateau":14,"cable":2} · 372 Ko · 1 s
+01-01T22:30:09 ⬇️ andalucia 201 Mo, 22 s
+01-01T22:30:11 ✅ Séville : {"metro":1,"tram":1,"train":5,"bus":72,"bateau":1} · 365 Ko · 0 s
+01-01T22:30:13 ✅ Malaga : {"tram":2,"train":2,"bus":56,"bateau":2} · 324 Ko · 0 s
+01-01T22:30:16 ✅ Grenade : {"tram":1,"train":1,"bus":86} · 558 Ko · 0 s
+01-01T22:30:17 ✅ Córdoba ES : {"bus":17} · 86 Ko · 0 s
+01-01T22:30:19 ✅ Jerez de la Frontera : {"tram":1,"train":2,"bus":55,"bateau":5} · 360 Ko · 0 s

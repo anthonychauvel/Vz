@@ -309,3 +309,16 @@
 01-01T21:20:31    … overpass.kumi.systems 1 s http 504
 01-01T21:21:02    … overpass-api.de 1 s fetch failed
 01-01T21:21:15 ✅ Rome : {"metro":4,"tram":7,"train":15,"bateau":1} (incomplet) · 197 Ko · 152 s
+01-01T21:21:17    … overpass.private.coffee 0 s http 504
+01-01T21:21:23    … overpass.private.coffee 0 s http 504
+01-01T21:21:46    … overpass.kumi.systems 0 s http 504
+01-01T21:21:52    … overpass.kumi.systems 0 s http 504
+01-01T21:22:05    … overpass-api.de 1 s fetch failed
+01-01T21:22:35    … overpass.private.coffee 0 s http 504
+01-01T21:23:05    … overpass.kumi.systems 0 s http 504
+01-01T21:23:36    … overpass-api.de 1 s fetch failed
+01-01T21:23:36    … overpass.private.coffee 0 s http 504
+01-01T21:23:42    … overpass.kumi.systems 0 s http 504
+01-01T21:23:55    … overpass-api.de 1 s fetch failed
+01-01T21:24:25    … overpass.private.coffee 0 s http 504
+01-01T21:24:56    … overpass.kumi.systems 0 s http 504

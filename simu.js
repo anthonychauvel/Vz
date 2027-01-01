@@ -1,8 +1,8 @@
 // « Simuler mon voyage » : on rejoue le voyage jour par jour, de ville en ville, et on choisit au fur et à mesure (où aller, comment y aller).
 // Rien n’est figé : chaque choix est rangé par trajet. Une visite retirée, une visite ajoutée, un hôtel enfin trouvé : le reste du plan est gardé, seul ce qui a changé est redemandé.
-import { metres, trace } from './trajets.js?v=10';
-import { TYPES as TP, trouve, portion } from './transports.js?v=6';
-import { jours, memeVille, aeroports } from './voyage.js?v=16';
+import { metres, trace } from './trajets.js?v=11';
+import { TYPES as TP, trouve, portion } from './transports.js?v=7';
+import { jours, memeVille, aeroports } from './voyage.js?v=17';
 import { arrivee, ecartH } from './fuseaux.js?v=1';
 import { liaison, durees } from './liaisons.js?v=1';
 const DEBUT = 9.5 * 60, FIN = 18.5 * 60, PAR_JOUR = 5;

@@ -49,3 +49,16 @@
 01-01T19:55:28    … overpass.kumi.systems 0 s http 504
 01-01T19:55:35    … overpass-api.de 1 s fetch failed
 01-01T19:55:47    … overpass.private.coffee 0 s http 504
+01-01T19:56:19    … overpass.kumi.systems 2 s http 504
+01-01T19:56:50    … overpass-api.de 1 s fetch failed
+01-01T19:57:20    … overpass.private.coffee 0 s http 504
+01-01T19:57:20    … overpass.kumi.systems 0 s http 504
+01-01T19:57:27    … overpass-api.de 1 s fetch failed
+01-01T19:57:39    … overpass.private.coffee 0 s http 504
+01-01T19:58:28    … overpass.kumi.systems 0 s http 504
+01-01T19:58:50 ✅ Bruges : {"train":19,"bus":32,"bateau":6} (incomplet) · 295 Ko · 202 s
+01-01T19:58:54    … overpass.kumi.systems 0 s http 504
+01-01T19:59:00    … overpass.kumi.systems 0 s http 504
+01-01T19:59:13    … overpass-api.de 1 s fetch failed
+01-01T19:59:43    … overpass.private.coffee 0 s http 504
+01-01T20:00:13    … overpass.kumi.systems 0 s http 504

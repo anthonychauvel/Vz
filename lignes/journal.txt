@@ -1,5 +1,3 @@
-01-01T20:34:34    … overpass.kumi.systems 0 s http 504
-01-01T20:34:46    … overpass-api.de 1 s fetch failed
 01-01T20:35:17    … overpass.private.coffee 0 s http 504
 01-01T20:35:47    … overpass.kumi.systems 0 s http 504
 01-01T20:36:18    … overpass-api.de 1 s fetch failed
@@ -398,3 +396,5 @@
 01-01T23:08:22 ✅ Miskolc : {"tram":3,"train":4,"bus":44} · 278 Ko · 0 s
 01-01T23:08:25 ✅ Győr : {"train":4,"bus":66,"bateau":1} · 296 Ko · 0 s
 01-01T23:08:26 ✅ Nyíregyháza : {"train":1,"bus":61} · 252 Ko · 0 s
+01-01T23:10:02 ⬇️ austria 819 Mo, 94 s
+01-01T23:10:09 ✅ Bratislava : {"tram":4,"train":24,"bus":96,"bateau":9} · 677 Ko · 1 s

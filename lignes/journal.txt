@@ -273,3 +273,17 @@
 01-01T21:09:48    … overpass.kumi.systems 0 s http 504
 01-01T21:10:18    … overpass-api.de 1 s fetch failed
 01-01T21:10:18 ✅ Berne : {"tram":9,"train":39,"bus":43,"bateau":8,"cable":1} · 498 Ko · 128 s
+01-01T21:10:20    … overpass.private.coffee 0 s http 504
+01-01T21:10:26    … overpass.kumi.systems 0 s http 504
+01-01T21:10:26 ❌ Leipzig → potsdam http 504
+01-01T21:10:27    … overpass-api.de 1 s fetch failed
+01-01T21:10:44    … overpass.private.coffee 0 s http 504
+01-01T21:10:50    … overpass.private.coffee 0 s http 504
+01-01T21:11:02    … overpass.kumi.systems 0 s http 504
+01-01T21:11:33    … overpass-api.de 1 s fetch failed
+01-01T21:12:03    … overpass.private.coffee 0 s http 504
+01-01T21:13:05    … overpass.kumi.systems 32 s http 504
+01-01T21:13:06    … overpass-api.de 1 s fetch failed
+01-01T21:13:12    … overpass.private.coffee 0 s http 504
+01-01T21:13:24    … overpass.kumi.systems 0 s http 504
+01-01T21:13:55    … overpass-api.de 1 s fetch failed

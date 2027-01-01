@@ -103,3 +103,4 @@ strong.vert{color:#15803d}strong.orange{color:#b45309}strong.rouge{color:#b91c1c
 
 #fiche .ideal{height:auto;min-height:56px;padding:9px 12px;line-height:1.35}.ideal small{display:block;font-weight:400;font-size:13px;opacity:.92}
 .hp{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;margin:12px 0 4px;font-size:15px}.hp input{height:46px;padding:0 10px;border:1.5px solid #b9c3d6;border-radius:12px;background:#fff;color:inherit;font-size:16px}#fiche .hp .act{width:auto;margin:0;padding:0 14px}
+.atrier::before{content:"?";position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:#475569;color:#fff;font:700 12px/18px system-ui;text-align:center}

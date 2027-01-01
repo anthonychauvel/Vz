@@ -144,51 +144,55 @@ const bord = (p, r) => { const k = Math.cos(p[1] * Math.PI / 180); let m = 1e9; 
 const aire = r => { let s = 0; for (let i = 1; i < r.length; i++) s += (r[i - 1][0] - r[0][0]) * (r[i][1] - r[0][1]) - (r[i][0] - r[0][0]) * (r[i - 1][1] - r[0][1]); return Math.abs(s / 2) * M * M * Math.cos(r[0][1] * Math.PI / 180); };
 const centre = r => { const n = r.length - 1; return [r.slice(0, n).reduce((s, q) => s + q[0], 0) / n, r.slice(0, n).reduce((s, q) => s + q[1], 0) / n]; };
 const gonfle = (poly, k) => { const c = centre(poly[0]); return poly.map((r, i) => r.map(q => [c[0] + (q[0] - c[0]) * (i ? 2 - k : k), c[1] + (q[1] - c[1]) * (i ? 2 - k : k)])); };
-const PRES = { hotel: 25, resto: 25, visite: 18 }, GRAND = { hotel: 12000, resto: 12000, visite: 60000 };   // trop loin ou trop grand : on garde le point plutôt que de colorier le mauvais bâtiment
+const PRES = { hotel: 25, resto: 25, visite: 18 }, GRAND = { hotel: 12000, resto: 12000, visite: 60000 }, STADE = /\b(stade|stades|stadium|stadio|estadio|arena|arenes|camp nou|bernabeu|amphitheatre|hippodrome|velodrome|circuit)\b/, grand = l => l.type === 'visite' && STADE.test(norm(l.nom)), limite = l => grand(l) ? 200000 : l.type === 'visite' ? 25000 : 4000;   // trop loin ou trop grand : on garde le point plutôt que de colorier le mauvais bâtiment
 const FORMES = lire('labo-formes-6') || {};   // forme gardée sur le téléphone : ensuite, plus besoin du réseau
 // Le plan affiché regroupe des immeubles voisins en un seul bloc : la vraie forme de chaque bâtiment vient d’OpenStreetMap (Overpass), une seule fois.
 const eg = (p, q) => p[0] === q[0] && p[1] === q[1];
 const anneaux = W => { const L = W.map(w => w.slice()), O = []; while (L.length) { let a = L.shift(), ok = true; while (ok && !eg(a[0], a[a.length - 1])) { ok = false; for (let i = 0; i < L.length; i++) { const b = L[i], f = a[a.length - 1]; if (eg(b[0], f) || eg(b[b.length - 1], f)) { a = a.concat((eg(b[0], f) ? b : b.slice().reverse()).slice(1)); L.splice(i, 1); ok = true; break; } } } if (a.length > 3 && eg(a[0], a[a.length - 1])) O.push(a); } return O; };
 const haut = t => { const n = v => { const x = parseFloat(String(v || '').replace(',', '.')); return x > 0 && x < 900 ? x : 0; }; return [n(t.height) || n(t['building:levels']) * 3.3, n(t.min_height) || n(t['building:min_level']) * 3.3]; };
+// les stades enregistrés avant cette correction sont redemandés une fois
+if (!lire('labo-stades-1')) { for (const v of TRIP.villes) for (const l of v.visites) if (grand(l)) delete FORMES[l.id]; ranger('labo-stades-1', 1); }
 let demande = null, tent = 0; let VILLE = { nom: VC.nom, p: VC.p };
 function cherche() { if (PQ.length || enPQ || demande || tent > 2 || map.getZoom() < 14 || LIEUX.every(l => FORMES[l.id] || !visible(l))) return; tent++; demande = chercheOSM().catch(() => { if (tent > 2) { for (const l of LIEUX) FORMES[l.id] = FORMES[l.id] || []; hauteurs(); } /* OpenStreetMap ne répond pas : on se débrouille avec le plan affiché */ }).finally(() => { demande = null; if (tent < 3 && LIEUX.some(l => !FORMES[l.id] && visible(l))) setTimeout(cherche, 2500); }); }
 // En simulation, les bâtiments des prochaines visites sont demandés d’avance, sans attendre que la carte s’arrête dessus ni que les lignes de transport arrivent.
 const PQ = []; let enPQ = false; async function precharge(L) { const deja = new Set(PQ.map(l => l.id)); PQ.unshift(...L.filter(l => l && l.id && l.p && !FORMES[l.id] && !deja.has(l.id))); if (enPQ) return; enPQ = true; let rate = 0; while (PQ.length && rate < 4) { const X = PQ.splice(0, 10).filter(l => !FORMES[l.id]); if (!X.length) continue; try { await formesDe(X); rate = 0; } catch (e) { rate++; PQ.push(...X); await attendre(1500 * rate); } } PQ.length = 0; enPQ = false; }
 // en attendant la forme exacte : on colorie tout de suite le volume affiché sous le point (rien n’est enregistré)
 const PROV = {}; function provisoire() { if (map.getZoom() < 14.2) return; const vue = map.getBounds(), L = LIEUX.filter(l => !(FORMES[l.id] || []).length && !FINI[l.id] && !PROV[l.id] && (cible === l.id || vus.has(l.id)) && vue.contains(l.p)); if (!L.length) return; let ok = 0;
-  for (const f of map.querySourceFeatures('plan', { sourceLayer: 'building' })) { if (f.properties.hide_3d === true) continue; const G = f.geometry; for (const p of G.type === 'Polygon' ? [G.coordinates] : G.type === 'MultiPolygon' ? G.coordinates : []) for (const l of L) { if (Math.abs(p[0][0][0] - l.p[0]) > .006 || Math.abs(p[0][0][1] - l.p[1]) > .005 || !dedans(l.p, p[0]) || aire(p[0]) > (l.type === 'visite' ? 25000 : 4000)) continue; (PROV[l.id] = PROV[l.id] || []).push({ p, h: +f.properties.render_height || 6, b: +f.properties.render_min_height || 0 }); ok = 1; } } if (ok) peindre(); }
+  for (const f of map.querySourceFeatures('plan', { sourceLayer: 'building' })) { if (f.properties.hide_3d === true) continue; const G = f.geometry; for (const p of G.type === 'Polygon' ? [G.coordinates] : G.type === 'MultiPolygon' ? G.coordinates : []) for (const l of L) { if (Math.abs(p[0][0][0] - l.p[0]) > .006 || Math.abs(p[0][0][1] - l.p[1]) > .005 || !dedans(l.p, p[0]) || aire(p[0]) > limite(l)) continue; (PROV[l.id] = PROV[l.id] || []).push({ p, h: +f.properties.render_height || 6, b: +f.properties.render_min_height || 0 }); ok = 1; } } if (ok) peindre(); }
 setInterval(() => { if (document.body.classList.contains('simu') && !document.hidden) { hauteurs(); provisoire(); } }, 500);
 const chercheOSM = () => formesDe(LIEUX.filter(l => !FORMES[l.id] && visible(l)).slice(0, 8));
 async function formesDe(L) {
-  const boite = l => { const m = l.type === 'visite' ? 110 : 40, a = m / M, o = m / M / Math.cos(l.p[1] * rad); return [l.p[1] - a, l.p[0] - o, l.p[1] + a, l.p[0] + o].map(x => x.toFixed(6)).join(','); };
-  const q = '[out:json][timeout:25];(' + L.map(l => `way["building"](${boite(l)});relation["building"](${boite(l)});` + (l.type === 'visite' ? `way["building:part"](${boite(l)});relation["building:part"](${boite(l)});` : '')).join('') + ');out tags geom;';
-  const { B, P } = lisOSM((await overpass(q)).elements);
-  for (const l of L) FORMES[l.id] = choisis(l, B, P);
+  const boite = l => { const m = grand(l) ? 230 : l.type === 'visite' ? 110 : 40, a = m / M, o = m / M / Math.cos(l.p[1] * rad); return [l.p[1] - a, l.p[0] - o, l.p[1] + a, l.p[0] + o].map(x => x.toFixed(6)).join(','); };
+  const q = '[out:json][timeout:25];(' + L.map(l => `way["building"](${boite(l)});relation["building"](${boite(l)});` + (l.type === 'visite' ? `way["building:part"](${boite(l)});relation["building:part"](${boite(l)});` : '') + (grand(l) ? `way["leisure"~"^(stadium|track|pitch)$"](${boite(l)});relation["leisure"="stadium"](${boite(l)});` : '')).join('') + ');out tags geom;';
+  const { B, P, S } = lisOSM((await overpass(q)).elements);
+  for (const l of L) FORMES[l.id] = grand(l) ? choisisStade(l, B, P, S) : choisis(l, B, P);
   ranger('labo-formes-6', FORMES); peindre(); hauteurs(); if (LIEUX.some(l => !FORMES[l.id] && visible(l))) tent = Math.max(0, tent - 1);   // la suite au prochain passage
 }
-function lisOSM(E) { const B = [], P = [], pt = g => (g || []).filter(Boolean).map(x => [x.lon, x.lat]);
+function lisOSM(E) { const B = [], P = [], S = [], pt = g => (g || []).filter(Boolean).map(x => [x.lon, x.lat]);
   for (const e of E) { const t = e.tags || {}, [h, b] = haut(t); let polys = [];
     if (e.type === 'way') { const a = pt(e.geometry); if (a.length > 3 && eg(a[0], a[a.length - 1])) polys = [[a]]; } else { const de = role => anneaux((e.members || []).filter(m => m.type === 'way' && ((m.role || 'outer') === role || (role === 'outer' && m.role === 'outline')) && m.geometry).map(m => pt(m.geometry))), trous = de('inner'); polys = de('outer').map(o => [o, ...trous.filter(i => dedans(i[0], o))]); }
-    for (const p of polys) (t['building:part'] && !t.building ? P : B).push({ p, h, b, t, ref: e.type[0].toUpperCase() + e.id }); }
-  return { B, P }; }
+    for (const p of polys) (t.building ? B : t['building:part'] ? P : S).push({ p, h, b, t, ref: e.type[0].toUpperCase() + e.id }); }
+  return { B, P, S }; }
 function choisis(l, B, P) { const C = B.map(x => ({ x, d: dedans(l.p, x.p[0]) ? 0 : bord(l.p, x.p[0]), a: aire(x.p[0]) })).filter(o => o.d <= PRES[l.type] && o.a <= GRAND[l.type] && o.a > 15).sort((a, b) => a.d + (a.a < 150 ? 15 : 0) - b.d - (b.a < 150 ? 15 : 0) || (l.type === 'visite' ? b.a - a.a : a.a - b.a));   // monument : le plus grand contour (il contient les autres) ; hôtel, restaurant : le plus petit, sans prendre un cabanon
     return C.length ? enForme(C[0].x, P) : []; }
+// un stade : le point est souvent sur la pelouse, au milieu du bâtiment. On prend le grand contour qui l’entoure ; à défaut le terrain du stade, posé au sol, et on coloriera les tribunes affichées dedans.
+function choisisStade(l, B, P, S) { const tour_ = (L, mini, maxi) => L.map(x => ({ x, a: aire(x.p[0]), d: dedans(l.p, x.p[0]) ? 0 : bord(l.p, x.p[0]) })).filter(o => o.d <= 25 && o.a > mini && o.a < maxi), b = tour_(B, 3000, 200000).sort((a, b) => b.a - a.a)[0]; if (b) return enForme(b.x, P); const Z = tour_(S.filter(x => x.t.leisure === 'stadium'), 3000, 250000).sort((a, b) => a.a - b.a)[0] || tour_(S, 1500, 60000).sort((a, b) => b.a - a.a)[0]; if (!Z) return choisis(l, B, P); const R = enForme({ ...Z.x, h: 1, b: 0 }, P); for (const x of R) if (x.h === 1) x.sol = 1; return R; }
 function enForme(o, P) { const defaut = o.h || 14, parts = P.filter(x => dedans(centre(x.p[0]), o.p[0])), somme = parts.reduce((s, x) => s + aire(x.p[0]), 0);
     const T = [...(somme > aire(o.p[0]) * .6 ? [] : [o]), ...parts], arr = r => r.map(q => [+q[0].toFixed(6), +q[1].toFixed(6)]); const R = T.map(x => ({ p: x.p.map(arr), h: x.h || defaut, b: x.b && x.b < (x.h || defaut) ? x.b : 0 })); R[0].c = o.p.map(arr); return R; }
 // Ce qui compte, c’est ce qui est AFFICHÉ : on colorie les volumes du plan qui sont sous le point ou dans le contour du bâtiment, à leur vraie hauteur.
 // (OpenStreetMap et le plan n’ont pas toujours la même hauteur ni le même découpage : sans ça, la couleur reste cachée à l’intérieur.)
-const FINI = lire('labo-fini-6') || {};
+const FINI = lire('labo-fini-6') || {}; for (const k in FINI) if (!FORMES[k]) delete FINI[k];
 function hauteurs() {
   if (map.getZoom() < 14.2 || !map.isSourceLoaded('plan')) return; const vue = map.getBounds(), L = LIEUX.filter(l => FORMES[l.id] && !FINI[l.id] && vue.contains(l.p)); if (!L.length) return;
   const B = []; for (const f of map.querySourceFeatures('plan', { sourceLayer: 'building' })) { if (f.properties.hide_3d === true) continue; const G = f.geometry; for (const p of G.type === 'Polygon' ? [G.coordinates] : G.type === 'MultiPolygon' ? G.coordinates : []) { const x = p[0].map(q => q[0]), y = p[0].map(q => q[1]); B.push({ p, h: +f.properties.render_height || 6, b: +f.properties.render_min_height || 0, x0: Math.min(...x), x1: Math.max(...x), y0: Math.min(...y), y1: Math.max(...y) }); } }
   if (!B.length) return; const net = r => r.map(q => [+q[0].toFixed(6), +q[1].toFixed(6)]);
   for (const l of L) { const F = FORMES[l.id], visite = l.type === 'visite', d0 = 300 / M, V = B.filter(x => x.x1 > l.p[0] - d0 * 1.4 && x.x0 < l.p[0] + d0 * 1.4 && x.y1 > l.p[1] - d0 && x.y0 < l.p[1] + d0).map(x => ({ ...x, a: aire(x.p[0]), m: centre(x.p[0]) }));
-    const sous = visite || !F.length ? V.filter(x => x.a <= (visite ? 25000 : 4000) && dedans(l.p, x.p[0])) : [];   // volumes juste sous le point
+    const sous = visite || !F.length ? V.filter(x => x.a <= limite(l) && dedans(l.p, x.p[0])) : [];   // volumes juste sous le point
     const C = [F.length ? F[0].c || F[0].p : null, ...(visite ? sous.map(x => x.p) : [])].filter(Boolean).sort((a, b) => aire(b[0]) - aire(a[0])), c = C[0]; let dans = [], h = 0;
     if (c) { const A = aire(c[0]), m = centre(c[0]), S = [m, ...c[0].map(q => [q[0] + (m[0] - q[0]) * .06, q[1] + (m[1] - q[1]) * .06])].filter(q => dedans(q, c[0])); dans = V.filter(x => x.a <= A * 1.15 && dedans(x.m, c[0])); if (S.length) h = Math.max(0, ...V.filter(x => S.filter(q => dedans(q, x.p[0])).length >= S.length * .4).map(x => x.h)); }
     const vu = new Set(), T = [...new Set([...sous, ...dans])].filter(x => { const k = [x.h, x.b, x.m.map(q => q.toFixed(6))].join('|'); return !vu.has(k) && vu.add(k); }).map(x => ({ p: x.p.map(net), h: x.h, b: x.b }));
     // le contour OpenStreetMap ne monte à la hauteur du plan que si aucun volume précis n’a été trouvé dedans
-    FORMES[l.id] = [...F.map(x => ({ ...x, h: dans.length ? x.h : Math.max(x.h, h) })), ...T]; FINI[l.id] = 1; }
+    FORMES[l.id] = [...F.filter(x => !(x.sol && T.length > 3)).map(x => ({ ...x, h: dans.length ? x.h : Math.max(x.h, h) })), ...T]; FINI[l.id] = 1; }
   ranger('labo-formes-6', FORMES); ranger('labo-fini-6', FINI); peindre(); }
 // 40 cm de plus que le bâtiment, pas davantage : la couleur colle à ses murs
 const serre = p => gonfle(p, 1 + .8 / Math.max(4, Math.sqrt(aire(p[0]))));
@@ -200,7 +204,7 @@ function peindre() { if (calme) return;
   for (const l of LIEUX) if (visible(l) || vu(l)) for (const x of (FORMES[l.id] || []).length ? FORMES[l.id] : PROV[l.id] || []) { const k = x.h + '|' + x.b + '|' + JSON.stringify(x.p[0].slice(0, 3)), r = rang(l); if (!B.has(k) || B.get(k).r < r) B.set(k, { r, l, x }); }
   const F = [...B.values()].map(({ l, x }) => ({ type: 'Feature', properties: { id: l.id, c: teint(l), h: x.h + 1.2, b: x.b }, geometry: { type: 'Polygon', coordinates: serre(x.p) } }));
   map.getSource('bat').setData({ type: 'FeatureCollection', features: F });
-  for (const l of LIEUX) { l.el.style.setProperty('--c', vu(l) ? '#22c55e' : passee(l) ? '#aab2c0' : couleur(l)); l.el.className = l.el.className.replace(/ ?(carre|vue)/g, '') + (payant(l) ? ' carre' : '') + (vu(l) || (!simu && vus.has(l.id)) ? ' vue' : ''); l.mk.setLngLat(l.type !== 'visite' && forme(l) ? centre(FORMES[l.id][0].c ? FORMES[l.id][0].c[0] : FORMES[l.id][0].p[0]) : l.p); } places(); legende();
+  for (const l of LIEUX) { l.el.style.setProperty('--c', vu(l) ? '#22c55e' : passee(l) ? '#aab2c0' : couleur(l)); l.el.className = l.el.className.replace(/ ?(carre|vue|atrier)/g, '') + (l.type !== 'hotel' && etat(l) === 'tri' && !vu(l) ? ' atrier' : '') + (payant(l) ? ' carre' : '') + (vu(l) || (!simu && vus.has(l.id)) ? ' vue' : ''); l.mk.setLngLat(l.type !== 'visite' && forme(l) ? centre(FORMES[l.id][0].c ? FORMES[l.id][0].c[0] : FORMES[l.id][0].p[0]) : l.p); } places(); legende();
 }
 // l’icône se pose sur le toit
 const forme = l => FORMES[l.id] && FORMES[l.id].length;
@@ -461,4 +465,4 @@ map.on('dragstart', () => { if (essai) { essai = false; tour++; actif(''); } });
 var pret = new Promise(ok => map.on('load', ok));
 map.on('load', () => { poseLieux(); puces();
   peindre(); actif('b-globe'); setTimeout(() => { const e = document.querySelector('.maplibregl-ctrl-attrib'); if (e) { e.classList.remove('maplibregl-compact-show'); e.removeAttribute('open'); } }, 5000); map.on('move', places); map.on('moveend', cherche); map.on('idle', hauteurs); map.on('click', e => { if (choix) parToucher([e.lngLat.lng, e.lngLat.lat]); }); map.on('click', toucheTP); map.on('click', 'bat', e => { if (choix) return; const l = LIEUX.find(y => y.id === e.features[0].properties.id); if (l) fiche(l); }); });
-Object.assign(window, { LABO: { page, SUIVI, importe, TRIP, ville, simuler, direct, get SIM() { return SIM; }, get LV() { return LV; }, transports, get OBJ() { return OBJ; }, get BT() { return BT; }, trajet, ranger, TRAJETS, parAdresse, FORMES, LIEUX, vus, cherche } });
+Object.assign(window, { LABO: { map, page, SUIVI, importe, TRIP, ville, simuler, direct, get SIM() { return SIM; }, get LV() { return LV; }, transports, get OBJ() { return OBJ; }, get BT() { return BT; }, trajet, ranger, TRAJETS, parAdresse, FORMES, LIEUX, vus, cherche } });

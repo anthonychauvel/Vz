@@ -287,3 +287,18 @@
 01-01T21:13:12    … overpass.private.coffee 0 s http 504
 01-01T21:13:24    … overpass.kumi.systems 0 s http 504
 01-01T21:13:55    … overpass-api.de 1 s fetch failed
+01-01T21:14:27    … overpass.private.coffee 2 s http 504
+01-01T21:14:57    … overpass.kumi.systems 0 s http 504
+01-01T21:14:58    … overpass-api.de 1 s fetch failed
+01-01T21:15:04    … overpass.private.coffee 0 s http 504
+01-01T21:15:33 ✅ Lausanne : {"metro":1,"tram":6,"bateau":56} (incomplet) · 47 Ko · 307 s
+01-01T21:15:33    … overpass.kumi.systems 0 s http 504
+01-01T21:15:39    … overpass.kumi.systems 0 s http 504
+01-01T21:15:52    … overpass-api.de 1 s fetch failed
+01-01T21:16:22    … overpass.private.coffee 0 s http 504
+01-01T21:16:52    … overpass.kumi.systems 0 s http 504
+01-01T21:17:23    … overpass-api.de 1 s fetch failed
+01-01T21:17:23    … overpass.private.coffee 0 s http 504
+01-01T21:17:40    … overpass.kumi.systems 0 s http 504
+01-01T21:17:59    … overpass.kumi.systems 0 s http 504
+01-01T21:18:44 ✅ Lucerne : {"train":32,"bus":33,"bateau":140,"cable":18} (incomplet) · 499 Ko · 191 s

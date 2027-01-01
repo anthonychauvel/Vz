@@ -15,7 +15,7 @@ permissions:
   pages: write
 concurrency:
   group: lignes
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   lignes:
     runs-on: ubuntu-latest

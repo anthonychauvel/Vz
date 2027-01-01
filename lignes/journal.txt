@@ -1,14 +1,3 @@
-01-01T20:43:29    … overpass-api.de 1 s fetch failed
-01-01T20:44:00    … overpass.private.coffee 0 s http 504
-01-01T20:44:30    … overpass.kumi.systems 0 s http 504
-01-01T20:44:30    … overpass-api.de 1 s fetch failed
-01-01T20:44:37    … overpass.private.coffee 0 s http 504
-01-01T20:44:50    … overpass.kumi.systems 2 s http 504
-01-01T20:45:21    … overpass-api.de 1 s fetch failed
-01-01T20:45:51    … overpass.private.coffee 0 s http 504
-01-01T20:47:27    … overpass.kumi.systems 66 s runtime error: Query timed out in "query" at line 1 after 51 seconds.
-01-01T20:47:27 ✅ Leipzig : {"train":28} (incomplet) · 118 Ko · 407 s
-01-01T20:47:27    … overpass-api.de 1 s fetch failed
 01-01T20:47:37    … overpass.private.coffee 0 s http 504
 01-01T20:47:43    … overpass.private.coffee 0 s http 504
 01-01T20:47:43 ❌ Birmingham → stonehenge http 504
@@ -398,3 +387,14 @@
 01-01T23:16:37 ✅ Sofia : {"metro":4,"tram":17,"train":2,"bus":58} · 395 Ko · 0 s
 01-01T23:16:39 ✅ Plovdiv : {"train":1,"bus":29} · 176 Ko · 0 s
 01-01T23:16:41 ✅ Varna : {"train":2,"bus":42,"bateau":2} · 252 Ko · 0 s
+01-01T23:16:44 ✅ Burgas : {"bus":1,"bateau":3} · 7 Ko · 0 s
+01-01T23:16:45 ✅ Stara Zagora : {"bus":30} · 222 Ko · 0 s
+01-01T23:16:45 ✅ Pleven : {"bus":2} · 4 Ko · 0 s
+01-01T23:17:56 ⬇️ romania 337 Mo, 71 s
+01-01T23:17:59 ✅ Bucarest : {"metro":5,"tram":24,"train":6,"bus":46} · 254 Ko · 0 s
+01-01T23:18:00 ✅ Cluj-Napoca : {"tram":3,"bus":63} · 186 Ko · 0 s
+01-01T23:18:02 ✅ Timişoara : {"tram":9,"train":13,"bus":47,"bateau":1} · 218 Ko · 0 s
+01-01T23:18:04 ✅ Craiova : {"tram":3,"train":8,"bus":22} · 129 Ko · 0 s
+01-01T23:18:05 ✅ Constanţa : {"train":3,"bus":21,"bateau":2,"cable":1} · 79 Ko · 0 s
+01-01T23:18:07 ✅ Braşov : {"train":4,"bus":78} · 318 Ko · 0 s
+01-01T23:18:08 ✅ Ploieşti : {"tram":2,"bus":8} · 21 Ko · 0 s

@@ -138,3 +138,17 @@
 01-01T20:29:02    … overpass.kumi.systems 0 s http 504
 01-01T20:29:02    … overpass-api.de 1 s fetch failed
 01-01T20:29:08    … overpass.private.coffee 0 s http 504
+01-01T20:29:46    … overpass.kumi.systems 1 s http 504
+01-01T20:29:53    … overpass.kumi.systems 0 s http 504
+01-01T20:30:05    … overpass-api.de 1 s fetch failed
+01-01T20:30:36    … overpass.private.coffee 0 s http 504
+01-01T20:31:06    … overpass.kumi.systems 0 s http 504
+01-01T20:31:36    … overpass-api.de 1 s fetch failed
+01-01T20:31:36 ✅ Cologne : {"bus":25} (incomplet) · 141 Ko · 376 s
+01-01T20:31:37    … overpass.private.coffee 0 s http 504
+01-01T20:32:03    … overpass.kumi.systems 0 s http 504
+01-01T20:32:21    … overpass.kumi.systems 0 s http 504
+01-01T20:32:36    … overpass.kumi.systems 0 s http 504
+01-01T20:32:42    … overpass.kumi.systems 0 s http 504
+01-01T20:32:55    … overpass-api.de 1 s fetch failed
+01-01T20:33:25    … overpass.private.coffee 0 s http 504

@@ -16,3 +16,12 @@
 01-01T19:32:47    … overpass-api.de 0 s http 429
 01-01T19:33:08 ✅ Strasbourg : {"tram":6,"train":31,"bus":37,"bateau":2} · 363 Ko · 33 s
 01-01T19:46:49 ❌ LIS Métro, ligne rouge introuvable
+01-01T19:46:56 ✅ La Haye → moulins de zaanse schans ES (Den Haag HS → Amsterdam Centraal) + S73 (Amsterdam Centraal → Zaandijk Zaanse Schans)
+01-01T19:47:06    … overpass-api.de 0 s http 429
+01-01T19:47:13    … overpass.kumi.systems 1 s http 504
+01-01T19:47:46 ✅ Montpellier : {"tram":6,"train":44,"bus":20,"bateau":1} · 258 Ko · 50 s
+01-01T19:48:18    … overpass.private.coffee 0 s http 504
+01-01T19:48:34 ✅ Rennes : {"metro":2,"train":11,"bus":67} · 490 Ko · 47 s
+01-01T19:48:42    … overpass-api.de 0 s http 429
+01-01T19:48:49    … overpass.kumi.systems 0 s http 504
+01-01T19:49:03 ✅ Brest : {"tram":2,"train":3,"bus":52,"bateau":7,"cable":1} · 410 Ko · 30 s

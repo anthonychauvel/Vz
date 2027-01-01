@@ -10,7 +10,7 @@ const cle = u => { const m = u.hostname === 'tiles.openfreemap.org' && u.pathnam
 const net_ = async r => r.redirected ? new Response(await r.blob(), { status: r.status, headers: r.headers }) : r;
 const essai = (p, ms) => Promise.race([p, new Promise((_, n) => setTimeout(() => n(new Error('lent')), ms))]);
 self.addEventListener('fetch', e => { const q = e.request, u = new URL(q.url); if (q.method !== 'GET') return;
-  if (u.origin === location.origin) { if (q.headers.has('range') || u.pathname.endsWith('terre.bin')) return;
+  if (u.origin === location.origin) { if (q.headers.has('range') || u.pathname.endsWith('terre.bin') || u.pathname.includes('/lignes/')) return;
     e.respondWith((async () => { const c = await caches.open(APP), k = u.origin + u.pathname, vieux = await c.match(k); const net = fetch(k, { cache: 'no-cache' }).then(net_).then(async r => { if (r.ok) await c.put(k, r.clone()); return r; });
       try { return await (vieux ? essai(net, 5000) : net); } catch (x) { net.catch(() => {}); if (vieux) return net_(vieux); throw x; } })()); return; }
   if (u.hostname === 'tiles.openfreemap.org' || u.hostname === 'tiles.maps.eox.at') { const style = u.pathname === '/planet';

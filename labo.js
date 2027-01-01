@@ -6,7 +6,7 @@ import { TYPES as TP, construis, garde as tpGarde, trouve, portion } from './tra
 import { importe, memeVille } from './voyage.js?v=15';
 import { itineraire as trajetGuide, suiveur } from './guide.js?v=4';
 import { infos, connue, ohDay, ohNow, photo as photoDe, url as lienSur } from './lieu.js?v=4';
-import { cartes } from './cartes.js?v=8';
+import { cartes } from './cartes.js?v=9';
 import { gens, arrets, MAX, initiales } from './live.js?v=7';
 import { VOYAGE, liste, telecharge, taille, efface } from './hors-ligne.js?v=1';
 
@@ -86,7 +86,7 @@ const style = {
     pres: { type: 'raster', tiles: ['pres://{z}/{x}/{y}'], tileSize: 256, minzoom: 11, maxzoom: 19, attribution: CREDIT },
     plan: { type: 'vector', url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' },
     pays: { type: 'geojson', data: 'data/pays.json?v=2', attribution: 'Natural Earth' }, villes: { type: 'geojson', data: vide },
-    bat: { type: 'geojson', data: vide }, trace: { type: 'geojson', data: vide }, guide: { type: 'geojson', data: vide, attribution: 'Itinéraires : OSRM, © OpenStreetMap' }, tp: { type: 'geojson', data: vide, attribution: 'Transports : © OpenStreetMap' }, 'tp-a': { type: 'geojson', data: vide }, trajet: { type: 'geojson', data: vide, attribution: 'Véhicules 3D : <a href="https://3dcity.live" target="_blank" rel="noopener">Michael van Bonn, 3dcity.live</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, couleurs changées' }, vol: { type: 'geojson', data: vide }
+    bat: { type: 'geojson', data: vide }, trace: { type: 'geojson', data: vide }, noms: { type: 'geojson', data: vide }, guide: { type: 'geojson', data: vide, attribution: 'Itinéraires : OSRM, © OpenStreetMap' }, tp: { type: 'geojson', data: vide, attribution: 'Transports : © OpenStreetMap' }, 'tp-a': { type: 'geojson', data: vide }, trajet: { type: 'geojson', data: vide, attribution: 'Véhicules 3D : <a href="https://3dcity.live" target="_blank" rel="noopener">Michael van Bonn, 3dcity.live</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, couleurs changées' }, vol: { type: 'geojson', data: vide }
   },
   layers: [
     { id: 'fond', type: 'background', paint: { 'background-color': Z(8.4, '#0b2a4a', 9.2, '#f2efe8') } },
@@ -126,6 +126,7 @@ const style = {
     { id: 'g-v', type: 'line', source: 'guide', filter: ['==', ['get', 'fait'], 2], layout: { 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 5 } },
     { id: 'g-w', type: 'fill', source: 'guide', filter: ['==', ['get', 'fait'], 3], paint: { 'fill-color': '#fff', 'fill-outline-color': '#1e3a8a' } },
     { id: 'bat', type: 'fill-extrusion', source: 'bat', minzoom: 14, paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-opacity': 0.96, 'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['get', 'h']], 'fill-extrusion-base': ['interpolate', ['linear'], ['zoom'], 14, 0, 14.7, ['get', 'b']] } },
+    { id: 'n-visite', type: 'symbol', source: 'noms', minzoom: 11.5, layout: { 'text-field': ['get', 'n'], 'text-size': 13, 'text-font': ['sans-serif'], 'text-variable-anchor': ['top', 'left', 'right', 'bottom'], 'text-radial-offset': ['case', ['==', ['get', 'g'], 1], 0.8, 1.5], 'text-justify': 'auto', 'text-max-width': 9, 'symbol-sort-key': ['get', 'o'], 'text-padding': 1 }, paint: { 'text-color': '#14213d', 'text-halo-color': '#fff', 'text-halo-width': 1.8 } },
     { id: 'tp-b', type: 'line', source: 'tp', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': Z(9, 2, 13, 5, 17, 10), 'line-opacity': ['case', ['==', ['get', 'on'], 0], 0, 0.9] } },
     { id: 'tp', type: 'line', source: 'tp', layout: { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'o'] }, paint: { 'line-color': ['get', 'c'], 'line-width': Z(9, 1.2, 13, 3, 17, 6), 'line-opacity': ['case', ['==', ['get', 'on'], 0], 0.18, 1] } },
     { id: 'tp-a', type: 'circle', source: 'tp-a', minzoom: 12, paint: { 'circle-radius': Z(12, 2.5, 16, 6), 'circle-color': '#ffffff', 'circle-stroke-color': ['get', 'c'], 'circle-stroke-width': 2.5 } },
@@ -232,8 +233,10 @@ function peindre() { if (calme) return;
 }
 // l’icône se pose sur le toit
 const forme = l => FORMES[l.id] && FORMES[l.id].length;
+// noms des lieux, comme dans Vezoria : la carte cache d’elle-même ceux qui se touchent
+let nomsVus = ''; function noms() { const b = document.body.classList, on = ['b-rome', 'b-live'].some(k => $(k).classList.contains('on')) && !b.contains('guidage') && !b.contains('film') && !(CA && CA.prod), F = on ? LIEUX.filter(l => !l.vide && l.el && l.el.style.visibility !== 'hidden').map(l => ({ type: 'Feature', properties: { n: l.nom, g: l.el.classList.contains('pt') ? 1 : 0, o: l.type === 'hotel' ? 3 : payant(l) ? 1 : 2 }, geometry: { type: 'Point', coordinates: l.p } })) : [], k = JSON.stringify(F.map(f => [f.properties, f.geometry.coordinates])); if (k === nomsVus) return; nomsVus = k; const src = map.getSource('noms'); if (src) src.setData({ type: 'FeatureCollection', features: F }); else nomsVus = ''; }
 function places() { const z = map.getZoom(), mpp = 40075016 * Math.cos(map.getCenter().lat * Math.PI / 180) / (512 * 2 ** z), k = Math.max(0, Math.min(1, (z - 14) / .7));
-  for (const l of LIEUX) { l.el.classList.toggle('pt', z < 14 && !(CA && CA.grand(l))); l.el.style.zIndex = CA && CA.grand(l) ? 5 : ''; l.el.style.visibility = !visible(l) || CA && CA.sansRepere(l) || z < (document.body.classList.contains('carte') ? 10.8 : 11.5) || (OBJ.marcheur && OBJ.marcheur.vu && metres(OBJ.marcheur.p, l.p) < 45) ? 'hidden' : ''; l.el.classList.toggle('mini', !!forme(l) && z > 14.6); const h = forme(l) ? Math.max(...FORMES[l.id].map(x => x.h)) : 0; l.mk.setOffset([0, -h * k / mpp * Math.sin(map.getPitch() * Math.PI / 180) - (h ? 14 : 0)]); } }
+  for (const l of LIEUX) { l.el.classList.toggle('pt', z < 14 && !(CA && CA.grand(l))); l.el.style.zIndex = CA && CA.grand(l) ? 5 : ''; l.el.style.visibility = !visible(l) || CA && CA.sansRepere(l) || z < (document.body.classList.contains('carte') ? 10.8 : 11.5) || (OBJ.marcheur && OBJ.marcheur.vu && metres(OBJ.marcheur.p, l.p) < 45) ? 'hidden' : ''; l.el.classList.toggle('mini', !!forme(l) && z > 14.6); const h = forme(l) ? Math.max(...FORMES[l.id].map(x => x.h)) : 0; l.mk.setOffset([0, -h * k / mpp * Math.sin(map.getPitch() * Math.PI / 180) - (h ? 14 : 0)]); } noms(); }
 const ouvre = h => { const e = $('fiche'); $('modes').hidden = true; e.className = ''; e.innerHTML = `<button class="x" type="button" aria-label="Fermer">✕</button>${h}`; e.hidden = false; e.querySelector('.x').onclick = () => e.hidden = true; return e; };
 const pastilles = (T, s) => `<div class="pas">${Object.entries(T).map(([k, n]) => `<button type="button" data-s="${k}" class="${k === s ? 'on' : ''}" style="--c:${COUL[k]}">${n}</button>`).join('')}</div>`;
 /* ───────── La fiche complète d’un lieu, par-dessus la carte (la simulation attend dessous) ───────── */

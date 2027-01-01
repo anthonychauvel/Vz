@@ -37,7 +37,8 @@ export async function construis(ville, lieux, tot, { km = 13, bus = 300, robot =
   return robot ? B : range_(ville, B); }
 async function range_(ville, B) { B.poids = new Blob([JSON.stringify(B)]).size; try { await (await caches.open(BASE)).put(CLE(ville.nom), new Response(JSON.stringify(B), { headers: { 'Content-Type': 'application/json' } })); } catch (e) {} return B; }
 /* ───────── lignes préparées d’avance par le robot : un petit fichier par ville, sans attente ni file au service public ───────── */
-const DEPOTS = ['https://anthonychauvel.github.io/Vz/lignes/', 'https://raw.githubusercontent.com/anthonychauvel/Vz/main/lignes/'];
+// d’abord à côté de l’appli (Cloudflare), sinon chez le robot
+const DEPOTS = [new URL('lignes/', globalThis.location ? location.href : 'https://anthonychauvel.github.io/Vz/').href, 'https://anthonychauvel.github.io/Vz/lignes/', 'https://raw.githubusercontent.com/anthonychauvel/Vz/main/lignes/'];
 const lis = async (f, ms) => { for (const d of DEPOTS) try { const r = await fetch(d + f, { signal: AbortSignal.timeout(ms) }); if (r.ok) return await r.json(); } catch (e) {} return null; };
 let SOM = null; const sommaire = () => SOM = SOM || lis('index.json', 6000).then(S => { if (!S) setTimeout(() => SOM = null, 60000); return S; });
 export async function prete(ville, g) { const S = await sommaire(); if (!S) return null; const v = S.villes.map(x => [metres(x.p, ville.p), x]).sort((a, b) => a[0] - b[0])[0]; if (!v || v[0] > 9000) return null; if (g && g.robot === v[1].d) return g;

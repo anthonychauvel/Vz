@@ -6,7 +6,7 @@ on:
         description: 'Villes à refaire (séparées par des virgules). Vide = celles qui manquent.'
         required: false
   schedule:
-    - cron: '23 2 * * *'
+    - cron: '23 1,7,13,19 * * *'
   push:
     branches: [main]
     paths: ['robot/**', '.github/workflows/lignes.yml']
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   lignes:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,7 +31,7 @@ jobs:
           node robot/lignes.mjs
         env:
           VILLES: ${{ inputs.villes }}
-          MINUTES: 300
+          MINUTES: 335
       - name: Mettre le site à jour
         if: always()
         continue-on-error: true

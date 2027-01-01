@@ -1,8 +1,8 @@
 // Robot des lignes : prépare un petit fichier par ville (tracés, arrêts, couleurs ; pas d’horaires) à partir d’OpenStreetMap.
 // Une seule demande à la fois, avec des pauses : le service est gratuit et partagé. Lancé par .github/workflows/lignes.yml
 import fs from 'node:fs'; import { execSync } from 'node:child_process';
-import { parLeRobot, metres } from '../trajets.js?v=15'; import { construis, ligneEntre, regional } from '../transports.js?v=12'; import { CODES, liaison } from '../liaisons.js?v=3'; import { EXCURSIONS } from '../excursions.js?v=1';
-const D = process.env.DOSSIER || new URL('../lignes/', import.meta.url).pathname, FIN = Date.now() + (+process.env.MINUTES || 300) * 60000, JOURS = +process.env.JOURS || 30, SEUL = (process.env.VILLES || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+import { parLeRobot, metres } from '../trajets.js?v=15'; import { construis, ligneEntre, regional } from '../transports.js?v=13'; import { CODES, liaison } from '../liaisons.js?v=3'; import { EXCURSIONS } from '../excursions.js?v=1';
+const D = process.env.DOSSIER || new URL('../lignes/', import.meta.url).pathname, FIN = Date.now() + (+process.env.MINUTES || 300) * 60000, JOURS = +process.env.JOURS || 90, SEUL = (process.env.VILLES || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
 const dodo = ms => new Promise(z => setTimeout(z, ms * (+process.env.RYTHME || 1))), jour = new Date().toISOString().slice(0, 10), lire = (f, d) => { try { return JSON.parse(fs.readFileSync(D + f, 'utf8')); } catch (e) { return d; } }, ecris = (f, o) => fs.writeFileSync(D + f, JSON.stringify(o));
 const S = process.env.OVERPASS ? [process.env.OVERPASS] : ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const vide = () => Object.assign(new Error('vide'), { errors: [new Error('vide')] });

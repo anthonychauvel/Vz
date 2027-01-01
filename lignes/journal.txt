@@ -175,3 +175,17 @@
 01-01T20:40:08    … overpass.kumi.systems 0 s http 504
 01-01T20:40:39    … overpass-api.de 1 s fetch failed
 01-01T20:40:39 ✅ Dresde : {"train":24,"bateau":12} (incomplet) · 152 Ko · 371 s
+01-01T20:40:40    … overpass.private.coffee 0 s http 504
+01-01T20:40:47    … overpass.kumi.systems 0 s http 504
+01-01T20:40:59    … overpass-api.de 1 s fetch failed
+01-01T20:41:30    … overpass.private.coffee 0 s http 504
+01-01T20:42:00    … overpass.kumi.systems 0 s http 504
+01-01T20:42:30    … overpass-api.de 1 s fetch failed
+01-01T20:42:40    … overpass.private.coffee 0 s http 504
+01-01T20:42:46    … overpass.private.coffee 0 s http 504
+01-01T20:42:59    … overpass.kumi.systems 0 s http 504
+01-01T20:43:29    … overpass-api.de 1 s fetch failed
+01-01T20:44:00    … overpass.private.coffee 0 s http 504
+01-01T20:44:30    … overpass.kumi.systems 0 s http 504
+01-01T20:44:30    … overpass-api.de 1 s fetch failed
+01-01T20:44:37    … overpass.private.coffee 0 s http 504

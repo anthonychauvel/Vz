@@ -1,15 +1,3 @@
-01-01T19:48:18    … overpass.private.coffee 0 s http 504
-01-01T19:48:34 ✅ Rennes : {"metro":2,"train":11,"bus":67} · 490 Ko · 47 s
-01-01T19:48:42    … overpass-api.de 0 s http 429
-01-01T19:48:49    … overpass.kumi.systems 0 s http 504
-01-01T19:49:03 ✅ Brest : {"tram":2,"train":3,"bus":52,"bateau":7,"cable":1} · 410 Ko · 30 s
-01-01T19:49:11 ✅ Rotterdam → moulins de zaanse schans ES (Rotterdam Centraal → Amsterdam Centraal) + S73 (Amsterdam Centraal → Zaandijk Zaanse Schans)
-01-01T19:49:29 ✅ Grenoble : {"tram":6,"train":8,"bus":90} · 1048 Ko · 18 s
-01-01T19:49:35    … overpass-api.de 0 s http 429
-01-01T19:50:06 ✅ Bruxelles : {"metro":4,"tram":19,"train":32,"bus":90,"bateau":9} · 906 Ko · 37 s
-01-01T19:50:06    … overpass.private.coffee 0 s http 504
-01-01T19:50:22    … overpass-api.de 0 s http 429
-01-01T19:50:28    … overpass-api.de 1 s fetch failed
 01-01T19:51:13    … overpass.private.coffee 32 s http 504
 01-01T19:52:06 ✅ Anvers : {"tram":12,"train":16,"bus":44,"bateau":10} · 442 Ko · 120 s
 01-01T19:52:12    … overpass.kumi.systems 0 s http 504
@@ -398,3 +386,15 @@
 01-01T21:57:31 ✅ Besançon : {"tram":2,"train":10,"bus":39} · 303 Ko · 0 s
 01-01T21:57:34 ✅ Valence FR : {"train":19,"bus":30,"bateau":1} · 483 Ko · 0 s
 01-01T21:57:36 ✅ Chambéry : {"tram":1,"train":16,"bus":32,"bateau":7} · 458 Ko · 0 s
+01-01T21:57:54 ⬇️ alsace 133 Mo, 16 s
+01-01T21:58:00 ✅ Bâle : {"tram":15,"train":30,"bus":28,"bateau":20,"cable":1} · 394 Ko · 0 s
+01-01T21:58:04 ✅ Freiburg : {"metro":2,"tram":8,"train":13,"bus":34,"bateau":7,"cable":2} · 526 Ko · 1 s
+01-01T21:58:08 ✅ Saarbrücken : {"tram":1,"train":18,"bus":63} · 672 Ko · 0 s
+01-01T21:58:14 ✅ Mulhouse : {"tram":14,"train":24,"bus":28,"bateau":18} · 354 Ko · 0 s
+01-01T21:58:18 ✅ Colmar : {"metro":2,"train":17,"bus":11,"bateau":1} · 111 Ko · 0 s
+01-01T21:59:54 ⬇️ centro 390 Mo, 96 s
+01-01T21:59:58 ✅ Rome : {"metro":4,"tram":7,"train":15,"bus":111,"bateau":1} · 897 Ko · 1 s
+01-01T22:00:01 ✅ Florence : {"tram":3,"train":2,"bus":78,"bateau":1} · 481 Ko · 0 s
+01-01T22:00:03 ✅ Livorno : {"tram":1,"train":4,"bus":12,"bateau":7} · 88 Ko · 0 s
+01-01T22:00:06 ✅ Acilia-Castel Fusano-Ostia Antica : {"metro":4,"tram":7,"train":14,"bus":18} · 248 Ko · 1 s
+01-01T22:00:08 ✅ Perugia : {"tram":1,"train":3,"bus":22,"bateau":5} · 184 Ko · 0 s

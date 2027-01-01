@@ -46,6 +46,8 @@ export async function prete(ville, g) { const S = await sommaire(); if (!S) retu
 export async function complete(ville, B, lieux) { const P = lieux.filter(p => metres(p, B.centre) > 2400), cle = P.map(p => p.map(x => x.toFixed(3))).join(' '); if (!P.length || B.plus === cle) return B; const k = 13 / 111.32, o = k / Math.cos(ville.p[1] * Math.PI / 180), bb = [ville.p[1] - k, ville.p[0] - o, ville.p[1] + k, ville.p[0] + o].map(v => v.toFixed(4)).join(',');
   const E = (await overpass(`[out:json][timeout:60];(${P.map(p => `relation["route"~"^(bus|trolleybus)$"](around:300,${p[1].toFixed(5)},${p[0].toFixed(5)});`).join('')})->.r;.r out body geom(${bb});(node(r.r)(${bb});way(r.r:"platform")(${bb}););out tags center qt;`, 70000)).elements, vu = new Set(B.L.map(l => l.t + '|' + l.ref));
   for (const [id, l] of lignesDe(E)) if (!vu.has(id)) B.L.push(l); B.plus = cle; return range_(ville, B); }
+// grandes excursions (Montserrat, Versailles, Pompéi…) : lignes depuis la ville, déjà trouvées par le robot
+let EX = null; export const regionalPret = async (c, p) => { EX = EX || lis('excursions.json', 8000).then(x => { if (!x) setTimeout(() => EX = null, 60000); return x; }); const x = ((await EX) || []).filter(e => metres(e.p, p) < 900 && metres(e.c, c) < 7000)[0]; return x && x.E ? { E: x.E } : null; };
 let LI = null; export const liaisonPrete = async code => { LI = LI || lis('liaisons.json', 6000).then(x => { if (!x) setTimeout(() => LI = null, 60000); return x; }); const x = await LI, L = x && x[code]; return L && L.length > 5 ? L : null; };
 export async function garde(ville) { try { const r = await (await caches.open(BASE)).match(CLE(ville.nom)); return r ? await r.json() : null; } catch (e) { return null; } }
 

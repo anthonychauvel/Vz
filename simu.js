@@ -3,7 +3,7 @@
 import { tour, repartir, km as kmOrdre, duree as dureeOrdre } from './ordre.js?v=4';
 import { gare } from './gares.js?v=4';
 import { metres, trace } from './trajets.js?v=15';
-import { TYPES as TP, trouve, portion, regional, depuisR, ligneEntre, liaisonPrete, minutesR, attente } from './transports.js?v=11';
+import { TYPES as TP, trouve, portion, regional, depuisR, ligneEntre, liaisonPrete, regionalPret, minutesR, attente } from './transports.js?v=12';
 import { jours, memeVille, aeroports } from './voyage.js?v=23';
 import { arrivee, ecartH } from './fuseaux.js?v=1';
 import { liaison, durees } from './liaisons.js?v=3';
@@ -91,7 +91,7 @@ export function simulation(C) {
   // aéroport ↔ centre : le vrai tracé de la ligne ; il continue de se charger même si on n’attend plus
   const LV_ = {}, liaisonL = (code, X) => LV_[code] = LV_[code] || C.garde('liaison5-' + code, async () => { const L = X.v === 'bus' ? null : await liaisonPrete(code) || await ligneEntre(X.p[0], X.p[1], X.nom, X.v !== 'train').catch(() => null); return L ? { L } : trace({ v: X.v, rail: X.v === 'train' ? 1 : 0, ligne: X.ligne, via: X.via, secours: X.via, p: X.p }); }).then(R => { if (R.simple) delete LV_[code]; return R; }, e => { delete LV_[code]; throw e; });
   const prevoitL = async d => { if (!navigator.onLine) return; for (const t of T.T.filter(t => t.date === d && t.mode === 'avion')) for (const v of villesDu(d)) for (const [n, o] of [[t.de, v], [t.a, v]]) { if (!memeVille(n, o.nom)) continue; const y = (await aeroports(v.p, n, t.cie).catch(() => ({}))).a, X = y && liaison(y.code); if (X) liaisonL(y.code, X).catch(() => {}); } };
-  const regKO = {}, regVol = {}, cleR = (c, p) => 'reg4-' + c.map(x => x.toFixed(2)) + '>' + p.map(x => x.toFixed(3)), vaR = (k, c, p) => regVol[k] = regVol[k] || C.garde(k, async () => { for (let n = 0; n < 3; n++) { if (n) await new Promise(z => setTimeout(z, 4000 * n)); try { return await regional(c, p) || { simple: 1, rien: 1 }; } catch (e) { console.warn(e); } } return { simple: 1 }; }).then(R => { if (R.simple) setTimeout(() => delete regVol[k], 8000); return R; });
+  const regKO = {}, regVol = {}, cleR = (c, p) => 'reg4-' + c.map(x => x.toFixed(2)) + '>' + p.map(x => x.toFixed(3)), vaR = (k, c, p) => regVol[k] = regVol[k] || C.garde(k, async () => { const pr = await regionalPret(c, p).catch(() => null); if (pr) return pr; for (let n = 0; n < 3; n++) { if (n) await new Promise(z => setTimeout(z, 4000 * n)); try { return await regional(c, p) || { simple: 1, rien: 1 }; } catch (e) { console.warn(e); } } return { simple: 1 }; }).then(R => { if (R.simple) setTimeout(() => delete regVol[k], 8000); return R; });
   // dès qu’on ouvre une journée, on cherche d’avance les lignes de ses excursions
   const prevoitR = d => { if (!navigator.onLine) return; for (const v of villesDu(d)) for (const l of duJour(d, v)) { if (l.libre || l.flou) continue; const m = metres(v.p, l.p), k = cleR(v.p, l.p); if (m > 9000 && m < 150000 && !regKO[k] && !C.gardeLu(k)) vaR(k, v.p, l.p).then(R => { if (R.rien) regKO[k] = 1; }).catch(() => {}); } };
   async function ligneR(a, b) { const v = vDe(jourEn), c = v.p, la = metres(a.p, c) <= metres(b.p, c) ? a : b, lo = la === a ? b : a, k = cleR(c, lo.p); let R = C.gardeLu(k); if (!R) { if (cible === Infinity || regKO[k] || metres(a.p, b.p) > 150000) return null; // la recherche continue même si on n’attend plus : au trajet suivant, elle est souvent arrivée. Un échec n’est jamais gardé.

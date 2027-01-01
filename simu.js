@@ -2,7 +2,7 @@
 // Rien n’est figé : chaque choix est rangé par trajet. Une visite retirée, une visite ajoutée, un hôtel enfin trouvé : le reste du plan est gardé, seul ce qui a changé est redemandé.
 import { metres, trace } from './trajets.js?v=7';
 import { TYPES as TP, trouve, portion } from './transports.js?v=4';
-import { jours, memeVille, aeroports } from './voyage.js?v=8';
+import { jours, memeVille, aeroports } from './voyage.js?v=9';
 import { liaison, durees } from './liaisons.js?v=1';
 const DEBUT = 9.5 * 60, FIN = 18.5 * 60, PAR_JOUR = 5;
 export function simulation(C) {
@@ -38,7 +38,7 @@ export function simulation(C) {
   function reprends(n) { const d = jourEn, m = mem, a = auto; C.stop(); lance(d, K0, n, m, a); }
   const note = (h, f, ic, t, s = '', k = 't', id = '') => J.push([Math.round(h), Math.round(f), ic, t, s, k, id]), fil = L => `<ol class="fil">${L.map(x => `<li><b>${min_(x[0])}</b><span>${x[2]} ${esc(x[3])}${x[1] > x[0] ? `<small> · ${mn(x[1] - x[0])}${x[4] ? ', ' + esc(x[4]) : ''}</small>` : ''}</span></li>`).join('')}</ol>`;
   function quitte() { enJeu = false; C.cible(null); C.pil(''); course++; auto = false; cible = 0; C.stop(); accueil(); }
-  const veh = (v, L, c, pil) => { C.pil(pil || C.VEH[v].ic); return C.trajet({ id: 'simu', v, muet: () => {}, L, c }); }, noms = (N => N.length < 3 ? N.join(' et ') : N.length === 3 ? `${N[0]}, ${N[1]} et ${N[2]}` : `${N[0]}, ${N[1]} et ${N.length - 2} autres`)(T.gens.map(g => g.nom)), TROIS = () => S.perso.slice(0, 3).map(p => p % 3);
+  const veh = (v, L, c, pil) => { C.pil(pil || C.VEH[v].ic); return C.trajet({ id: 'simu', v, muet: () => {}, L, c }); }, noms = (N => N.length < 3 ? N.join(' et ') : N.length === 3 ? `${N[0]}, ${N[1]} et ${N[2]}` : `${N[0]}, ${N[1]} et ${N.length - 2} autres`)(T.gens.map(g => g.nom)), TROIS = () => T.gens.slice(0, 3).map((_, i) => i);
   const aeroPos = (a, ic) => ({ id: 'aero-' + a.code, ic, nom: 'Aéroport ' + a.nom, p: a.p, aero: 1, code: a.code });
   // un transfert vers ou depuis l’aéroport déjà noté dans le voyage : « Aéroport → Londres, train »
   const prevuAero = d => T.T.find(t => t.date === d && (/a[eé]roport/i.test(t.de) || /a[eé]roport/i.test(t.a)));
@@ -268,12 +268,12 @@ export function simulation(C) {
       ${sans.length ? `<p class="info">🏘️ Pas encore d’hôtel : ${sans.map(v => esc(v.nom)).join(', ')}. On part du quartier au milieu de tes visites. Quand tu en choisis un, tes journées sont gardées et les trajets se recalculent.</p>` : ''}
       ${suite ? `<button class="act" type="button" id="s-g">${faits.length ? 'Continuer : ' + leJour(suite) : 'Commencer'}</button>` : ''}${faits.length ? `<button class="act ${suite ? 'clair' : ''}" type="button" id="s-t">Revoir depuis le début</button>` : ''}
       ${aCaser ? `<button class="act ${suite ? 'clair' : ''}" type="button" id="s-r">🧩 Replacer ${aCaser} visite${aCaser > 1 ? 's' : ''} pas casée${aCaser > 1 ? 's' : ''}</button>` : ''}
-      <h3>Voyageurs</h3><div class="qui">${T.gens.slice(0, 3).map((g, i) => `<button type="button" data-g="${i}" aria-label="Changer le personnage de ${esc(g.nom)}"><img src="img/perso-${S.perso[i]}.webp" alt="" width="42" height="81"><span style="background:${g.c}">${esc(g.nom)}</span></button>`).join('')}<small>${T.gens.length > 3 ? `Et ${T.gens.length - 3} autres : trois personnages marchent, l’étiquette compte tout le monde. ` : ''}Touche un personnage pour changer. S’il est déjà pris, vous échangez.</small></div>
+      <h3>Voyageurs</h3><div class="qui">${T.gens.slice(0, 3).map((g, i) => `<button type="button" data-g="${i}" aria-label="Changer le personnage de ${esc(g.nom)}"><img src="img/perso-${C.look(i)}.webp" alt="" width="42" height="81"><span style="background:${g.c}">${esc(g.nom)}</span></button>`).join('')}<small>${T.gens.length > 3 ? `Et ${T.gens.length - 3} autres : trois personnages marchent, l’étiquette compte tout le monde. ` : ''}Touche pour choisir parmi 12 personnages.</small></div>
       <h3>Les journées</h3><div class="jours">${D.map(d => { const v = vDe(d), L = duJour(d).filter(l => !l.libre), a = v.debut === d; return `<button type="button" data-j="${d}"><b>${T.demo ? 'J' + (D.indexOf(d) + 1) : d.slice(8) + '/' + d.slice(5, 7)}</b><span>${a ? `<strong>➜ ${esc(v.nom)}</strong> ` : ''}${L.length ? L.map(l => l.ic).join('') + ` ${L.length} visite${L.length > 1 ? 's' : ''}` : 'À décider'}</span><em>${S.fini[d] ? '✓' : ''}</em></button>`; }).join('')}</div>
       ${T.demo ? `<label class="seul">Hôtel<select id="s-h"><option value="1">Choisi</option><option value="0" ${S.sans.Rome ? 'selected' : ''}>Pas encore choisi</option></select></label>` : ''}
       <label class="act clair fichier">${T.demo ? '📂 Utiliser mon voyage Vezoria (.zip)' : '📂 Mettre à jour avec un nouvel export'}<input type="file" id="s-f" accept=".zip,.json,application/zip,application/json"></label><p class="petit">Le fichier est lu sur ton téléphone et n’est envoyé nulle part. Ni prix, ni référence, ni document gardés.</p>
       ${T.demo ? '' : '<button type="button" class="lien" id="s-d">Revenir à la démo et effacer mon voyage du labo</button>'} ${faits.length ? '<button type="button" class="lien" id="s-z">Recommencer à zéro</button>' : ''}`);
     if ($('s-g')) $('s-g').onclick = () => carteJour(suite); if ($('s-r')) $('s-r').onclick = replacer; if ($('s-t')) $('s-t').onclick = () => lance(faits[0], true); e.querySelectorAll('[data-j]').forEach(x => x.onclick = () => carteJour(x.dataset.j));
-    e.querySelectorAll('[data-g]').forEach(x => x.onclick = () => { const i = +x.dataset.g, n = (S.perso[i] + 1) % 3, k = S.perso.indexOf(n); if (k >= 0) S.perso[k] = S.perso[i]; S.perso[i] = n; sauve(); accueil(); });   // personnage suivant ; si quelqu’un l’a déjà, les deux échangent
+    e.querySelectorAll('[data-g]').forEach(x => x.onclick = () => C.choixPerso(+x.dataset.g, accueil));
     if ($('s-h')) $('s-h').onchange = ev => { S.sans.Rome = ev.target.value === '0' ? 1 : 0; sauve(); accueil(); }; $('s-f').onchange = ev => { if (ev.target.files[0]) C.importe(ev.target.files[0]); }; if ($('s-d')) $('s-d').onclick = C.demo; if ($('s-z')) deuxFois($('s-z'), () => { S = { jours: {}, mode: {}, sans: S.sans, perso: S.perso, fini: {}, visite: {}, repas: {}, log: {}, tout: S.tout, plus: {}, cote: {}, libre: {}, tard: {}, tps: S.tps, heure: {} }; sauve(); accueil(); }); }
   return { accueil, get S() { return S; }, annule() { course++; }, recap, actions, deplace, get ou() { return { pas, cible, auto, J, jourEn }; } }; }

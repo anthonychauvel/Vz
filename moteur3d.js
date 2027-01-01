@@ -1,7 +1,7 @@
 // Tout ce qui est animé en 3D. Ce fichier (et Three.js) n’est chargé que quand on lance une simulation : les cartes restent légères.
 import * as THREE from './vendor/three.module.min.js';
 import { avion, ombre, reflets } from './avion.js?v=2';
-import { voyageur } from './perso.js?v=4';
+import { voyageur } from './perso.js?v=5';
 export { rame } from './vehicules.js?v=3';
 
 const scene = o => { const s = new THREE.Scene(); s.add(new THREE.HemisphereLight(0xffffff, 0x8899bb, 2.2)); const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(-40, 90, 60); s.add(d, o); return s; };

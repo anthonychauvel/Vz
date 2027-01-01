@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#081226">
 <title>Labo du globe</title>
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <div id="carte"></div>
@@ -16,8 +16,8 @@
   <button id="b-fond" type="button">Satellite</button>
 </div>
 <div id="villes" hidden></div>
-<div id="cote"><button id="b-opt" type="button" aria-expanded="false" aria-label="Légende, transports et hors ligne">☰</button><button id="b-leg" type="button" aria-expanded="false" aria-controls="leg">Légende</button><button id="b-tp" type="button">Transports</button><button id="b-dl" type="button">Hors ligne</button><button id="b-leg2" type="button">Trajets entre villes</button><button id="b-rel" type="button">⛰️ Relief</button><button id="b-trajets" type="button">🧪 Essais</button><div id="leg" hidden></div></div>
-<div id="vue" role="group" aria-label="Comparer la prod et le labo" hidden></div>
+<div id="cote"><button id="b-leg" type="button" aria-expanded="false" aria-controls="leg">Légende</button><button id="b-tp" type="button">Transports</button><button id="b-dl" type="button">Hors ligne</button><button id="b-leg2" type="button">Trajets entre villes</button><button id="b-rel" type="button">⛰️ Relief</button><button id="b-trajets" type="button">🧪 Essais</button><div id="leg" hidden></div></div>
+<div id="top"><button id="b-ville" type="button" aria-label="Changer de ville"></button><div id="vue" role="group" aria-label="Comparer la prod et le labo" hidden></div><button id="b-opt" type="button" aria-label="Options">☰</button></div>
 <div id="modes" hidden></div>
 <div id="fps" aria-hidden="true"></div>
 <div id="bas">
@@ -31,6 +31,6 @@
 <div id="page" role="dialog" aria-label="Fiche du lieu" hidden></div>
 <div id="toast" role="status"></div>
 <script src="vendor/maplibre-gl.js"></script>
-<script type="module" src="labo.js?v=28"></script>
+<script type="module" src="labo.js?v=29"></script>
 </body>
 </html>

@@ -135,3 +135,15 @@ strong.vert{color:#15803d}strong.orange{color:#b45309}strong.rouge{color:#b91c1c
 .ph-h{display:flex;align-items:center;gap:5px;padding:3px 9px 3px 3px;border-radius:16px;background:#fff;box-shadow:0 2px 7px #0007}.ph-h i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:14px}.ph-h span{max-width:120px}.ph-h small{display:block;font-weight:400;font-size:11px;color:#55607a}.nb{display:block}
 body.opt #vue:not([hidden])~#fps{display:block!important;top:auto;bottom:calc(env(safe-area-inset-bottom) + 92px)}
 .prod #vue{top:calc(env(safe-area-inset-top) + 90px)}.prod.multi #vue{top:calc(env(safe-area-inset-top) + 90px)}#pr-p .pr-l b{display:inline;font-size:14px}.bande button small{display:block}
+
+/* une seule rangée en haut */
+#top{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:none;align-items:center;gap:8px;pointer-events:none}.carte #top{display:flex}#top>*{pointer-events:auto}.carte #haut,.carte #villes,.guidage #top,.film #top,.simu #top{display:none!important}
+#top #vue,.multi #top #vue{position:static}#b-ville{min-width:0;max-width:46vw;height:46px;padding:0 14px;border:0;border-radius:14px;background:#fff;color:#14213d;box-shadow:0 2px 12px #0005;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#b-opt{margin-left:auto}
+.prod #top{top:calc(env(safe-area-inset-top) + 90px)}.prod #b-ville,.prod #b-opt{display:none}
+#cote>button{display:none!important}.carte #cote,.carte.multi #cote{top:calc(env(safe-area-inset-top) + 64px);margin:0}body:not(.simu) #vue:not([hidden])~#fps{display:none}#fps{display:none}
+.menu{grid-auto-rows:62px}.menu small{text-align:center}#toast{top:calc(env(safe-area-inset-top) + 70px)}.prod #toast{top:calc(env(safe-area-inset-top) + 150px)}
+.jours .on{border-color:#1d4ed8;background:#eff5ff}.jours small{color:#55607a}
+.pin.pt i{width:13px;height:13px;border-width:2px;font-size:0}.pin.pt::after,.pin.pt::before{display:none}
+.pnj{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}.pnj button{display:grid;place-items:center;padding:8px 0;border:2px solid #d6ddea;border-radius:14px;background:#f8fafc}.pnj [aria-pressed=true]{border-color:#1d4ed8;background:#e6efff}
+.live .bande{margin-bottom:0}.live .bande img,.live .bande i{width:60px;height:60px}.live .bande button{width:60px}#fiche.live .rap{margin:8px 0 0}
+.n-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

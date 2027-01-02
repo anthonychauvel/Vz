@@ -177,3 +177,6 @@ body.opt #vue:not([hidden])~#fps{display:block!important;top:auto;bottom:calc(en
 
 /* écarter du voyage : discret, mais assez grand pour le doigt */
 .ecarte{min-height:44px;padding:8px 12px;border:1px solid #fecaca;border-radius:12px;background:#fff5f5;color:#b91c1c;font:600 13px/1.2 inherit;font-family:inherit}.rep .ecarte{width:100%;margin-top:8px}.fil .ecarte{margin-left:6px}.fil li:has(>.ecarte){flex-wrap:wrap}
+
+/* voir de l’extérieur : cases à cocher confortables */
+.dehors{display:grid;gap:6px;margin-top:8px}.dehors label{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;border:1px solid #dbe3f0;border-radius:12px;background:#fff}.dehors input{flex:none;width:22px;height:22px;accent-color:#16213e}.dehors span{flex:1;font-size:14px;font-weight:600}.dehors small{display:block;font-weight:400;color:#51607a}.act:disabled{opacity:.45}

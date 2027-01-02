@@ -17,12 +17,15 @@ const I = lire('index.json', { villes: [] }), V = JSON.parse(fs.readFileSync(new
 // grandes excursions depuis les villes proches : train, puis crémaillère ou téléphérique s’il y en a. Une toutes les 4 villes, pour ne jamais bloquer le reste.
 const M = lire('excursions.json', []), AF = [], X0 = new Set(); for (const [n, p] of Object.entries(EXCURSIONS)) { const cle = p.join(); if (X0.has(cle)) continue; X0.add(cle); for (const [, v] of V.slice(0, 149).map(v => [metres([v[1], v[2]], p), v]).filter(x => x[0] > 9000 && x[0] < 150000).sort((a, b) => a[0] - b[0]).slice(0, 3)) { const c = [v[1], v[2]], a = M.find(x => x.p.join() === cle && x.c.join() === c.join()); if (SEUL.length ? SEUL.includes(n) : !a || vieux(a.d)) AF.push({ n, p, c, v: v[0], a }); } }
 const une = async ({ n, p, c, v, a }) => { essais = 2; try { const R = await regional(c, p), x = { n, c, p, d: jour, E: R ? R.E : 0 }; if (a) { if (R || !a.E) M.splice(M.indexOf(a), 1, x); } else M.push(x); ecris('excursions.json', M); dit(R ? '✅' : '➖', v, '→', n, R ? R.E.map(e => e.l.ref + ' (' + e.s[0][0] + ' → ' + e.s[e.s.length - 1][0] + ')').join(' + ') : 'pas de train'); } catch (e) { dit('❌', v, '→', n, e.message); } essais = 6; };
-const AFV = V.map(([n, lo, la]) => { const f = slug(n); return { n, lo, la, f, a: I.villes.find(x => x.f === f) }; }).filter(({ n, f, a }) => SEUL.length ? SEUL.includes(n.toLowerCase()) || SEUL.includes(f) : !a || vieux(a.d) || a.i);
-const uneVille = async ({ n, lo, la, f, a }) => {
-  try { const t = Date.now(), B = await construis({ nom: n, p: [lo, la] }, [[lo, la]], null, { km: 30, bus: 2500, robot: 1 }), L = trie(B.L), avant = a ? a.n : 0;
+const POIDS = () => fs.readdirSync(D).reduce((t, x) => t + fs.statSync(D + x).size, 0);
+const AFV = V.map(([n, lo, la, bus]) => { const f = slug(n); return { n, lo, la, f, bus, a: I.villes.find(x => x.f === f) }; }).filter(({ n, f, a }) => SEUL.length ? SEUL.includes(n.toLowerCase()) || SEUL.includes(f) : !a || vieux(a.d) || a.i);
+const uneVille = async ({ n, lo, la, f, a, bus = 2500 }) => {
+  try { const t = Date.now(), B = await construis({ nom: n, p: [lo, la] }, [[lo, la]], null, { km: 30, bus, robot: 1 }), L = trie(B.L), avant = a ? a.n : 0;
     if (a && !a.i && (B.incomplet || L.length < avant * .6)) { dit(`✋ ${n} : ${L.length} lignes au lieu de ${avant}, on garde l’ancien fichier`); rates++; return; }
     // une ville à moitié faite serait pire que la recherche en direct de l’appli : on ne la publie pas, elle repassera
     if (B.incomplet) { dit(`✋ ${n} : incomplet, à refaire`); rates++; return; }
+    // GitHub Pages s’arrête à 1 Go : au-delà de 850 Mo, on ne fait plus que remplacer
+    if (!a && POIDS() > 850e6) { dit('✋ dépôt plein :', n, 'attendra un second compartiment'); rates++; return; }
     ecris(f + '.json', { ville: n, source: '© OpenStreetMap, licence ODbL', L }); const x = { f, v: n, p: [lo, la], d: jour, n: L.length, ...(B.incomplet ? { i: 1 } : {}) }; a ? I.villes.splice(I.villes.indexOf(a), 1, x) : I.villes.push(x); ecris('index.json', I); faits++;
     const c = L.reduce((o, l) => (o[l.t] = (o[l.t] || 0) + 1, o), {}); dit(`✅ ${n} : ${JSON.stringify(c)}${B.incomplet ? ' (incomplet)' : ''} · ${Math.round(fs.statSync(D + f + '.json').size / 1024)} Ko · ${Math.round((Date.now() - t) / 1000)} s`); if (faits % 10 === 0) git(`Lignes : ${faits} villes`);
   } catch (e) { rates++; dit(`❌ ${n} : ${e.message}`); } };

@@ -1,17 +1,3 @@
-01-02T10:26:06 ✅ Torquay : {"train":4,"bus":2,"bateau":26} · 87 Ko · 0 s
-01-02T10:26:08 ✅ Exeter : {"train":4,"bus":22,"bateau":10} · 218 Ko · 0 s
-01-02T10:26:35 ⬇️ cornwall 36 Mo, 28 s
-01-02T10:27:07 ✅ Penzance : {"train":3,"bus":11,"bateau":5} · 134 Ko · 0 s
-01-02T10:27:08 ✅ St Ives : {"train":4,"bus":7,"bateau":8} · 112 Ko · 0 s
-01-02T10:27:10 ✅ Plymouth : {"train":7,"bus":5,"bateau":14} · 73 Ko · 0 s
-01-02T10:27:56 ⬇️ lancashire 43 Mo, 47 s
-01-02T10:28:57 ⬇️ merseyside 26 Mo, 28 s
-01-02T10:29:58 ⬇️ cumbria 46 Mo, 31 s
-01-02T10:31:33 ⬇️ greater-manchester 53 Mo, 65 s
-01-02T10:32:06 ✅ Blackpool : {"tram":1,"train":10,"bus":19,"bateau":4} · 179 Ko · 0 s
-01-02T10:32:09 ✅ Windermere : {"train":5,"bus":7,"bateau":12} · 124 Ko · 0 s
-01-02T10:32:12 ✅ Preston : {"tram":3,"train":13,"bus":38,"bateau":3} · 389 Ko · 0 s
-01-02T10:32:15 ✅ Blackburn : {"tram":7,"train":16,"bus":26} · 295 Ko · 0 s
 01-02T10:33:04 ⬇️ cheshire 39 Mo, 50 s
 01-02T10:33:47 ⬇️ shropshire 25 Mo, 13 s
 01-02T10:34:40 ⬇️ staffordshire 31 Mo, 22 s
@@ -398,3 +384,17 @@
 01-02T18:37:14 ⬇️ sri-lanka 145 Mo, 200 s
 01-02T18:37:46 ✅ Colombo : {"train":2,"bus":3} · 15 Ko · 0 s
 01-02T18:37:47 ✅ Kandy : {} · 0 Ko · 0 s
+01-02T18:37:49 ✅ Galle : {} · 0 Ko · 0 s
+01-02T18:37:49 ❌ Ella : aucune ligne
+01-02T18:38:37 ⬇️ nepal 416 Mo, 48 s
+01-02T18:39:08 ✅ Kathmandu : {"bus":4} · 17 Ko · 0 s
+01-02T18:39:09 ✅ Pokhara : {"bus":2,"bateau":4} · 8 Ko · 0 s
+01-02T18:40:35 ⬇️ northern-zone 226 Mo, 86 s
+01-02T18:41:06 ✅ Jaipur : {"metro":1,"train":4,"bus":10} · 62 Ko · 0 s
+01-02T18:41:06 ✅ Udaipur : {"bateau":2} · 2 Ko · 0 s
+01-02T18:41:06 ❌ Jodhpur : aucune ligne
+01-02T18:41:06 ❌ Jaisalmer : aucune ligne
+01-02T18:43:41 ⬇️ central-zone 354 Mo, 155 s
+01-02T18:44:12 ✅ Agra : {"metro":1,"train":2} · 4 Ko · 0 s
+01-02T18:44:12 ✅ Varanasi : {"train":3,"bateau":1} · 8 Ko · 0 s
+01-02T18:44:12 ✅ Rishikesh : {"bateau":1} · 1 Ko · 0 s

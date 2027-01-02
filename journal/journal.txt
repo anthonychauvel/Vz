@@ -1,6 +1,3 @@
-01-02T07:40:03 ✅ Blois : {"train":5,"bus":16,"bateau":1} · 121 Ko · 0 s
-01-02T07:40:06 ✅ Amboise : {"tram":1,"train":13,"bus":6,"bateau":1} · 161 Ko · 0 s
-01-02T07:40:09 ✅ Saumur : {"train":3,"bus":27} · 280 Ko · 0 s
 01-02T07:40:10 ✅ Orléans : {"tram":2,"train":6,"bus":26,"bateau":1} · 168 Ko · 0 s
 01-02T07:40:12 ✅ Bourges : {"train":7,"bus":19} · 228 Ko · 0 s
 01-02T07:42:49 ⬇️ ile-de-france 342 Mo, 157 s
@@ -398,3 +395,6 @@
 01-02T11:41:27 ✅ Lund : {"tram":1,"train":14,"bus":39,"bateau":7} · 317 Ko · 0 s
 01-02T11:43:42 ⬇️ trondelag 183 Mo, 133 s
 01-02T11:44:14 ✅ Trondheim : {"tram":1,"train":2,"bus":32,"bateau":8} · 373 Ko · 0 s
+01-02T11:52:46 ⬇️ nord-norge 408 Mo, 511 s
+01-02T11:53:17 ✅ Tromsø : {"bus":16,"bateau":16} · 110 Ko · 0 s
+01-02T11:53:18 ✅ Bodø : {"train":1,"bus":5,"bateau":70} · 151 Ko · 0 s

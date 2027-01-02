@@ -1,6 +1,3 @@
-01-02T11:10:51 ✅ Dingle : {"bus":2,"bateau":3} · 20 Ko · 0 s
-01-02T11:10:52 ✅ Waterford : {"train":2,"bus":6,"bateau":1} · 58 Ko · 0 s
-01-02T11:10:53 ✅ Sligo : {"bus":6,"bateau":1} · 60 Ko · 0 s
 01-02T11:10:55 ✅ Londonderry : {"bus":5,"bateau":2} · 32 Ko · 0 s
 01-02T11:10:57 ✅ Galway : {"train":1,"bus":17,"bateau":4} · 100 Ko · 0 s
 01-02T11:10:59 ✅ Killarney : {"bus":6,"bateau":2} · 52 Ko · 0 s
@@ -398,3 +395,6 @@
 01-02T19:31:43 ✅ Savannah : {"bateau":4} · 4 Ko · 0 s
 01-02T19:31:44 ✅ Charleston : {"bus":1,"bateau":9} · 17 Ko · 0 s
 01-02T19:31:47 ✅ Atlanta : {"metro":6,"tram":1,"bus":5} · 34 Ko · 0 s
+01-02T19:34:34 ⬇️ us/new-mexico 137 Mo, 166 s
+01-02T19:35:06 ✅ Santa Fe : {"train":1} · 5 Ko · 0 s
+01-02T19:35:08 ✅ Albuquerque : {"train":1,"bus":8} · 24 Ko · 0 s

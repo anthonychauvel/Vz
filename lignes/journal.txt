@@ -1,17 +1,3 @@
-01-01T21:57:54 ⬇️ alsace 133 Mo, 16 s
-01-01T21:58:00 ✅ Bâle : {"tram":15,"train":30,"bus":28,"bateau":20,"cable":1} · 394 Ko · 0 s
-01-01T21:58:04 ✅ Freiburg : {"metro":2,"tram":8,"train":13,"bus":34,"bateau":7,"cable":2} · 526 Ko · 1 s
-01-01T21:58:08 ✅ Saarbrücken : {"tram":1,"train":18,"bus":63} · 672 Ko · 0 s
-01-01T21:58:14 ✅ Mulhouse : {"tram":14,"train":24,"bus":28,"bateau":18} · 354 Ko · 0 s
-01-01T21:58:18 ✅ Colmar : {"metro":2,"train":17,"bus":11,"bateau":1} · 111 Ko · 0 s
-01-01T21:59:54 ⬇️ centro 390 Mo, 96 s
-01-01T21:59:58 ✅ Rome : {"metro":4,"tram":7,"train":15,"bus":111,"bateau":1} · 897 Ko · 1 s
-01-01T22:00:01 ✅ Florence : {"tram":3,"train":2,"bus":78,"bateau":1} · 481 Ko · 0 s
-01-01T22:00:03 ✅ Livorno : {"tram":1,"train":4,"bus":12,"bateau":7} · 88 Ko · 0 s
-01-01T22:00:06 ✅ Acilia-Castel Fusano-Ostia Antica : {"metro":4,"tram":7,"train":14,"bus":18} · 248 Ko · 1 s
-01-01T22:00:08 ✅ Perugia : {"tram":1,"train":3,"bus":22,"bateau":5} · 184 Ko · 0 s
-01-01T22:01:19 ⬇️ nord-ovest 599 Mo, 69 s
-01-01T22:01:23 ✅ Milan : {"metro":5,"tram":18,"train":43,"bus":48,"bateau":2} · 463 Ko · 1 s
 01-01T22:01:26 ✅ Brescia : {"metro":1,"train":9,"bus":36,"bateau":69} · 747 Ko · 0 s
 01-01T22:01:32 ✅ Monza : {"metro":5,"tram":21,"train":48,"bus":7,"bateau":13} · 344 Ko · 1 s
 01-01T22:01:36 ✅ Bergamo : {"metro":1,"tram":3,"train":21,"bus":59,"bateau":29} · 474 Ko · 0 s
@@ -398,3 +384,17 @@ then ways in
 01-02T01:18:46 ✅ Wellington : {"train":4,"bus":71,"bateau":4,"cable":1} · 520 Ko · 0 s
 01-02T01:21:16 ⬇️ lodzkie 134 Mo, 150 s
 01-02T01:21:19 ✅ Łódź : {"tram":23,"train":6,"bus":70} · 637 Ko · 1 s
+01-02T01:21:31 ⬇️ nottinghamshire 39 Mo, 10 s
+01-02T01:21:42 ⬇️ leicestershire 21 Mo, 11 s
+01-02T01:22:01 ⬇️ derbyshire 44 Mo, 19 s
+01-02T01:22:08 ⬇️ staffordshire 31 Mo, 7 s
+01-02T01:23:15 ⬇️ lincolnshire 44 Mo, 67 s
+01-02T01:23:18 ⬇️ rutland 2 Mo, 3 s
+01-02T01:23:21 ✅ Nottingham : {"tram":3,"train":12,"bus":85} · 496 Ko · 0 s
+01-02T01:23:31 ⬇️ south-yorkshire 32 Mo, 10 s
+01-02T01:23:42 ⬇️ west-yorkshire 55 Mo, 11 s
+01-02T01:23:54 ⬇️ north-yorkshire 62 Mo, 11 s
+01-02T01:23:58 ✅ Sheffield : {"tram":4,"train":28,"bus":46} · 778 Ko · 1 s
+01-02T01:24:01 ✅ Mansfield : {"tram":7,"train":14,"bus":28} · 407 Ko · 0 s
+01-02T01:24:03 ✅ Lincoln : {"train":7,"bus":5} · 101 Ko · 0 s
+01-02T01:24:06 ✅ Chesterfield : {"tram":7,"train":19,"bus":32} · 416 Ko · 0 s

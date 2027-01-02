@@ -1,10 +1,3 @@
-01-02T08:38:07 ⬇️ groningen 57 Mo, 10 s
-01-02T08:38:46 ⬇️ drenthe 64 Mo, 9 s
-01-02T08:39:49 ⬇️ friesland 90 Mo, 33 s
-01-02T08:41:21 ⬇️ niedersachsen 514 Mo, 62 s
-01-02T08:41:55 ✅ Groningen : {"train":8,"bus":52,"bateau":6} · 475 Ko · 0 s
-01-02T08:41:58 ✅ Hannover : {"tram":15,"train":20,"bus":18,"bateau":7} · 271 Ko · 0 s
-01-02T08:42:21 ⬇️ karlsruhe-regbez 157 Mo, 22 s
 01-02T08:43:37 ⬇️ hessen 350 Mo, 46 s
 01-02T08:44:30 ⬇️ stuttgart-regbez 214 Mo, 22 s
 01-02T08:45:20 ⬇️ unterfranken 105 Mo, 20 s
@@ -398,3 +391,10 @@
 01-02T16:22:21 ✅ Trogir : {"train":2,"bus":14,"bateau":16} · 274 Ko · 0 s
 01-02T16:31:52 ⬇️ austria 819 Mo, 569 s
 01-02T16:32:29 ✅ Maribor : {"train":8,"bus":23} · 171 Ko · 0 s
+01-02T16:33:07 ⬇️ bosnia-herzegovina 164 Mo, 36 s
+01-02T16:33:39 ✅ Makarska : {"bus":1,"bateau":5} · 32 Ko · 0 s
+01-02T16:33:40 ✅ Korčula : {"bus":1,"bateau":14} · 27 Ko · 0 s
+01-02T16:33:42 ✅ Mostar : {"bus":3} · 21 Ko · 0 s
+01-02T16:33:44 ✅ Plitvice : {"train":1,"bus":8,"bateau":1} · 44 Ko · 0 s
+01-02T16:36:03 ⬇️ serbia 246 Mo, 139 s
+01-02T16:36:37 ✅ Osijek : {"tram":2,"train":8,"bus":10,"bateau":2} · 100 Ko · 0 s

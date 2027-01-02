@@ -1,7 +1,3 @@
-01-02T11:06:06 ✅ Coventry : {"tram":2,"train":14,"bus":12,"bateau":1} · 222 Ko · 0 s
-01-02T11:10:17 ⬇️ ireland-and-northern-ireland 422 Mo, 251 s
-01-02T11:10:49 ✅ Cork : {"train":6,"bus":19,"bateau":3} · 130 Ko · 0 s
-01-02T11:10:50 ✅ Kilkenny : {"bus":12} · 102 Ko · 0 s
 01-02T11:10:51 ✅ Dingle : {"bus":2,"bateau":3} · 20 Ko · 0 s
 01-02T11:10:52 ✅ Waterford : {"train":2,"bus":6,"bateau":1} · 58 Ko · 0 s
 01-02T11:10:53 ✅ Sligo : {"bus":6,"bateau":1} · 60 Ko · 0 s
@@ -398,3 +394,7 @@
 01-02T18:57:09 ✅ Orlando : {"metro":5,"tram":1,"train":3,"bus":41,"bateau":17} · 284 Ko · 0 s
 01-02T18:58:44 ⬇️ us/georgia 360 Mo, 94 s
 01-02T19:02:21 ⬇️ us/south-carolina 168 Mo, 186 s
+01-02T19:31:06 ⬇️ us-south 4192 Mo, 1694 s
+01-02T19:31:43 ✅ Savannah : {"bateau":4} · 4 Ko · 0 s
+01-02T19:31:44 ✅ Charleston : {"bus":1,"bateau":9} · 17 Ko · 0 s
+01-02T19:31:47 ✅ Atlanta : {"metro":6,"tram":1,"bus":5} · 34 Ko · 0 s

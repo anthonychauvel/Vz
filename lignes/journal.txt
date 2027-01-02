@@ -1,8 +1,3 @@
-01-01T21:44:11 711 villes à faire, 360 régions
-01-01T21:45:48 ⬇️ belgium 703 Mo, 97 s
-01-01T21:45:59 ⬇️ zeeland 45 Mo, 11 s
-01-01T21:46:03 ✅ Bruges : {"tram":1,"train":19,"bus":32,"bateau":6} · 305 Ko · 0 s
-01-01T21:46:15 ⬇️ luxembourg 48 Mo, 13 s
 01-01T21:47:01 ⬇️ lorraine 173 Mo, 46 s
 01-01T21:47:34 ⬇️ rheinland-pfalz 280 Mo, 32 s
 01-01T21:47:43 ⬇️ saarland 56 Mo, 9 s
@@ -398,3 +393,8 @@ then ways in
 01-02T00:48:03 ✅ Scarborough : {"metro":4,"tram":18,"train":11,"bus":41,"bateau":4} · 398 Ko · 0 s
 01-02T00:48:05 ✅ Hamilton : {"train":3,"bus":45} · 226 Ko · 0 s
 01-02T00:48:09 ✅ Brampton : {"metro":3,"tram":17,"train":5,"bus":2,"bateau":2} · 75 Ko · 0 s
+01-02T00:49:36 ⬇️ southcoast-admreg 119 Mo, 86 s
+01-02T00:50:08 ⬇️ island-admreg 111 Mo, 32 s
+01-02T00:50:11 ✅ Vancouver : {"metro":3,"train":1,"bus":36,"bateau":11} · 261 Ko · 0 s
+01-02T00:55:49 ⬇️ mexico 652 Mo, 338 s
+01-02T00:55:51 ✅ Mexico : {"metro":12,"tram":1,"train":2,"bus":8,"cable":1} · 90 Ko · 0 s

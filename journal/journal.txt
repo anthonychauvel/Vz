@@ -1,9 +1,3 @@
-01-02T09:38:30 ✅ Polignano a Mare : {"train":3,"bus":1,"bateau":1} · 17 Ko · 0 s
-01-02T09:38:31 ✅ Brindisi : {"train":2,"bus":14,"bateau":6} · 97 Ko · 0 s
-01-02T09:38:32 ✅ Taormine : {"train":8,"bus":1} · 44 Ko · 0 s
-01-02T09:38:34 ✅ Messina : {"tram":1,"train":8,"bateau":10} · 55 Ko · 0 s
-01-02T09:38:37 ✅ Pescara : {"train":2,"bus":11} · 96 Ko · 0 s
-01-02T09:38:38 ✅ Taranto : {"train":3,"bus":1} · 25 Ko · 0 s
 01-02T09:38:39 ✅ Foggia : {"train":3,"bus":1} · 10 Ko · 0 s
 01-02T09:38:44 ⬇️ malta 9 Mo, 5 s
 01-02T09:39:16 ✅ Victoria : {"bus":17,"bateau":14} · 101 Ko · 0 s
@@ -398,3 +392,9 @@
 01-02T17:26:47 ⬇️ chubu 527 Mo, 193 s
 01-02T17:27:18 ✅ Kanazawa : {"train":6,"bus":1,"bateau":2} · 31 Ko · 0 s
 01-02T17:27:18 ✅ Takayama : {"train":1,"bus":1} · 12 Ko · 0 s
+01-02T17:27:21 ✅ Matsumoto : {"train":10} · 37 Ko · 0 s
+01-02T17:27:23 ✅ Toyama : {"tram":5,"train":6,"bus":6,"bateau":2} · 57 Ko · 0 s
+01-02T17:27:24 ✅ Shizuoka : {"train":8,"bateau":2} · 62 Ko · 0 s
+01-02T17:27:25 ✅ Hamamatsu : {"tram":1,"train":4,"bus":4,"bateau":3} · 48 Ko · 0 s
+01-02T17:27:27 ✅ Niigata : {"train":5,"bateau":5} · 15 Ko · 0 s
+01-02T17:30:52 ⬇️ kanto 534 Mo, 205 s

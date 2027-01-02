@@ -1,6 +1,6 @@
 // Robot des lignes : prépare un petit fichier par ville (tracés, arrêts, couleurs ; pas d’horaires) à partir d’OpenStreetMap.
 // Une seule demande à la fois, avec des pauses : le service est gratuit et partagé. Lancé par .github/workflows/lignes.yml
-import fs from 'node:fs'; import { execSync } from 'node:child_process'; import { regionsDe, prepare, estPret, libere, ouvre } from './extraits.mjs';
+import fs from 'node:fs'; import { execSync } from 'node:child_process'; import { regions, regionsDe, prepare, estPret, libere, ouvre } from './extraits.mjs';
 import { parLeRobot, metres } from '../trajets.js?v=15'; import { construis, ligneEntre, regional } from '../transports.js?v=13'; import { CODES, liaison } from '../liaisons.js?v=3'; import { EXCURSIONS } from '../excursions.js?v=1';
 const D = process.env.DOSSIER || new URL('../lignes/', import.meta.url).pathname, FIN = Date.now() + (+process.env.MINUTES || 300) * 60000, JOURS = +process.env.JOURS || 90, SEUL = (process.env.VILLES || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
 const dodo = ms => new Promise(z => setTimeout(z, ms * (+process.env.RYTHME || 1))), jour = new Date().toISOString().slice(0, 10), lire = (f, d) => { try { return JSON.parse(fs.readFileSync(D + f, 'utf8')); } catch (e) { return d; } }, ecris = (f, o) => fs.writeFileSync(D + f, JSON.stringify(o));
@@ -24,9 +24,13 @@ const uneVille = async ({ n, lo, la, f, a }) => {
     ecris(f + '.json', { ville: n, source: '© OpenStreetMap, licence ODbL', L }); const x = { f, v: n, p: [lo, la], d: jour, n: L.length, ...(B.incomplet ? { i: 1 } : {}) }; a ? I.villes.splice(I.villes.indexOf(a), 1, x) : I.villes.push(x); ecris('index.json', I); faits++;
     const c = L.reduce((o, l) => (o[l.t] = (o[l.t] || 0) + 1, o), {}); dit(`✅ ${n} : ${JSON.stringify(c)}${B.incomplet ? ' (incomplet)' : ''} · ${Math.round(fs.statSync(D + f + '.json').size / 1024)} Ko · ${Math.round((Date.now() - t) / 1000)} s`); if (faits % 10 === 0) git(`Lignes : ${faits} villes`);
   } catch (e) { rates++; dit(`❌ ${n} : ${e.message}`); } };
-for (const v of AFV) try { v.R = await regionsDe([v.lo, v.la]); } catch (e) { dit('❌ régions', v.n, e.message); v.R = []; }
+// Geofabrik injoignable : on attend 10 minutes sans insister (et on avance les excursions pendant ce temps), puis on reprend au même endroit
+const message = e => (String(e.stderr || '').trim().split('\n').pop() || e.message).slice(0, 160), reseau = e => /curl: \((6|7|28|35|52|56)\)|error: (403|429|5\d\d)/.test(String(e.stderr || ''));
+const patiente = async e => { dit('⏸️ Geofabrik ne répond pas :', message(e)); git('Journal du robot'); const t = Date.now() + 600000 * (+process.env.RYTHME || 1); if (AF.length) await une(AF.shift()); await new Promise(z => setTimeout(z, Math.max(0, t - Date.now()))); };
+while (AFV.length && Date.now() < FIN) try { await regions(); break; } catch (e) { await patiente(e); }
+for (const v of AFV) v.R = await regionsDe([v.lo, v.la]).catch(() => []);
 dit(`${AFV.length} villes à faire, ${new Set(AFV.flatMap(v => v.R.map(r => r.id))).size} régions`); git('Journal du robot');
-while (AFV.length && Date.now() < FIN) { const v0 = AFV[0]; let ok = v0.R.length > 0; for (const r of v0.R) if (!estPret(r)) try { if (Date.now() - envoi > 240000) git('Journal du robot'); dit('⬇️', r.id, prepare(r)); } catch (e) { ok = false; dit('❌', r.id, String(e.stderr || e.message).slice(0, 160)); } if (!ok) { rates++; AFV.shift(); continue; }
+while (AFV.length && Date.now() < FIN) { const v0 = AFV[0]; let ok = v0.R.length > 0; let pause = 0; for (const r of v0.R) if (!estPret(r)) try { if (Date.now() - envoi > 240000) git('Journal du robot'); dit('⬇️', r.id, prepare(r)); await dodo(5000); } catch (e) { if (reseau(e)) { await patiente(e); pause = 1; break; } ok = false; dit('❌', r.id, message(e)); } if (pause) continue; if (!ok) { rates++; AFV.shift(); continue; }
   for (const v of AFV.filter(v => v.R.length && v.R.every(estPret))) { AFV.splice(AFV.indexOf(v), 1); try { local = await ouvre([v.lo, v.la], v.R); await uneVille(v); } catch (e) { rates++; dit('❌', v.n, String(e.stderr || e.message).slice(0, 160)); } local = null; if (Date.now() > FIN) break; }
   for (const r of v0.R) if (!AFV.some(v => v.R.some(x => x.id === r.id))) libere(r); if (Date.now() - envoi > 240000) git('Journal du robot'); }
 git('Lignes des villes');

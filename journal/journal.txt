@@ -1,15 +1,3 @@
-01-02T02:19:53 ❌ régions Donetsk Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
-01-02T02:19:54 ❌ régions Calgary Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
-01-02T02:19:55 ❌ régions Odessa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1030 ms: Could not connect to server
-01-02T02:19:56 ❌ régions Kitakyushu Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
-01-02T02:19:57 ❌ régions Austin Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
-01-02T02:19:58 ❌ régions Columbus Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
 01-02T02:19:59 ❌ régions Fort Worth Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1041 ms: Could not connect to server
 01-02T02:20:00 ❌ régions Charlotte Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
@@ -398,3 +386,15 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T07:54:16 ✅ Porto-Vecchio : {"bus":6,"bateau":6} · 24 Ko · 0 s
 01-02T07:54:17 ✅ Syracuse : {"train":6,"bus":19,"bateau":1} · 93 Ko · 0 s
 01-02T07:54:18 ✅ Agrigente : {"train":2,"bateau":1} · 23 Ko · 0 s
+01-02T07:54:20 ✅ Trapani : {"train":1,"bus":7,"bateau":10} · 21 Ko · 0 s
+01-02T07:54:21 ✅ Cefalù : {"train":2,"bateau":1} · 25 Ko · 0 s
+01-02T07:54:21 ✅ Olbia : {"train":1,"bus":4,"bateau":6} · 27 Ko · 0 s
+01-02T07:54:22 ✅ Alghero : {"tram":2,"train":1,"bus":4,"bateau":2} · 22 Ko · 0 s
+01-02T07:54:23 ✅ Sassari : {"tram":2,"train":2,"bateau":8} · 23 Ko · 0 s
+01-02T07:56:46 ⬇️ belgium 703 Mo, 143 s
+01-02T08:14:06 ⬇️ united-kingdom 2311 Mo, 1010 s
+01-02T08:14:47 ✅ Dunkerque : {"tram":1,"train":9,"bus":26,"bateau":2} · 236 Ko · 0 s
+01-02T08:14:52 ✅ Valenciennes : {"metro":1,"tram":2,"train":18,"bus":32} · 438 Ko · 1 s
+01-02T08:14:54 ✅ Namur : {"tram":4,"train":12,"bus":44,"bateau":5} · 545 Ko · 0 s
+01-02T08:14:57 ✅ Louvain : {"metro":4,"tram":19,"train":28,"bus":66,"bateau":10} · 702 Ko · 1 s
+01-02T08:15:02 ✅ Charleroi : {"tram":8,"train":18,"bus":47,"bateau":4} · 657 Ko · 0 s

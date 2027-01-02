@@ -1,10 +1,3 @@
-01-02T08:14:06 ⬇️ united-kingdom 2311 Mo, 1010 s
-01-02T08:14:47 ✅ Dunkerque : {"tram":1,"train":9,"bus":26,"bateau":2} · 236 Ko · 0 s
-01-02T08:14:52 ✅ Valenciennes : {"metro":1,"tram":2,"train":18,"bus":32} · 438 Ko · 1 s
-01-02T08:14:54 ✅ Namur : {"tram":4,"train":12,"bus":44,"bateau":5} · 545 Ko · 0 s
-01-02T08:14:57 ✅ Louvain : {"metro":4,"tram":19,"train":28,"bus":66,"bateau":10} · 702 Ko · 1 s
-01-02T08:15:02 ✅ Charleroi : {"tram":8,"train":18,"bus":47,"bateau":4} · 657 Ko · 0 s
-01-02T08:15:08 ✅ Dinant : {"tram":1,"train":11,"bus":12,"bateau":5} · 181 Ko · 0 s
 01-02T08:15:41 ⬇️ kent 55 Mo, 34 s
 01-02T08:16:14 ✅ Calais : {"train":10,"bus":25,"bateau":5} · 284 Ko · 0 s
 01-02T08:16:26 ⬇️ limburg 101 Mo, 12 s
@@ -398,3 +391,10 @@
 01-02T15:58:51 ⬇️ plzensky 72 Mo, 28 s
 01-02T15:59:33 ⬇️ oberpfalz 86 Mo, 11 s
 01-02T16:00:07 ✅ Karlovy Vary : {"train":10,"bus":8} · 131 Ko · 0 s
+01-02T16:00:35 ⬇️ olomoucky 59 Mo, 27 s
+01-02T16:01:34 ⬇️ moravskoslezky 81 Mo, 29 s
+01-02T16:02:32 ⬇️ jihomoravsky 93 Mo, 28 s
+01-02T16:03:22 ⬇️ zlinsky 53 Mo, 20 s
+01-02T16:03:55 ✅ Olomouc : {"tram":7,"train":5,"bus":10} · 70 Ko · 0 s
+01-02T16:04:01 ✅ Tychy : {"tram":24,"train":30,"bus":40} · 617 Ko · 1 s
+01-02T16:04:21 ⬇️ liberecky 47 Mo, 20 s

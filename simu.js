@@ -87,9 +87,9 @@ export function simulation(C) {
     else { if (pied <= 60) O.push({ r: 'pied', min: pied, t: '🚶 À pied', s: dist(pied * 72) }); const BT = pied > 8 ? await lignes() : null;
       if (BT) O.push(...await reels(a, b, Math.max(Math.min(pied * 1.1, 120), 12), nuit, BT));
       if (eau) Object.assign(taxi, { min: 5 + d * 4 / 400, s: 'En faisant le tour par la route' });
-      if (eau && !O.some(o => o.x && o.x.E.some(e => e.l.t === 'bateau'))) O.push({ ...navette(Q), rail: 1, x0: 1 }); const tp = O.filter(o => o.x || o.x0); if (pied > 20 && !tp.length) O.push({ r: 'commun', min: 14 + d * (eau ? 3 : 1.3) / 230, t: '🚌 Bus ou autre transport', s: 'Ligne à vérifier avant de partir' }); if (d > 900) O.push(taxi); if (d > 6000) O.push(loc);
+      if (eau && !O.some(o => o.x && o.x.E.some(e => e.l.t === 'bateau'))) O.push({ ...navette(Q), rail: 1, x0: 1 }); const tp = O.filter(o => o.x || o.x0); if (pied > 20 && !tp.length) O.push({ r: 'commun', min: (a.gare || b.gare) && !eau ? 10 + d * 1.35 / 320 : 14 + d * (eau ? 3 : 1.3) / 230, t: '🚌 Bus ou autre transport', s: 'Ligne à vérifier avant de partir' }); if (d > 900) O.push(taxi); if (d > 6000) O.push(loc);
       const r0 = tp.filter(o => o.rail).sort((x, y) => x.min - y.min)[0], b0 = tp.filter(o => !o.rail).sort((x, y) => x.min - y.min)[0], mieux = r0 && (!b0 || r0.min <= b0.min + 5) ? r0 : b0, P = O.find(o => o.r === 'pied');
-      top = P && pied <= (val ? 10 : 20) ? P : nuit && !P ? taxi : mieux && (!P || mieux.min < pied - 4 || pied > 35) ? mieux : P && pied <= (val ? 15 : 35) ? P : O.find(o => o.r === 'commun') || (O.includes(taxi) ? taxi : O[0]); }
+      top = P && pied <= (val ? 10 : 20) ? P : nuit && !P ? taxi : mieux && (!P || mieux.min < pied - 4 || pied > 35) ? mieux : P && pied <= (val ? 15 : a.gare || b.gare ? 25 : 35) ? P : O.find(o => o.r === 'commun') || (O.includes(taxi) ? taxi : O[0]); }
     top.top = true; return O.sort((x, y) => (y.top || 0) - (x.top || 0) || x.min - y.min).slice(0, 5); }
   // hors de la ville : R5 puis crémaillère, avec les vraies gares. Cherché une fois par lieu, gardé sur le téléphone.
   // aéroport ↔ centre : le vrai tracé de la ligne ; il continue de se charger même si on n’attend plus

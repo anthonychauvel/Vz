@@ -1,7 +1,3 @@
-01-02T07:54:15 ✅ Bonifacio : {"bateau":10} · 9 Ko · 0 s
-01-02T07:54:16 ✅ Porto-Vecchio : {"bus":6,"bateau":6} · 24 Ko · 0 s
-01-02T07:54:17 ✅ Syracuse : {"train":6,"bus":19,"bateau":1} · 93 Ko · 0 s
-01-02T07:54:18 ✅ Agrigente : {"train":2,"bateau":1} · 23 Ko · 0 s
 01-02T07:54:20 ✅ Trapani : {"train":1,"bus":7,"bateau":10} · 21 Ko · 0 s
 01-02T07:54:21 ✅ Cefalù : {"train":2,"bateau":1} · 25 Ko · 0 s
 01-02T07:54:21 ✅ Olbia : {"train":1,"bus":4,"bateau":6} · 27 Ko · 0 s
@@ -398,3 +394,7 @@
 01-02T15:52:13 ✅ Grudziądz : {"tram":2,"train":6,"bus":19} · 171 Ko · 0 s
 01-02T15:52:15 ✅ Bydgoszcz : {"tram":24,"train":3,"bus":111} · 691 Ko · 0 s
 01-02T15:53:19 ⬇️ malopolskie 205 Mo, 64 s
+01-02T15:54:39 ⬇️ slaskie 188 Mo, 48 s
+01-02T15:55:15 ✅ Oświęcim : {"tram":18,"train":27,"bus":17} · 383 Ko · 1 s
+01-02T15:55:21 ✅ Katowice : {"tram":24,"train":28,"bus":98} · 1109 Ko · 1 s
+01-02T15:55:26 ✅ Dąbrowa Górnicza : {"tram":24,"train":21,"bus":36} · 592 Ko · 1 s

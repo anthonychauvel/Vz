@@ -1,15 +1,3 @@
-01-02T02:18:58 ❌ régions San Antonio Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1031 ms: Could not connect to server
-01-02T02:18:59 ❌ régions Kumasi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
-01-02T02:19:00 ❌ régions Karaj Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
-01-02T02:19:01 ❌ régions Kathmandu Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
-01-02T02:19:02 ❌ régions Multan Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
-01-02T02:19:03 ❌ régions Kharkiv Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
 01-02T02:19:04 ❌ régions Tabriz Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1069 ms: Could not connect to server
 01-02T02:19:06 ❌ régions Belém Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
@@ -398,3 +386,15 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T07:10:52 ✅ Arles : {"tram":1,"train":32,"bus":23,"bateau":1} · 347 Ko · 0 s
 01-02T07:10:54 ✅ Aix-en-Provence : {"metro":2,"tram":3,"train":18,"bus":70,"bateau":6} · 814 Ko · 0 s
 01-02T07:10:57 ✅ Cannes : {"tram":4,"train":10,"bus":57,"bateau":15} · 852 Ko · 0 s
+01-02T07:11:00 ✅ Saint-Tropez : {"train":8,"bus":10,"bateau":14} · 212 Ko · 0 s
+01-02T07:11:02 ✅ Cassis : {"metro":2,"tram":3,"train":18,"bus":31,"bateau":19} · 371 Ko · 0 s
+01-02T07:11:06 ✅ Nîmes : {"train":33,"bus":56} · 497 Ko · 0 s
+01-02T07:11:08 ✅ Aubagne : {"metro":2,"tram":3,"train":19,"bus":43,"bateau":23,"cable":1} · 579 Ko · 0 s
+01-02T07:11:13 ✅ Briançon : {"train":8,"bus":37} · 289 Ko · 0 s
+01-02T07:11:15 ✅ Toulon : {"tram":1,"train":7,"bus":38,"bateau":20,"cable":1} · 473 Ko · 0 s
+01-02T07:11:17 ⬇️ monaco 1 Mo, 2 s
+01-02T07:16:36 ⬇️ alps 2351 Mo, 288 s
+01-02T07:17:14 ✅ Antibes : {"tram":4,"train":10,"bus":20,"bateau":15} · 284 Ko · 0 s
+01-02T07:17:24 ✅ Menton : {"tram":4,"train":9,"bus":37,"bateau":4} · 447 Ko · 0 s
+01-02T07:17:33 ✅ Monaco : {"tram":4,"train":13,"bus":53,"bateau":9} · 735 Ko · 0 s
+01-02T07:17:37 ✅ Sanremo : {"train":7,"bus":6,"bateau":1} · 126 Ko · 0 s

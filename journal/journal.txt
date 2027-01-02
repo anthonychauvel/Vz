@@ -1,14 +1,3 @@
-01-02T08:51:58 ✅ Potsdam : {"metro":9,"tram":39,"train":26,"bus":38,"bateau":6} · 636 Ko · 1 s
-01-02T08:52:26 ⬇️ saarland 56 Mo, 28 s
-01-02T08:53:03 ⬇️ luxembourg 48 Mo, 7 s
-01-02T08:54:47 ⬇️ lorraine 173 Mo, 74 s
-01-02T08:55:21 ✅ Trèves : {"train":12,"bus":65,"bateau":2} · 733 Ko · 0 s
-01-02T08:55:42 ⬇️ mittelfranken 97 Mo, 20 s
-01-02T08:56:17 ✅ Würzburg : {"tram":6,"train":16,"bus":62,"bateau":1} · 573 Ko · 0 s
-01-02T08:56:20 ✅ Rothenburg ob der Tauber : {"train":10,"bus":8} · 106 Ko · 0 s
-01-02T08:56:38 ⬇️ oberfranken 95 Mo, 18 s
-01-02T08:57:12 ✅ Bamberg : {"train":16,"bus":51} · 1408 Ko · 1 s
-01-02T08:57:29 ⬇️ oberpfalz 86 Mo, 17 s
 01-02T08:59:01 ⬇️ niederbayern 96 Mo, 62 s
 01-02T09:01:03 ⬇️ oberbayern 262 Mo, 90 s
 01-02T09:01:37 ✅ Regensburg : {"train":9,"bus":85,"bateau":12} · 1903 Ko · 1 s
@@ -398,3 +387,14 @@
 01-02T16:40:27 ✅ Réthymnon : {"bus":11,"bateau":10} · 68 Ko · 0 s
 01-02T16:40:27 ✅ Zante : {"bateau":11} · 15 Ko · 0 s
 01-02T16:40:28 ✅ Naxos : {"bateau":29} · 22 Ko · 0 s
+01-02T16:40:30 ✅ Paros : {"bus":2,"bateau":22} · 20 Ko · 0 s
+01-02T16:40:30 ✅ Nauplie : {"bus":2,"bateau":5} · 7 Ko · 0 s
+01-02T16:40:31 ✅ Kalambaka : {"train":1,"bus":1} · 14 Ko · 0 s
+01-02T16:40:32 ✅ Volos : {"train":1,"bateau":6} · 11 Ko · 0 s
+01-02T16:40:33 ✅ Agios Nikolaos : {"bus":9,"bateau":8} · 61 Ko · 0 s
+01-02T16:40:34 ✅ Santorin : {"bus":6,"bateau":25} · 44 Ko · 0 s
+01-02T16:40:36 ✅ Corfou : {"bus":11,"bateau":22} · 83 Ko · 0 s
+01-02T16:40:36 ✅ Delphes : {} · 0 Ko · 0 s
+01-02T16:40:37 ✅ Argostóli : {"bateau":22} · 22 Ko · 0 s
+01-02T16:41:02 ⬇️ macedonia 30 Mo, 25 s
+01-02T16:41:33 ✅ Ohrid : {"bateau":1} · 2 Ko · 0 s

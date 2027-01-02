@@ -1,7 +1,3 @@
-01-02T09:35:01 ✅ Bolzano : {"tram":1,"train":5,"bus":49,"cable":3} · 543 Ko · 0 s
-01-02T09:35:06 ✅ Merano : {"tram":1,"train":4,"bus":42,"cable":2} · 424 Ko · 0 s
-01-02T09:35:12 ✅ Cortina d'Ampezzo : {"train":4,"bus":17} · 249 Ko · 0 s
-01-02T09:35:13 ✅ Ravenne : {"train":2,"bus":2,"bateau":4} · 34 Ko · 0 s
 01-02T09:35:19 ✅ Ferrare : {"train":8,"bus":24} · 174 Ko · 0 s
 01-02T09:35:24 ✅ La Spezia : {"train":3,"bus":5,"bateau":5} · 56 Ko · 0 s
 01-02T09:35:28 ✅ Portofino : {"metro":2,"tram":3,"train":4,"bus":18,"bateau":13} · 187 Ko · 0 s
@@ -398,3 +394,7 @@
 01-02T17:07:51 ⬇️ kenya 354 Mo, 125 s
 01-02T17:08:23 ✅ Nairobi : {"train":6,"bus":7} · 50 Ko · 0 s
 01-02T17:08:23 ✅ Mombasa : {"train":2,"bateau":1} · 5 Ko · 0 s
+01-02T17:14:11 ⬇️ tanzania 708 Mo, 346 s
+01-02T17:14:42 ✅ Zanzibar : {"bus":2,"bateau":4} · 12 Ko · 0 s
+01-02T17:14:42 ❌ Arusha : aucune ligne
+01-02T17:14:43 ✅ Dar es Salaam : {"bus":2,"bateau":4} · 6 Ko · 0 s

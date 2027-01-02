@@ -1,6 +1,3 @@
-01-01T21:35:29    … overpass.private.coffee 0 s http 504
-01-01T21:35:41    … overpass.kumi.systems 0 s http 504
-01-01T21:36:11    … overpass-api.de 1 s fetch failed
 01-01T21:36:42    … overpass.private.coffee 0 s http 504
 01-01T21:37:12    … overpass.kumi.systems 0 s http 504
 01-01T21:37:13    … overpass-api.de 1 s fetch failed
@@ -398,3 +395,6 @@
 01-02T00:10:13 ✅ San Jose : {"metro":2,"tram":3,"train":10,"bus":19} · 238 Ko · 0 s
 01-02T00:10:15 ✅ Fresno : {"bus":2} · 8 Ko · 0 s
 01-02T00:10:17 ✅ Sacramento : {"tram":4,"train":2,"bus":32} · 151 Ko · 0 s
+01-02T00:17:19 ⬇️ socal 676 Mo, 420 s
+01-02T00:17:24 ✅ Los Angeles : {"metro":3,"tram":6,"train":7,"bus":48,"bateau":2} · 452 Ko · 1 s
+01-02T00:17:27 ✅ Long Beach : {"metro":1,"tram":5,"train":3,"bus":7,"bateau":11} · 66 Ko · 0 s

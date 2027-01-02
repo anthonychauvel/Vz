@@ -1,10 +1,3 @@
-01-02T07:49:48 ✅ Sarlat-la-Canéda : {"train":6,"bus":2} · 91 Ko · 0 s
-01-02T07:49:50 ✅ Rocamadour : {"train":6,"bus":1} · 51 Ko · 0 s
-01-02T07:50:10 ⬇️ corse 35 Mo, 20 s
-01-02T07:51:18 ⬇️ centro 390 Mo, 38 s
-01-02T07:51:50 ✅ Bastia : {"train":1,"bus":21,"bateau":6} · 131 Ko · 0 s
-01-02T07:51:51 ✅ Ajaccio : {"train":1,"bus":13,"bateau":7} · 84 Ko · 0 s
-01-02T07:51:51 ✅ Calvi : {"train":1,"bus":4,"bateau":7} · 26 Ko · 0 s
 01-02T07:51:55 ✅ Pise : {"tram":1,"train":6,"bus":28,"bateau":7} · 182 Ko · 0 s
 01-02T07:51:56 ✅ Sienne : {"tram":1,"train":2,"bus":111} · 467 Ko · 0 s
 01-02T07:51:58 ✅ San Gimignano : {"tram":1,"train":2,"bus":4} · 21 Ko · 0 s
@@ -398,3 +391,10 @@
 01-02T12:25:19 ⬇️ kujawsko-pomorskie 107 Mo, 48 s
 01-02T12:25:51 ✅ Toruń : {"tram":12,"train":4,"bus":37,"bateau":1} · 399 Ko · 0 s
 01-02T15:43:53 542 villes à faire, 292 régions
+01-02T15:44:43 ⬇️ pomorskie 120 Mo, 49 s
+01-02T15:45:16 ✅ Sopot : {"tram":11,"train":6,"bus":114,"bateau":11} · 1118 Ko · 1 s
+01-02T15:46:54 ⬇️ lubelskie 141 Mo, 98 s
+01-02T15:47:26 ✅ Lublin : {"train":2,"bus":63} · 580 Ko · 0 s
+01-02T15:48:30 ⬇️ warminsko-mazurskie 86 Mo, 63 s
+01-02T15:49:02 ✅ Olsztyn : {"tram":5,"train":1,"bus":29,"bateau":1} · 175 Ko · 0 s
+01-02T15:49:04 ✅ Elbląg : {"tram":5,"train":4,"bus":5,"bateau":6} · 54 Ko · 0 s

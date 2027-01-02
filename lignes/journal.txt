@@ -1,9 +1,3 @@
-01-02T02:18:30 ❌ régions Almaty Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
-01-02T02:18:32 ❌ régions Medellín Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1718 ms: Could not connect to server
-01-02T02:18:33 ❌ régions Tashkent Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
 01-02T02:18:34 ❌ régions Algiers Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
 01-02T02:18:35 ❌ régions Khartoum Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
@@ -398,3 +392,9 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T06:06:22    … overpass-api.de 0 s fetch failed
 01-02T06:06:37 ✅ Brno : {"tram":11,"train":9,"bateau":1,"cable":1} (incomplet) · 116 Ko · 86 s
 01-02T06:23:14 380 villes à faire, 284 régions
+01-02T06:23:27 ⬇️ bristol 13 Mo, 12 s
+01-02T06:24:17 ⬇️ somerset 51 Mo, 20 s
+01-02T06:25:17 ⬇️ gloucestershire 42 Mo, 30 s
+01-02T06:26:05 ⬇️ wales 152 Mo, 17 s
+01-02T06:26:40 ⬇️ wiltshire 35 Mo, 6 s
+01-02T06:27:14 ✅ Bristol : {"train":16,"bus":66,"bateau":10} · 704 Ko · 0 s

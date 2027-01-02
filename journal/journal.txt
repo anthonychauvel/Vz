@@ -1,9 +1,3 @@
-01-02T07:47:11 ✅ Collioure : {"train":35,"bus":6,"bateau":1} · 241 Ko · 0 s
-01-02T07:47:13 ✅ Gérone : {"train":3,"bus":35,"bateau":2} · 355 Ko · 0 s
-01-02T07:47:16 ✅ Figueres : {"train":14,"bus":17,"bateau":1} · 175 Ko · 0 s
-01-02T07:47:19 ✅ Cadaqués : {"train":14,"bus":6,"bateau":1} · 101 Ko · 0 s
-01-02T07:47:21 ✅ Lloret de Mar : {"train":4,"bus":25,"bateau":4} · 185 Ko · 0 s
-01-02T07:47:23 ✅ Sitges : {"metro":11,"tram":6,"train":26,"bus":27,"bateau":1,"cable":1} · 397 Ko · 0 s
 01-02T07:47:27 ✅ Salou : {"train":8,"bus":28,"bateau":4} · 240 Ko · 0 s
 01-02T07:47:29 ✅ Lleida : {"train":7,"bus":41} · 308 Ko · 0 s
 01-02T07:47:52 ⬇️ auvergne 158 Mo, 23 s
@@ -398,3 +392,9 @@
 01-02T12:11:09 ✅ Vík : {"bus":1} · 5 Ko · 0 s
 01-02T12:13:39 ⬇️ estonia 126 Mo, 150 s
 01-02T12:14:10 ✅ Tartu : {"train":4,"bus":47} · 207 Ko · 0 s
+01-02T12:14:13 ✅ Pärnu : {"bus":38,"bateau":3} · 231 Ko · 0 s
+01-02T12:15:22 ⬇️ latvia 142 Mo, 69 s
+01-02T12:15:54 ✅ Jūrmala : {"tram":8,"train":31,"bus":6} · 148 Ko · 0 s
+01-02T12:17:28 ⬇️ lithuania 225 Mo, 94 s
+01-02T12:17:59 ✅ Liepāja : {"tram":1,"bus":10,"bateau":1} · 63 Ko · 0 s
+01-02T12:19:43 ⬇️ malopolskie 205 Mo, 105 s

@@ -1,6 +1,3 @@
-01-02T12:23:53 ⬇️ slovakia 351 Mo, 218 s
-01-02T12:24:26 ✅ Zakopane : {"tram":4,"train":9,"bus":24,"bateau":4} · 192 Ko · 0 s
-01-02T12:24:29 ✅ Poprad : {"tram":4,"train":11,"bus":12} · 212 Ko · 0 s
 01-02T12:24:30 ✅ Banská Bystrica : {"train":11,"bus":6} · 104 Ko · 0 s
 01-02T12:25:19 ⬇️ kujawsko-pomorskie 107 Mo, 48 s
 01-02T12:25:51 ✅ Toruń : {"tram":12,"train":4,"bus":37,"bateau":1} · 399 Ko · 0 s
@@ -398,3 +395,6 @@
 01-02T20:05:20 ⬇️ us/massachusetts 313 Mo, 112 s
 01-02T20:05:52 ✅ Newport : {"train":1,"bus":4,"bateau":13} · 127 Ko · 0 s
 01-02T20:07:06 ⬇️ us/new-jersey 168 Mo, 74 s
+01-02T20:23:42 ⬇️ us-northeast 1823 Mo, 964 s
+01-02T20:24:17 ✅ Atlantic City : {"train":1,"bateau":1} · 5 Ko · 0 s
+01-02T20:24:25 ✅ Queens : {"metro":33,"tram":4,"train":25,"bus":15,"bateau":82,"cable":1} · 546 Ko · 1 s

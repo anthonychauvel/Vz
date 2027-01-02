@@ -1,18 +1,3 @@
-01-02T09:56:10 ✅ Puerto de la Cruz : {"tram":4,"bus":33,"bateau":1} · 450 Ko · 0 s
-01-02T09:56:11 ✅ Maspalomas : {"bus":20,"bateau":5} · 411 Ko · 0 s
-01-02T09:56:14 ✅ Arrecife : {"bus":38,"bateau":6} · 341 Ko · 0 s
-01-02T09:56:15 ✅ Puerto del Rosario : {"bus":6,"bateau":4} · 54 Ko · 0 s
-01-02T09:56:16 ✅ Los Cristianos : {"bus":30,"bateau":2} · 312 Ko · 0 s
-01-02T09:56:35 ⬇️ azores 18 Mo, 19 s
-01-02T09:57:05 ✅ Ponta Delgada : {"bus":5,"bateau":1} · 24 Ko · 0 s
-01-02T09:57:26 ⬇️ somerset 51 Mo, 20 s
-01-02T09:58:08 ⬇️ gloucestershire 42 Mo, 12 s
-01-02T09:59:04 ⬇️ wiltshire 35 Mo, 26 s
-01-02T10:00:39 ⬇️ wales 152 Mo, 66 s
-01-02T10:01:12 ✅ Bath : {"train":8,"bus":36,"bateau":1} · 315 Ko · 0 s
-01-02T10:01:32 ⬇️ oxfordshire 29 Mo, 19 s
-01-02T10:02:15 ⬇️ berkshire 23 Mo, 12 s
-01-02T10:03:10 ⬇️ northamptonshire 24 Mo, 26 s
 01-02T10:03:59 ⬇️ warwickshire 25 Mo, 18 s
 01-02T10:04:36 ⬇️ buckinghamshire 23 Mo, 7 s
 01-02T10:05:09 ✅ Oxford : {"train":3,"bus":51,"bateau":1} · 448 Ko · 0 s
@@ -398,3 +383,18 @@
 01-02T17:57:18 ✅ Zhangjiajie : {"bateau":2} · 2 Ko · 0 s
 01-02T17:58:05 ⬇️ sichuan 112 Mo, 48 s
 01-02T17:58:37 ✅ Chengdu : {"metro":16,"tram":2,"train":2,"bateau":9} · 135 Ko · 0 s
+01-02T17:58:39 ✅ Nanchong : {} · 0 Ko · 0 s
+01-02T17:58:42 ⬇️ macau 3 Mo, 3 s
+01-02T18:00:33 ⬇️ guangdong 178 Mo, 82 s
+01-02T18:01:19 ⬇️ hong-kong 38 Mo, 15 s
+01-02T18:01:53 ✅ Macao : {"tram":3,"bus":177,"bateau":33} · 1099 Ko · 0 s
+01-02T18:04:01 ⬇️ thailand 332 Mo, 128 s
+01-02T18:04:32 ✅ Chiang Mai : {"bus":12} · 19 Ko · 0 s
+01-02T18:04:33 ✅ Phuket : {"bus":1,"bateau":57} · 41 Ko · 0 s
+01-02T18:04:34 ✅ Krabi : {"bateau":45} · 36 Ko · 0 s
+01-02T18:04:35 ✅ Pattaya : {"bus":1,"bateau":10} · 11 Ko · 0 s
+01-02T18:04:35 ✅ Hua Hin : {"bus":2} · 2 Ko · 0 s
+01-02T18:04:36 ✅ Chiang Rai : {"bus":2,"bateau":1} · 15 Ko · 0 s
+01-02T18:04:36 ✅ Ko Samui : {"bateau":23} · 20 Ko · 0 s
+01-02T18:04:36 ❌ Sukhothai : aucune ligne
+01-02T18:04:36 ✅ Ayutthaya : {"train":6,"bateau":3} · 7 Ko · 0 s

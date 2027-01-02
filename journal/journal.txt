@@ -1,12 +1,3 @@
-01-02T06:23:14 380 villes à faire, 284 régions
-01-02T06:23:27 ⬇️ bristol 13 Mo, 12 s
-01-02T06:24:17 ⬇️ somerset 51 Mo, 20 s
-01-02T06:25:17 ⬇️ gloucestershire 42 Mo, 30 s
-01-02T06:26:05 ⬇️ wales 152 Mo, 17 s
-01-02T06:26:40 ⬇️ wiltshire 35 Mo, 6 s
-01-02T06:27:14 ✅ Bristol : {"train":16,"bus":66,"bateau":10} · 704 Ko · 0 s
-01-02T06:27:41 ⬇️ duesseldorf-regbez 219 Mo, 25 s
-01-02T06:28:27 ⬇️ muenster-regbez 141 Mo, 16 s
 01-02T06:29:40 ⬇️ arnsberg-regbez 196 Mo, 43 s
 01-02T06:30:52 ⬇️ koeln-regbez 226 Mo, 42 s
 01-02T06:31:31 ✅ Essen : {"metro":23,"tram":39,"train":48,"bus":45,"bateau":20} · 890 Ko · 1 s
@@ -398,3 +389,12 @@
 01-02T10:04:36 ⬇️ buckinghamshire 23 Mo, 7 s
 01-02T10:05:09 ✅ Oxford : {"train":3,"bus":51,"bateau":1} · 448 Ko · 0 s
 01-02T10:05:29 ⬇️ cambridgeshire 35 Mo, 20 s
+01-02T10:06:26 ⬇️ essex 51 Mo, 26 s
+01-02T10:07:18 ⬇️ hertfordshire 40 Mo, 22 s
+01-02T10:08:06 ⬇️ suffolk 34 Mo, 19 s
+01-02T10:09:08 ⬇️ norfolk 48 Mo, 32 s
+01-02T10:09:50 ⬇️ bedfordshire 15 Mo, 12 s
+01-02T10:10:23 ✅ Cambridge : {"train":11,"bus":33} · 353 Ko · 0 s
+01-02T10:10:25 ✅ Milton Keynes : {"tram":1,"train":8,"bus":26} · 344 Ko · 0 s
+01-02T10:10:27 ✅ Norwich : {"train":11,"bus":76,"bateau":1} · 604 Ko · 0 s
+01-02T10:10:29 ✅ Ipswich : {"train":13,"bus":40,"bateau":7} · 410 Ko · 0 s

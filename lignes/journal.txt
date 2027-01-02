@@ -1,16 +1,3 @@
-01-02T02:18:05 ❌ régions Kabul Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
-01-02T02:18:06 ❌ régions Caracas Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
-01-02T02:18:07 ❌ régions Kyiv Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
-01-02T02:18:08 ❌ régions Luanda Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
-01-02T02:18:09 ❌ régions Quezon City Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1067 ms: Could not connect to server
-01-02T02:18:10 ❌ régions Addis Ababa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1050 ms: Could not connect to server
-01-02T02:18:11 ❌ régions Nairobi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
 01-02T02:18:12 ❌ régions Salvador Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
@@ -398,3 +385,16 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T05:39:53    lent 47 s overpass.private.coffee
 01-02T05:39:55 ✅ Leeds : {"train":31} (incomplet) · 133 Ko · 136 s
 01-02T05:39:58 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1077 ms: Could not connect to server
+01-02T05:40:18 ✅ Osaka → nara 快速急行 (武庫川 → 近鉄奈良)
+01-02T05:40:18    … overpass.private.coffee 0 s http 504
+01-02T05:40:27    … overpass.private.coffee 0 s http 504
+01-02T05:40:40    … overpass.private.coffee 0 s http 504
+01-02T05:41:10 ✅ Cardiff : {"train":19,"bus":29,"bateau":4} · 301 Ko · 52 s
+01-02T05:41:22    … overpass.private.coffee 0 s http 504
+01-02T05:41:28    … overpass.private.coffee 1 s http 504
+01-02T05:41:41    … overpass.kumi.systems 1 s http 504
+01-02T05:41:41    … overpass-api.de 0 s fetch failed
+01-02T05:42:19    … overpass.private.coffee 0 s http 504
+01-02T05:42:26    … overpass.private.coffee 1 s http 504
+01-02T05:42:38    … overpass.kumi.systems 1 s http 504
+01-02T05:42:38 ✅ Murcia : {"tram":2,"bus":58} (incomplet) · 685 Ko · 80 s

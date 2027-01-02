@@ -26,7 +26,10 @@ const uneVille = async ({ n, lo, la, f, a }) => {
   } catch (e) { rates++; dit(`❌ ${n} : ${e.message}`); } };
 // Geofabrik injoignable : on attend 10 minutes sans insister (et on avance les excursions pendant ce temps), puis on reprend au même endroit
 const message = e => (String(e.stderr || '').trim().split('\n').pop() || e.message).slice(0, 160), reseau = e => /curl: \((6|7|28|35|52|56)\)|error: (403|429|5\d\d)/.test(String(e.stderr || ''));
-const patiente = async e => { dit('⏸️ Geofabrik ne répond pas :', message(e)); git('Journal du robot'); const t = Date.now() + 600000 * (+process.env.RYTHME || 1); if (AF.length) await une(AF.shift()); await new Promise(z => setTimeout(z, Math.max(0, t - Date.now()))); };
+const patiente = async e => { dit('⏸️ Geofabrik ne répond pas :', message(e)); git('Journal du robot'); const t = Date.now() + 600000 * (+process.env.RYTHME || 1); local = null; if (AF.length) await une(AF.shift());
+  // en attendant, quelques villes par le service en ligne, une demande à la fois ; au premier raté on le laisse tranquille
+  while (AFV.length && Date.now() < Math.min(t, FIN)) { const v = AFV.shift(); essais = 3; await uneVille(v); essais = 6; v.a = I.villes.find(x => x.f === v.f); if (!v.a || v.a.i) { AFV.push(v); break; } await dodo(8000); }
+  await new Promise(z => setTimeout(z, Math.max(0, t - Date.now()))); };
 while (AFV.length && Date.now() < FIN) try { await regions(); break; } catch (e) { await patiente(e); }
 for (const v of AFV) v.R = await regionsDe([v.lo, v.la]).catch(() => []);
 dit(`${AFV.length} villes à faire, ${new Set(AFV.flatMap(v => v.R.map(r => r.id))).size} régions`); git('Journal du robot');

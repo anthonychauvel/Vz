@@ -1,13 +1,3 @@
-01-02T10:22:51 ✅ Swindon : {"train":1,"bus":58} · 959 Ko · 1 s
-01-02T10:22:54 ✅ Crawley : {"tram":3,"train":45,"bus":28} · 660 Ko · 0 s
-01-02T10:22:58 ✅ Basildon : {"metro":3,"tram":3,"train":20,"bus":24,"bateau":7} · 355 Ko · 0 s
-01-02T10:23:02 ✅ High Wycombe : {"metro":5,"tram":1,"train":26,"bus":28,"bateau":2} · 367 Ko · 0 s
-01-02T10:23:08 ✅ Watford : {"metro":12,"tram":8,"train":83,"bus":13,"bateau":31,"cable":1} · 947 Ko · 1 s
-01-02T10:23:12 ✅ Chelmsford : {"metro":3,"tram":4,"train":19,"bus":48,"bateau":4} · 983 Ko · 1 s
-01-02T10:23:25 ⬇️ dorset 31 Mo, 11 s
-01-02T10:23:57 ✅ Salisbury : {"train":6,"bus":40,"bateau":1} · 567 Ko · 0 s
-01-02T10:24:20 ⬇️ isle-of-wight 9 Mo, 23 s
-01-02T10:24:52 ✅ Portsmouth : {"train":12,"bus":27,"bateau":24} · 348 Ko · 0 s
 01-02T10:24:55 ✅ Southampton : {"train":13,"bus":17,"bateau":22} · 211 Ko · 0 s
 01-02T10:24:57 ✅ Bournemouth : {"train":3,"bus":32,"bateau":9} · 520 Ko · 0 s
 01-02T10:25:34 ⬇️ devon 60 Mo, 38 s
@@ -398,3 +388,13 @@
 01-02T18:27:56 ✅ Surabaya : {"train":19,"bus":2,"bateau":17} · 107 Ko · 0 s
 01-02T18:27:59 ✅ Bekasi : {"metro":1,"tram":4,"train":61,"bus":3,"bateau":4} · 224 Ko · 0 s
 01-02T18:28:01 ✅ Tangerang : {"metro":1,"tram":5,"train":52,"bus":9,"bateau":13} · 130 Ko · 0 s
+01-02T18:28:05 ✅ South Tangerang : {"metro":1,"tram":5,"train":52,"bus":1,"bateau":4} · 115 Ko · 0 s
+01-02T18:28:07 ✅ Semarang : {"train":9,"bus":3,"bateau":3} · 65 Ko · 0 s
+01-02T18:28:09 ✅ Depok : {"metro":1,"tram":4,"train":59,"bus":3} · 186 Ko · 0 s
+01-02T18:33:13 ⬇️ philippines 618 Mo, 304 s
+01-02T18:33:45 ✅ Cebu City : {"bus":44,"bateau":30} · 172 Ko · 0 s
+01-02T18:33:45 ✅ El Nido : {"bateau":14} · 8 Ko · 0 s
+01-02T18:33:48 ✅ Manila : {"metro":1,"tram":2,"train":3,"bus":169,"bateau":21} · 689 Ko · 0 s
+01-02T18:33:51 ✅ Quezon City : {"metro":1,"tram":2,"train":3,"bus":37,"bateau":23} · 212 Ko · 0 s
+01-02T18:33:51 ❌ Budta : aucune ligne
+01-02T18:33:52 ✅ Davao : {"bateau":9} · 7 Ko · 0 s

@@ -1,13 +1,3 @@
-01-02T05:17:36    … overpass.private.coffee 1 s http 504
-01-02T05:17:49    … overpass.kumi.systems 1 s http 504
-01-02T05:17:49 ✅ Leicester : {"tram":1,"train":10} (incomplet) · 32 Ko · 78 s
-01-02T05:22:58    … overpass-api.de 2 s fetch failed
-01-02T05:23:05    … overpass.private.coffee 1 s http 504
-01-02T05:23:41    … overpass.kumi.systems 0 s http 504
-01-02T05:24:23    … overpass.kumi.systems 0 s http 504
-01-02T05:24:50 ✅ Duisburg : {"metro":19,"tram":33,"train":48,"bus":34,"bateau":10} · 721 Ko · 114 s
-01-02T05:24:59    … overpass.kumi.systems 1 s http 504
-01-02T05:25:06    … overpass.kumi.systems 1 s http 504
 01-02T05:25:18    … overpass-api.de 0 s fetch failed
 01-02T05:25:38    … overpass.private.coffee 0 s http 504
 01-02T05:25:45    … overpass.private.coffee 1 s http 504
@@ -398,3 +388,13 @@
 01-02T09:38:17 ✅ Amalfi : {"metro":1,"tram":10,"train":5,"bus":4,"bateau":18} · 135 Ko · 0 s
 01-02T09:38:18 ✅ Salerno : {"tram":6,"train":4,"bus":2,"bateau":8} · 69 Ko · 0 s
 01-02T09:38:19 ✅ Capri : {"tram":3,"train":4,"bateau":22} · 37 Ko · 0 s
+01-02T09:38:23 ✅ Ischia : {"metro":3,"tram":13,"train":9,"bus":12,"bateau":19} · 114 Ko · 0 s
+01-02T09:38:24 ✅ Pompei : {"metro":3,"tram":15,"train":12,"bus":16,"bateau":19} · 241 Ko · 0 s
+01-02T09:38:26 ✅ Bari : {"tram":1,"train":8,"bus":27,"bateau":3} · 148 Ko · 0 s
+01-02T09:38:27 ✅ Lecce : {"train":6,"bus":1,"bateau":2} · 10 Ko · 0 s
+01-02T09:38:27 ✅ Matera : {"train":3,"bus":11} · 54 Ko · 0 s
+01-02T09:38:28 ✅ Alberobello : {"train":3,"bus":2} · 30 Ko · 0 s
+01-02T09:38:30 ✅ Polignano a Mare : {"train":3,"bus":1,"bateau":1} · 17 Ko · 0 s
+01-02T09:38:31 ✅ Brindisi : {"train":2,"bus":14,"bateau":6} · 97 Ko · 0 s
+01-02T09:38:32 ✅ Taormine : {"train":8,"bus":1} · 44 Ko · 0 s
+01-02T09:38:34 ✅ Messina : {"tram":1,"train":8,"bateau":10} · 55 Ko · 0 s

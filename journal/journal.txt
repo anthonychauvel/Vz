@@ -1,13 +1,3 @@
-01-02T08:35:40 ⬇️ zuid-holland 214 Mo, 24 s
-01-02T08:36:46 ⬇️ noord-brabant 208 Mo, 36 s
-01-02T08:37:20 ✅ Utrecht : {"metro":5,"tram":19,"train":21,"bus":66,"bateau":41} · 627 Ko · 1 s
-01-02T08:37:24 ✅ Haarlem : {"metro":5,"tram":21,"train":13,"bus":26,"bateau":25} · 297 Ko · 0 s
-01-02T08:37:29 ✅ Leiden : {"metro":10,"tram":27,"train":20,"bus":36,"bateau":38} · 580 Ko · 0 s
-01-02T08:37:33 ✅ Eindhoven : {"train":3,"bus":44,"bateau":3} · 247 Ko · 0 s
-01-02T08:37:38 ✅ Tilburg : {"train":7,"bus":22,"bateau":33} · 225 Ko · 0 s
-01-02T08:37:41 ✅ Almere Stad : {"metro":5,"tram":17,"train":17,"bus":17,"bateau":30} · 287 Ko · 0 s
-01-02T08:37:46 ✅ Breda : {"tram":1,"train":6,"bus":22,"bateau":43} · 200 Ko · 0 s
-01-02T08:37:49 ✅ Amersfoort : {"metro":3,"tram":5,"train":20,"bus":41,"bateau":33} · 384 Ko · 0 s
 01-02T08:37:54 ✅ 's-Hertogenbosch : {"train":8,"bus":32,"bateau":47} · 297 Ko · 0 s
 01-02T08:37:57 ✅ Dordrecht : {"metro":5,"tram":20,"train":10,"bus":18,"bateau":62} · 368 Ko · 0 s
 01-02T08:38:07 ⬇️ groningen 57 Mo, 10 s
@@ -398,3 +388,13 @@
 01-02T16:15:44 ✅ Bielsko-Biala : {"train":17,"bus":54,"cable":1} · 611 Ko · 0 s
 01-02T16:17:56 ⬇️ slovenia 316 Mo, 133 s
 01-02T16:19:25 ⬇️ croatia 203 Mo, 59 s
+01-02T16:21:25 ⬇️ nord-est 629 Mo, 88 s
+01-02T16:22:00 ✅ Piran : {"tram":1,"train":5,"bus":20,"bateau":15} · 304 Ko · 0 s
+01-02T16:22:05 ✅ Koper : {"tram":1,"train":8,"bus":42,"bateau":15} · 570 Ko · 0 s
+01-02T16:22:10 ✅ Postojna : {"train":6} · 33 Ko · 0 s
+01-02T16:22:11 ✅ Zadar : {"bus":24,"bateau":33} · 208 Ko · 0 s
+01-02T16:22:13 ✅ Šibenik : {"train":2,"bus":10,"bateau":22} · 232 Ko · 0 s
+01-02T16:22:14 ✅ Hvar : {"bus":6,"bateau":17} · 45 Ko · 0 s
+01-02T16:22:15 ✅ Pula : {"train":2,"bus":13,"bateau":9} · 144 Ko · 0 s
+01-02T16:22:19 ✅ Rovinj : {"train":2,"bus":11,"bateau":9} · 246 Ko · 0 s
+01-02T16:22:21 ✅ Trogir : {"train":2,"bus":14,"bateau":16} · 274 Ko · 0 s

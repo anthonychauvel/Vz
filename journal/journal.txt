@@ -1,11 +1,3 @@
-01-02T11:10:55 ✅ Londonderry : {"bus":5,"bateau":2} · 32 Ko · 0 s
-01-02T11:10:57 ✅ Galway : {"train":1,"bus":17,"bateau":4} · 100 Ko · 0 s
-01-02T11:10:59 ✅ Killarney : {"bus":6,"bateau":2} · 52 Ko · 0 s
-01-02T11:11:00 ✅ Limerick : {"train":3,"bus":13} · 77 Ko · 0 s
-01-02T11:20:16 ⬇️ denmark 500 Mo, 556 s
-01-02T11:40:46 ⬇️ sweden 1125 Mo, 1198 s
-01-02T11:41:19 ✅ Helsingør : {"tram":6,"train":15,"bus":29,"bateau":11} · 282 Ko · 0 s
-01-02T11:41:21 ✅ Roskilde : {"metro":4,"tram":9,"train":10,"bus":7,"bateau":7} · 166 Ko · 0 s
 01-02T11:41:23 ✅ Norrköping : {"tram":2,"train":2,"bus":25,"bateau":3} · 149 Ko · 0 s
 01-02T11:41:23 ✅ Kiruna : {"bus":1} · 8 Ko · 0 s
 01-02T11:41:24 ✅ Visby : {"bus":1,"bateau":3} · 7 Ko · 0 s
@@ -398,3 +390,11 @@
 01-02T19:34:34 ⬇️ us/new-mexico 137 Mo, 166 s
 01-02T19:35:06 ✅ Santa Fe : {"train":1} · 5 Ko · 0 s
 01-02T19:35:08 ✅ Albuquerque : {"train":1,"bus":8} · 24 Ko · 0 s
+01-02T19:37:20 ⬇️ us/colorado 393 Mo, 131 s
+01-02T19:37:50 ❌ Aspen : aucune ligne
+01-02T19:37:52 ✅ Boulder : {"tram":6,"train":4,"bus":18} · 138 Ko · 0 s
+01-02T19:37:55 ✅ Denver : {"tram":8,"train":4,"bus":22} · 191 Ko · 0 s
+01-02T19:37:57 ✅ Colorado Springs : {"bus":11} · 31 Ko · 0 s
+01-02T19:39:16 ⬇️ us/utah 174 Mo, 79 s
+01-02T19:39:48 ✅ Salt Lake City : {"tram":4,"train":1,"bus":31} · 126 Ko · 0 s
+01-02T19:39:48 ✅ Moab : {"bus":1} · 3 Ko · 0 s

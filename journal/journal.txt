@@ -1,10 +1,3 @@
-01-02T08:59:01 ⬇️ niederbayern 96 Mo, 62 s
-01-02T09:01:03 ⬇️ oberbayern 262 Mo, 90 s
-01-02T09:01:37 ✅ Regensburg : {"train":9,"bus":85,"bateau":12} · 1903 Ko · 1 s
-01-02T09:01:42 ✅ Augsburg : {"tram":7,"train":17,"bus":48} · 696 Ko · 0 s
-01-02T09:01:45 ✅ Nürnberg : {"metro":3,"tram":7,"train":30,"bus":35,"bateau":1} · 394 Ko · 1 s
-01-02T09:01:51 ✅ Ingolstadt : {"train":7,"bus":74,"bateau":8} · 1593 Ko · 1 s
-01-02T09:03:58 ⬇️ austria 819 Mo, 127 s
 01-02T09:04:34 ✅ Füssen : {"train":9,"bus":17,"bateau":12} · 783 Ko · 0 s
 01-02T09:04:43 ✅ Garmisch-Partenkirchen : {"tram":7,"train":11,"bus":19,"bateau":23,"cable":2} · 489 Ko · 0 s
 01-02T09:04:49 ✅ Berchtesgaden : {"train":16,"bus":14,"bateau":10} · 181 Ko · 0 s
@@ -398,3 +391,10 @@
 01-02T16:40:37 ✅ Argostóli : {"bateau":22} · 22 Ko · 0 s
 01-02T16:41:02 ⬇️ macedonia 30 Mo, 25 s
 01-02T16:41:33 ✅ Ohrid : {"bateau":1} · 2 Ko · 0 s
+01-02T16:42:20 ⬇️ bulgaria 181 Mo, 46 s
+01-02T16:42:50 ❌ Bansko : aucune ligne
+01-02T16:42:51 ✅ Nessebar : {"bateau":3} · 2 Ko · 0 s
+01-02T16:44:29 ⬇️ romania 337 Mo, 98 s
+01-02T16:44:59 ✅ Sighișoara : {} · 0 Ko · 0 s
+01-02T16:45:24 ⬇️ moldova 102 Mo, 25 s
+01-02T16:45:56 ✅ Iaşi : {"tram":9,"train":1,"bus":19} · 97 Ko · 0 s

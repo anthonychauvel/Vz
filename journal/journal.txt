@@ -1,5 +1,3 @@
-01-02T08:37:54 ✅ 's-Hertogenbosch : {"train":8,"bus":32,"bateau":47} · 297 Ko · 0 s
-01-02T08:37:57 ✅ Dordrecht : {"metro":5,"tram":20,"train":10,"bus":18,"bateau":62} · 368 Ko · 0 s
 01-02T08:38:07 ⬇️ groningen 57 Mo, 10 s
 01-02T08:38:46 ⬇️ drenthe 64 Mo, 9 s
 01-02T08:39:49 ⬇️ friesland 90 Mo, 33 s
@@ -398,3 +396,5 @@
 01-02T16:22:15 ✅ Pula : {"train":2,"bus":13,"bateau":9} · 144 Ko · 0 s
 01-02T16:22:19 ✅ Rovinj : {"train":2,"bus":11,"bateau":9} · 246 Ko · 0 s
 01-02T16:22:21 ✅ Trogir : {"train":2,"bus":14,"bateau":16} · 274 Ko · 0 s
+01-02T16:31:52 ⬇️ austria 819 Mo, 569 s
+01-02T16:32:29 ✅ Maribor : {"train":8,"bus":23} · 171 Ko · 0 s

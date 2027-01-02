@@ -2,7 +2,7 @@
 // Et la vue « Prod » : les mêmes repères et boutons que Vezoria aujourd’hui, redessinés ici pour comparer. Ce n’est pas le code de Vezoria.
 import { metres } from './trajets.js?v=15';
 import { morceaux, prevus, choisit, MOD, suit, dejaFaits, long as longT } from './traces.js?v=6';
-import { memeVille, aeroport, aeroNom, chargeApt } from './voyage.js?v=24';
+import { memeVille, aeroport, aeroNom, chargeApt } from './voyage.js?v=25';
 import { durees } from './liaisons.js?v=5';
 import { range, retire, toutes, exif, reduit } from './souvenirs.js?v=1';
 const MODES = { avion: ['✈️', 'Avion'], train: ['🚆', 'Train'], bus: ['🚌', 'Bus'], voiture: ['🚗', 'Voiture'], bateau: ['⛴️', 'Bateau'], taxi: ['🚕', 'Taxi'], autre: ['🧭', 'Autre'] }, LEG = { todo: '#f97316', booked: '#facc15', paid: '#22c55e', none: '#e2e8f0' }, FC = F => ({ type: 'FeatureCollection', features: F }), F1 = (type, coordinates, properties = {}) => ({ type: 'Feature', properties, geometry: { type, coordinates } });

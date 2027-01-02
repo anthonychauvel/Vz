@@ -21,6 +21,8 @@ const AFV = V.map(([n, lo, la]) => { const f = slug(n); return { n, lo, la, f, a
 const uneVille = async ({ n, lo, la, f, a }) => {
   try { const t = Date.now(), B = await construis({ nom: n, p: [lo, la] }, [[lo, la]], null, { km: 30, bus: 2500, robot: 1 }), L = trie(B.L), avant = a ? a.n : 0;
     if (a && !a.i && (B.incomplet || L.length < avant * .6)) { dit(`✋ ${n} : ${L.length} lignes au lieu de ${avant}, on garde l’ancien fichier`); rates++; return; }
+    // une ville à moitié faite serait pire que la recherche en direct de l’appli : on ne la publie pas, elle repassera
+    if (B.incomplet) { dit(`✋ ${n} : incomplet, à refaire`); rates++; return; }
     ecris(f + '.json', { ville: n, source: '© OpenStreetMap, licence ODbL', L }); const x = { f, v: n, p: [lo, la], d: jour, n: L.length, ...(B.incomplet ? { i: 1 } : {}) }; a ? I.villes.splice(I.villes.indexOf(a), 1, x) : I.villes.push(x); ecris('index.json', I); faits++;
     const c = L.reduce((o, l) => (o[l.t] = (o[l.t] || 0) + 1, o), {}); dit(`✅ ${n} : ${JSON.stringify(c)}${B.incomplet ? ' (incomplet)' : ''} · ${Math.round(fs.statSync(D + f + '.json').size / 1024)} Ko · ${Math.round((Date.now() - t) / 1000)} s`); if (faits % 10 === 0) git(`Lignes : ${faits} villes`);
   } catch (e) { rates++; dit(`❌ ${n} : ${e.message}`); } };

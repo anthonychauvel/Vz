@@ -1,7 +1,3 @@
-01-02T02:20:06 ❌ régions Detroit Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
-01-02T02:20:07 ❌ régions Memphis Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1043 ms: Could not connect to server
 01-02T02:20:08 ❌ régions Portland Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
 01-02T02:20:09 ❌ régions Winnipeg Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
@@ -398,3 +394,7 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T08:30:57 ✅ Spa : {"tram":1,"train":16,"bus":15,"bateau":1} · 341 Ko · 0 s
 01-02T08:31:03 ✅ Maastricht : {"tram":1,"train":26,"bus":30,"bateau":2} · 349 Ko · 1 s
 01-02T08:31:08 ✅ Aachen : {"train":21,"bus":71,"bateau":2} · 837 Ko · 1 s
+01-02T08:32:05 ⬇️ utrecht 100 Mo, 55 s
+01-02T08:32:57 ⬇️ noord-holland 191 Mo, 22 s
+01-02T08:34:07 ⬇️ gelderland 197 Mo, 40 s
+01-02T08:34:45 ⬇️ flevoland 37 Mo, 7 s

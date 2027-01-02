@@ -1,7 +1,3 @@
-01-02T02:20:08 ❌ régions Portland Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
-01-02T02:20:09 ❌ régions Winnipeg Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
 01-02T02:20:10 ❌ régions Oklahoma City Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1018 ms: Could not connect to server
 01-02T02:20:11 ❌ régions Hamamatsu Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
@@ -398,3 +394,7 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T08:32:57 ⬇️ noord-holland 191 Mo, 22 s
 01-02T08:34:07 ⬇️ gelderland 197 Mo, 40 s
 01-02T08:34:45 ⬇️ flevoland 37 Mo, 7 s
+01-02T08:35:40 ⬇️ zuid-holland 214 Mo, 24 s
+01-02T08:36:46 ⬇️ noord-brabant 208 Mo, 36 s
+01-02T08:37:20 ✅ Utrecht : {"metro":5,"tram":19,"train":21,"bus":66,"bateau":41} · 627 Ko · 1 s
+01-02T08:37:24 ✅ Haarlem : {"metro":5,"tram":21,"train":13,"bus":26,"bateau":25} · 297 Ko · 0 s

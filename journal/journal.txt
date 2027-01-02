@@ -1,13 +1,3 @@
-01-02T07:02:05 ✅ Chamonix-Mont-Blanc : {"train":14,"bus":25} · 291 Ko · 0 s
-01-02T07:02:09 ✅ Zermatt : {"tram":2,"train":4,"bus":2} · 30 Ko · 0 s
-01-02T07:02:14 ✅ Grindelwald : {"tram":5,"train":21,"bus":10,"bateau":45,"cable":18} · 229 Ko · 0 s
-01-02T07:02:20 ✅ Lugano : {"tram":5,"train":23,"bus":54,"bateau":175,"cable":4} · 795 Ko · 0 s
-01-02T07:02:25 ✅ Locarno : {"tram":4,"train":12,"bus":20,"bateau":114,"cable":6} · 394 Ko · 0 s
-01-02T07:02:30 ✅ Bellinzona : {"tram":5,"train":13,"bus":19,"bateau":127,"cable":5} · 393 Ko · 0 s
-01-02T07:02:35 ✅ Andermatt : {"tram":2,"train":11,"bus":9,"bateau":9,"cable":18} · 167 Ko · 0 s
-01-02T07:02:41 ✅ Côme : {"metro":1,"tram":6,"train":34,"bus":51,"bateau":144,"cable":2} · 867 Ko · 0 s
-01-02T07:02:46 ✅ Bellagio : {"tram":4,"train":21,"bus":11,"bateau":136,"cable":2} · 431 Ko · 0 s
-01-02T07:02:52 ✅ Aoste : {"train":1,"bus":15} · 146 Ko · 0 s
 01-02T07:03:00 ✅ Sion : {"train":17,"bus":36,"cable":5} · 412 Ko · 0 s
 01-02T07:03:05 ✅ Saint-Moritz : {"tram":2,"train":10,"bus":13,"bateau":2,"cable":7} · 324 Ko · 0 s
 01-02T07:04:01 ⬇️ languedoc-roussillon 273 Mo, 56 s
@@ -398,3 +388,13 @@
 01-02T10:21:50 ⬇️ greater-london 132 Mo, 72 s
 01-02T10:22:25 ✅ Slough : {"metro":10,"tram":2,"train":45,"bus":33,"bateau":2} · 628 Ko · 1 s
 01-02T10:22:27 ✅ Reading : {"metro":1,"train":17,"bus":29,"bateau":1} · 267 Ko · 0 s
+01-02T10:22:32 ✅ Southend-on-Sea : {"train":13,"bus":30,"bateau":4} · 481 Ko · 0 s
+01-02T10:22:36 ✅ Luton : {"metro":3,"tram":1,"train":21,"bus":19} · 296 Ko · 0 s
+01-02T10:22:41 ✅ Bexley : {"metro":11,"tram":8,"train":82,"bus":26,"bateau":35,"cable":1} · 969 Ko · 1 s
+01-02T10:22:48 ✅ Sutton : {"metro":12,"tram":8,"train":89,"bus":21,"bateau":34,"cable":1} · 1009 Ko · 1 s
+01-02T10:22:51 ✅ Swindon : {"train":1,"bus":58} · 959 Ko · 1 s
+01-02T10:22:54 ✅ Crawley : {"tram":3,"train":45,"bus":28} · 660 Ko · 0 s
+01-02T10:22:58 ✅ Basildon : {"metro":3,"tram":3,"train":20,"bus":24,"bateau":7} · 355 Ko · 0 s
+01-02T10:23:02 ✅ High Wycombe : {"metro":5,"tram":1,"train":26,"bus":28,"bateau":2} · 367 Ko · 0 s
+01-02T10:23:08 ✅ Watford : {"metro":12,"tram":8,"train":83,"bus":13,"bateau":31,"cable":1} · 947 Ko · 1 s
+01-02T10:23:12 ✅ Chelmsford : {"metro":3,"tram":4,"train":19,"bus":48,"bateau":4} · 983 Ko · 1 s

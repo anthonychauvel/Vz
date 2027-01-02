@@ -1,12 +1,3 @@
-01-02T09:13:26 ✅ Brandenburg an der Havel : {"tram":2,"train":8,"bus":24,"bateau":4} · 224 Ko · 0 s
-01-02T09:13:31 ✅ Wernigerode : {"tram":3,"train":13,"bus":19} · 292 Ko · 0 s
-01-02T09:13:35 ✅ Braunschweig : {"tram":6,"train":13,"bus":26} · 307 Ko · 0 s
-01-02T09:13:40 ✅ Wolfsburg : {"tram":6,"train":14,"bus":27} · 324 Ko · 0 s
-01-02T09:15:17 ⬇️ sachsen 272 Mo, 98 s
-01-02T09:15:52 ✅ Gera : {"tram":4,"train":18,"bus":35} · 680 Ko · 0 s
-01-02T09:17:06 ⬇️ dolnoslaskie 184 Mo, 74 s
-01-02T09:17:56 ⬇️ liberecky 47 Mo, 19 s
-01-02T09:19:08 ⬇️ lubuskie 64 Mo, 42 s
 01-02T09:20:09 ⬇️ ustecky 113 Mo, 31 s
 01-02T09:20:43 ✅ Görlitz : {"tram":2,"train":14,"bus":16,"bateau":2} · 205 Ko · 0 s
 01-02T09:20:47 ✅ Cottbus : {"tram":4,"train":14,"bus":36,"bateau":5} · 372 Ko · 0 s
@@ -398,3 +389,12 @@
 01-02T16:52:49 ⬇️ azerbaijan 47 Mo, 23 s
 01-02T16:53:22 ✅ Baku : {"metro":4,"train":16,"bus":24,"bateau":2} · 213 Ko · 0 s
 01-02T16:53:51 ⬇️ israel-and-palestine 123 Mo, 29 s
+01-02T16:54:32 ⬇️ jordan 32 Mo, 9 s
+01-02T16:55:05 ✅ Jérusalem : {"tram":3,"bus":174} · 1534 Ko · 0 s
+01-02T16:55:08 ✅ Tel Aviv : {"tram":3,"train":1,"bus":43} · 278 Ko · 0 s
+01-02T16:55:10 ✅ Haifa : {"tram":1,"train":1,"bus":17} · 131 Ko · 0 s
+01-02T16:55:11 ✅ Amman : {"bus":3} · 7 Ko · 0 s
+01-02T16:55:11 ❌ Petra : aucune ligne
+01-02T16:56:50 ⬇️ gcc-states 259 Mo, 99 s
+01-02T16:58:33 ⬇️ egypt 180 Mo, 73 s
+01-02T16:59:05 ✅ Aqaba : {"bus":16,"bateau":1} · 96 Ko · 0 s

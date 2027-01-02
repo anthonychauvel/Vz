@@ -1,5 +1,3 @@
-01-02T11:05:31 ⬇️ leicestershire 21 Mo, 28 s
-01-02T11:06:04 ✅ Northampton : {"train":6,"bus":7} · 114 Ko · 0 s
 01-02T11:06:06 ✅ Coventry : {"tram":2,"train":14,"bus":12,"bateau":1} · 222 Ko · 0 s
 01-02T11:10:17 ⬇️ ireland-and-northern-ireland 422 Mo, 251 s
 01-02T11:10:49 ✅ Cork : {"train":6,"bus":19,"bateau":3} · 130 Ko · 0 s
@@ -398,3 +396,5 @@
 01-02T18:56:35 ⬇️ us/florida 666 Mo, 123 s
 01-02T18:57:06 ✅ Key West : {"bus":3,"bateau":4} · 15 Ko · 0 s
 01-02T18:57:09 ✅ Orlando : {"metro":5,"tram":1,"train":3,"bus":41,"bateau":17} · 284 Ko · 0 s
+01-02T18:58:44 ⬇️ us/georgia 360 Mo, 94 s
+01-02T19:02:21 ⬇️ us/south-carolina 168 Mo, 186 s

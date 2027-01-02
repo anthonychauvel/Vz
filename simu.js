@@ -4,7 +4,7 @@ import { tour, repartir, km as kmOrdre, duree as dureeOrdre } from './ordre.js?v
 import { gare } from './gares.js?v=4';
 import { metres, trace } from './trajets.js?v=15';
 import { TYPES as TP, trouve, portion, regional, depuisR, ligneEntre, liaisonPrete, regionalPret, minE, minutesR, attente } from './transports.js?v=17';
-import { jours, memeVille, aeroports } from './voyage.js?v=23';
+import { jours, memeVille, aeroports } from './voyage.js?v=24';
 import { arrivee, ecartH } from './fuseaux.js?v=1';
 import { liaison, durees } from './liaisons.js?v=5';
 const DEBUT = 9.5 * 60, FIN = 18.5 * 60, PAR_JOUR = 5;
@@ -216,7 +216,7 @@ export function simulation(C) {
   async function tardif(d, v) { if (v.debut !== jPlus(d, -1)) return 0; let x = 0; for (const t of T.T.filter(t => t.date === v.debut && memeVille(t.a, v.nom) && horsAero(t) && t.h)) { const A = await C.ville(t.de, v.p); if (!A) continue; const km = metres(A, v.p) / 1000, ha = /^\d\d:\d\d$/.test(t.ha || '') ? +t.ha.slice(0, 2) * 60 + +t.ha.slice(3) : 0, av = t.mode === 'avion', f = arrivee(+t.h.slice(0, 2) * 60 + +t.h.slice(3), ha, A, v.p, d, av ? 45 + km / 12 : km / 1.4, km / (av ? 31 : 7)).f; if (f >= 1440) x = Math.max(x, f - 1440 + 120); } return x; }
 
   /* ───────── une journée ───────── */
-  async function jour(d, moi) { const v = vDe(d), i = T.villes.indexOf(v), faits = []; let h = S.deb[d] || DEBUT, pos; QUI = null; COMMUN = null; PARTIS.clear(); jourEn = d; if (cible !== Infinity) setTimeout(() => { if (jourEn === d && enJeu) C.lignes(); }, 2500); J = []; pas = 0; depuis = {}; enCours = null; SUITE = ''; HATE = false;
+  async function jour(d, moi) { const v = vDe(d), i = T.villes.indexOf(v), faits = []; let h = S.deb[d] || DEBUT, pos; QUI = null; COMMUN = null; PARTIS.clear(); jourEn = d; if (cible !== Infinity) setTimeout(() => { if (jourEn === d && enJeu) { C.lignes(); C.fiches(duJour(d)).catch(() => {}); } }, 2500); J = []; pas = 0; depuis = {}; enCours = null; SUITE = ''; HATE = false;
     if (v.debut === d) { const r = await entre(d, v, T.villes[i - 1], faits, moi); if (!r) return null; await C.va(v); if (moi !== course) return null; if (cible !== Infinity) C.lignes(); h = r.h; const b = base(v), pt = prevuAero(d); if (r.pos && pt && /a[eé]roport/i.test(pt.de) && /^\d\d:\d\d$/.test(pt.h || '')) h = Math.max(h, +pt.h.slice(0, 2) * 60 + +pt.h.slice(3)); pos = r.pos || { id: 'gare-' + v.nom, ic: '📍', nom: 'Arrivée à ' + v.nom, p: b.p };
       if (r.reuni) pos = b; const P = duJour(d), pr = !r.reuni && h < FIN && proches(b, P.length ? P : reste(v))[0], k = 'arrivee:' + v.nom; let a = r.reuni ? '' : 'hotel'; if (pr) { a = S.mode[k] || await question(`📍 Vous voilà : ${esc(v.nom)}`, `${heure(h)} · On commence par quoi ?`, [{ r: 'hotel', t: `${b.ic} ${b.sans ? 'Le quartier conseillé' : esc(b.nom)}`, s: 'Pour poser les valises', top: 1 }, { r: 'visite', t: `${pr.ic} ${esc(pr.nom)}`, s: 'Directement une visite, avec les valises' }], moi); if (!a) return null; S.mode[k] = a; sauve(); }
       if (a === 'hotel') { if (r.pos || metres(pos.p, b.p) > 60) { const t = await trajet(pos, b, moi, h, true); if (!t) return null; h += t; } note(h, h + 20, b.ic, b.sans ? 'Arrivée dans le quartier' : b.nom, 'poser les valises', 'l'); h += 20; pos = b; } else if (!r.pos) pos = b; }

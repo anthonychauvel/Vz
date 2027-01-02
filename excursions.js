@@ -12,4 +12,6 @@ export const EXCURSIONS = {
 };
 const n0 = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), VAGUE = /^(?:(?:visite|excursion|journee|monastere|abbaye|sanctuaire|ruines|site|guidee?|a|au|aux|de|du|des|la|le|les|l|d)\s+)+/;
 // la vraie place d’une excursion connue, si elle est à une distance crédible de l’étape (350 km)
-export function excursion(nom, p, dist) { const n = n0(nom), e = EXCURSIONS[n] || EXCURSIONS[n.replace(VAGUE, '')]; return e && dist(e, p) < 350000 ? e.slice() : null; }
+export function excursion(nom, p, dist) { const n = n0(nom), e = EXCURSIONS[n] || EXCURSIONS[n.replace(VAGUE, '')]; if (e) return dist(e, p) < 350000 ? e.slice() : null;
+  // « De Naples : Pompéi », « Billet coupe-file Pompéi » : le nom connu est au milieu de la phrase, et le lieu est proche
+  const m = ' ' + n + ' ', k = Object.keys(EXCURSIONS).filter(k => k.length > 4 && m.includes(' ' + k + ' ') && dist(EXCURSIONS[k], p) < 90000 && dist(EXCURSIONS[k], p) > 4000).sort((a, b) => b.length - a.length)[0]; return k ? EXCURSIONS[k].slice() : null; }

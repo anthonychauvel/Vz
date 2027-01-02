@@ -1,6 +1,6 @@
 // Le voyage affiché dans le labo : la démo (Rome), ou TON voyage lu dans l’export de Vezoria (.zip).
 // Le fichier est lu sur le téléphone, jamais envoyé. On n’en garde que le nécessaire pour la carte : ni prix, ni référence, ni document, ni photo.
-import { excursion } from './excursions.js?v=1';
+import { excursion } from './excursions.js?v=2';
 import { metres } from './trajets.js?v=15';
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
 async function lisZip(f, nom) { const b = await f.arrayBuffer(), v = new DataView(b); if (v.byteLength > 2 && v.getUint8(0) === 123) return new TextDecoder().decode(b); let e = b.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('zip');
@@ -21,7 +21,7 @@ export function convertit(FI) { const R = FI.filter(r => r && !r.deleted), t = R
   const MOTS = s => norm(s).split(' ').filter(x => x.length > 3), meme_ = (a, b) => { const A = MOTS(a), B = new Set(MOTS(b)); return A.length && B.size && A.filter(x => B.has(x)).length / Math.min(A.length, B.size) >= .6; }, Q = R.filter(r => r.type === 'profile').map(g => g.id);
   for (const i of I) if (i.cat === 'activite') { const nom = String(i.titre || 'Activité').replace(/^[^·]{3,40}·\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 70), dans = villes.filter(v => i.date >= v.debut && i.date <= v.fin); let p = coord(i) ? [+i.lng, +i.lat] : null, flou = 0; const v = (p && dans.find(v => metres(v.p, p) < 60000)) || dans.find(v => memeVille(i.adresse || '', v.nom)) || (!p && dans[dans.length - 1]); if (!v) continue;
     // excursion connue posée au mauvais endroit par une recherche près du centre : on la remet à sa vraie place (jamais une position choisie par l’utilisateur)
-    let exc = 0; if ((!p || i.agv) && !i.geoAddr && (!i.adresse || memeVille(i.adresse, v.nom))) { const e = excursion(nom, v.p, metres); if (e && (!p || metres(e, p) > 2000)) { p = e; exc = 1; } else if (e) exc = 1; }
+    let exc = 0; if ((!p || i.agv) && !i.geoAddr && (!i.adresse || memeVille(i.adresse, v.nom))) { const e = excursion(nom, v.p, metres); if (e && (!p || metres(e, p) > 600)) { p = e; exc = 1; } else if (e) exc = 1; }
     if (!p) { const s = P.find(q => metres([+q.lng, +q.lat], v.p) < 60000 && meme_(nom, q.nom)); if (s) p = [+s.lng, +s.lat]; else { p = v.p.slice(); flou = 1; } }
     const hr = /^\d\d?:\d\d$/.test(i.heure || i.heureDep || '') ? i.heure || i.heureDep : '', q = (Array.isArray(i.qui) ? i.qui : []).map(x => Q.indexOf(x)).filter(x => x >= 0), plus = { act: i.id, ...(i.vu ? { vu: i.vu } : {}), ...(i.skip ? { skip: i.skip } : {}), ...(hr ? { hr } : {}), ...(flou ? { flou } : {}), ...(exc ? { exc } : {}), ...(q.length && q.length < Q.length ? { q } : {}), ...(/^https:\/\//.test(i.lien || '') ? { lien: String(i.lien).slice(0, 400) } : {}), ...(i.hint ? { conseil: String(i.hint).slice(0, 200) } : {}) }, meme = !flou && v.visites.find(x => x.s !== 'no' && (metres(x.p, p) < 60 || (metres(x.p, p) < 500 && meme_(nom, x.nom))));
     if (meme && !STAT.has(meme.s)) { Object.assign(meme, plus); meme.s = st(i.statut); meme.ic = '🎟️'; if (i.date) meme.date = i.date; } else v.visites.push({ id: i.id, type: 'visite', ic: '🎟️', nom, s: st(i.statut), p, date: i.date || '', o: 50, ...plus }); }

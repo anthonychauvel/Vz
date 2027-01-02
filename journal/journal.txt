@@ -1,15 +1,3 @@
-01-02T03:32:58 ➖ Zagreb → grottes de postojna pas de train
-01-02T03:42:50 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1040 ms: Could not connect to server
-01-02T03:42:59 ➖ Athènes → cap sounion pas de train
-01-02T03:52:53 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
-01-02T03:53:01 ➖ Reykjavik → cercle d or pas de train
-01-02T04:02:55 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1027 ms: Could not connect to server
-01-02T04:03:04 ➖ Reykjavik → blue lagoon pas de train
-01-02T04:12:58 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1201 ms: Could not connect to server
-01-02T04:13:07 ➖ Tokyo → mont fuji pas de train
-01-02T04:23:01 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1197 ms: Could not connect to server
-01-02T04:32:00 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1225 ms: Could not connect to server
-01-02T04:39:55 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1076 ms: Could not connect to server
 01-02T04:39:58    … overpass-api.de 0 s fetch failed
 01-02T04:40:04    … overpass.kumi.systems 1 s http 504
 01-02T04:40:04 ❌ Hiroshima → miyajima http 504
@@ -398,3 +386,15 @@
 01-02T09:05:58 ⬇️ freiburg-regbez 162 Mo, 42 s
 01-02T09:06:33 ✅ Konstanz : {"tram":1,"train":33,"bus":44,"bateau":88} · 582 Ko · 0 s
 01-02T09:06:42 ✅ Friedrichshafen : {"tram":1,"train":32,"bus":36,"bateau":73} · 588 Ko · 0 s
+01-02T09:06:50 ✅ Baden-Baden : {"tram":24,"train":23,"bus":37,"bateau":3,"cable":1} · 514 Ko · 0 s
+01-02T09:06:58 ✅ Saint-Gall : {"tram":2,"train":34,"bus":43,"bateau":69,"cable":6} · 630 Ko · 0 s
+01-02T09:07:05 ✅ Winterthour : {"metro":1,"tram":18,"train":38,"bus":46,"bateau":86,"cable":2} · 666 Ko · 1 s
+01-02T09:07:10 ✅ Schaffhouse : {"metro":1,"tram":3,"train":34,"bus":33,"bateau":35} · 449 Ko · 0 s
+01-02T09:07:45 ⬇️ schleswig-holstein 160 Mo, 35 s
+01-02T09:08:49 ⬇️ mecklenburg-vorpommern 129 Mo, 35 s
+01-02T09:09:22 ✅ Lübeck : {"metro":1,"train":10,"bus":37,"bateau":16} · 418 Ko · 0 s
+01-02T09:09:25 ✅ Rostock : {"tram":6,"train":7,"bus":24,"bateau":13} · 254 Ko · 0 s
+01-02T09:09:27 ✅ Stralsund : {"train":9,"bus":10,"bateau":27} · 171 Ko · 0 s
+01-02T09:09:28 ✅ Schwerin : {"tram":4,"train":5,"bus":22,"bateau":5} · 164 Ko · 0 s
+01-02T09:09:30 ✅ Kiel : {"train":12,"bus":56,"bateau":17} · 583 Ko · 0 s
+01-02T09:11:05 ⬇️ thueringen 161 Mo, 95 s

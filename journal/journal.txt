@@ -1,12 +1,3 @@
-01-02T10:03:59 ⬇️ warwickshire 25 Mo, 18 s
-01-02T10:04:36 ⬇️ buckinghamshire 23 Mo, 7 s
-01-02T10:05:09 ✅ Oxford : {"train":3,"bus":51,"bateau":1} · 448 Ko · 0 s
-01-02T10:05:29 ⬇️ cambridgeshire 35 Mo, 20 s
-01-02T10:06:26 ⬇️ essex 51 Mo, 26 s
-01-02T10:07:18 ⬇️ hertfordshire 40 Mo, 22 s
-01-02T10:08:06 ⬇️ suffolk 34 Mo, 19 s
-01-02T10:09:08 ⬇️ norfolk 48 Mo, 32 s
-01-02T10:09:50 ⬇️ bedfordshire 15 Mo, 12 s
 01-02T10:10:23 ✅ Cambridge : {"train":11,"bus":33} · 353 Ko · 0 s
 01-02T10:10:25 ✅ Milton Keynes : {"tram":1,"train":8,"bus":26} · 344 Ko · 0 s
 01-02T10:10:27 ✅ Norwich : {"train":11,"bus":76,"bateau":1} · 604 Ko · 0 s
@@ -398,3 +389,12 @@
 01-02T18:04:36 ✅ Ko Samui : {"bateau":23} · 20 Ko · 0 s
 01-02T18:04:36 ❌ Sukhothai : aucune ligne
 01-02T18:04:36 ✅ Ayutthaya : {"train":6,"bateau":3} · 7 Ko · 0 s
+01-02T18:10:42 ⬇️ vietnam 336 Mo, 365 s
+01-02T18:11:14 ✅ Da Nang : {"train":1,"bus":19,"bateau":3} · 134 Ko · 0 s
+01-02T18:11:15 ✅ Hoi An : {"bus":4,"bateau":3} · 43 Ko · 0 s
+01-02T18:11:16 ✅ Huế : {"bateau":1} · 0 Ko · 0 s
+01-02T18:11:17 ✅ Nha Trang : {"bus":3,"bateau":13} · 29 Ko · 0 s
+01-02T18:11:17 ✅ Đà Lạt : {} · 0 Ko · 0 s
+01-02T18:11:18 ✅ Sa Pa : {} · 0 Ko · 0 s
+01-02T18:11:19 ✅ Hạ Long : {"bateau":15} · 16 Ko · 0 s
+01-02T18:11:20 ✅ Ninh Bình : {"bus":1,"bateau":15} · 11 Ko · 0 s

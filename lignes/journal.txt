@@ -1,14 +1,3 @@
-01-01T21:47:01 ⬇️ lorraine 173 Mo, 46 s
-01-01T21:47:34 ⬇️ rheinland-pfalz 280 Mo, 32 s
-01-01T21:47:43 ⬇️ saarland 56 Mo, 9 s
-01-01T21:47:49 ✅ Luxembourg : {"tram":5,"train":24,"bus":113} · 957 Ko · 1 s
-01-01T21:47:52 ✅ Metz : {"train":15,"bus":20,"bateau":10} · 196 Ko · 0 s
-01-01T21:47:54 ✅ Nancy : {"train":18,"bus":25} · 260 Ko · 0 s
-01-01T21:48:37 ⬇️ zuid-holland 214 Mo, 43 s
-01-01T21:49:36 ⬇️ noord-brabant 208 Mo, 59 s
-01-01T21:50:01 ⬇️ utrecht 100 Mo, 25 s
-01-01T21:50:05 ✅ Rotterdam : {"metro":5,"tram":19,"train":14,"bus":31,"bateau":45} · 415 Ko · 1 s
-01-01T21:50:35 ⬇️ koeln-regbez 226 Mo, 27 s
 01-01T21:50:58 ⬇️ duesseldorf-regbez 218 Mo, 23 s
 01-01T21:51:05 ✅ Cologne : {"metro":7,"tram":26,"train":29,"bus":25,"bateau":8} · 393 Ko · 1 s
 01-01T21:51:10 ✅ Bonn : {"tram":20,"train":24,"bus":39,"bateau":9} · 527 Ko · 1 s
@@ -398,3 +387,14 @@ then ways in
 01-02T00:50:11 ✅ Vancouver : {"metro":3,"train":1,"bus":36,"bateau":11} · 261 Ko · 0 s
 01-02T00:55:49 ⬇️ mexico 652 Mo, 338 s
 01-02T00:55:51 ✅ Mexico : {"metro":12,"tram":1,"train":2,"bus":8,"cable":1} · 90 Ko · 0 s
+01-02T00:55:55 ✅ Ecatepec de Morelos : {"metro":12,"tram":1,"train":2,"cable":1} · 43 Ko · 0 s
+01-02T00:55:56 ✅ Guadalajara : {"metro":1,"tram":3} · 10 Ko · 0 s
+01-02T00:55:57 ✅ Puebla : {"bateau":1} · 1 Ko · 0 s
+01-02T00:56:00 ✅ San Diego : {"tram":5,"train":3,"bus":9,"bateau":3} · 88 Ko · 0 s
+01-02T00:56:04 ✅ Tijuana : {"tram":4,"train":3,"bus":2,"bateau":3} · 31 Ko · 0 s
+01-02T00:56:04 ✅ León de los Aldama : {"bus":1} · 1 Ko · 0 s
+01-02T00:56:05 ✅ Monterrey : {"metro":3,"bus":4} · 10 Ko · 0 s
+01-02T00:59:53 ⬇️ sudeste 869 Mo, 228 s
+01-02T00:59:56 ✅ Rio de Janeiro : {"metro":3,"tram":7,"train":7,"bus":3,"bateau":28,"cable":1} · 116 Ko · 1 s
+01-02T01:00:00 ✅ São Paulo : {"metro":8,"tram":1,"train":8,"bus":141,"bateau":6} · 1176 Ko · 1 s
+01-02T01:00:02 ✅ Belo Horizonte : {"metro":2,"bus":1} · 13 Ko · 0 s

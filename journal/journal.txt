@@ -1,8 +1,3 @@
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
-01-02T02:18:56 ❌ régions Asunción Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
-01-02T02:18:57 ❌ régions Recife Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1069 ms: Could not connect to server
 01-02T02:18:58 ❌ régions San Antonio Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1031 ms: Could not connect to server
 01-02T02:18:59 ❌ régions Kumasi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
@@ -398,3 +393,8 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T07:07:04 ✅ Sète : {"tram":6,"train":42,"bus":27,"bateau":4} · 316 Ko · 0 s
 01-02T07:07:05 ✅ Béziers : {"train":56,"bus":40,"bateau":1} · 422 Ko · 0 s
 01-02T07:07:07 ✅ Albi : {"train":4,"bus":37} · 235 Ko · 0 s
+01-02T07:10:13 ⬇️ provence-alpes-cote-d-azur 394 Mo, 185 s
+01-02T07:10:48 ✅ Avignon : {"tram":1,"train":28,"bus":55} · 707 Ko · 0 s
+01-02T07:10:52 ✅ Arles : {"tram":1,"train":32,"bus":23,"bateau":1} · 347 Ko · 0 s
+01-02T07:10:54 ✅ Aix-en-Provence : {"metro":2,"tram":3,"train":18,"bus":70,"bateau":6} · 814 Ko · 0 s
+01-02T07:10:57 ✅ Cannes : {"tram":4,"train":10,"bus":57,"bateau":15} · 852 Ko · 0 s

@@ -1,12 +1,3 @@
-01-01T21:38:46    … overpass-api.de 1 s fetch failed
-01-01T21:39:02    … overpass.private.coffee 0 s http 504
-01-01T21:39:17    … overpass.private.coffee 0 s http 504
-01-01T21:39:23    … overpass.private.coffee 0 s http 504
-01-01T21:39:36    … overpass.kumi.systems 0 s http 504
-01-01T21:40:06    … overpass-api.de 1 s fetch failed
-01-01T21:40:37    … overpass.private.coffee 0 s http 504
-01-01T21:41:07    … overpass.kumi.systems 0 s http 504
-01-01T21:41:07 ✅ Bologne : {"metro":1,"train":12,"bus":67} · 784 Ko · 141 s
 01-01T21:44:11 711 villes à faire, 360 régions
 01-01T21:45:48 ⬇️ belgium 703 Mo, 97 s
 01-01T21:45:59 ⬇️ zeeland 45 Mo, 11 s
@@ -398,3 +389,12 @@
 01-02T00:35:18 ⬇️ quebec 1171 Mo, 706 s
 01-02T00:35:22 ✅ Montréal : {"metro":4,"tram":3,"train":10,"bus":114,"bateau":9} · 419 Ko · 1 s
 01-02T00:35:24 ✅ Québec : {"train":2,"bus":20,"bateau":1} · 118 Ko · 0 s
+01-02T00:47:48 ⬇️ ontario 1022 Mo, 742 s
+01-02T00:47:52 ✅ Toronto : {"metro":4,"tram":18,"train":14,"bus":21,"bateau":4} · 199 Ko · 0 s
+01-02T00:47:55 ❌ Ottawa Way ID twice in input. Maybe you are using a history or change file?
+This command expects the input file to be ordered: First nodes in order of ID,
+then ways in
+01-02T00:47:58 ✅ Mississauga : {"metro":4,"tram":18,"train":12,"bus":33,"bateau":4} · 461 Ko · 0 s
+01-02T00:48:03 ✅ Scarborough : {"metro":4,"tram":18,"train":11,"bus":41,"bateau":4} · 398 Ko · 0 s
+01-02T00:48:05 ✅ Hamilton : {"train":3,"bus":45} · 226 Ko · 0 s
+01-02T00:48:09 ✅ Brampton : {"metro":3,"tram":17,"train":5,"bus":2,"bateau":2} · 75 Ko · 0 s

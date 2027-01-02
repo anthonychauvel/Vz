@@ -1,11 +1,3 @@
-01-02T06:42:40 ⬇️ switzerland 555 Mo, 294 s
-01-02T06:43:18 ✅ Annecy : {"tram":4,"train":19,"bus":46,"bateau":8} · 677 Ko · 1 s
-01-02T06:43:20 ✅ Aix-les-Bains : {"train":17,"bus":19,"bateau":8} · 349 Ko · 0 s
-01-02T06:43:23 ✅ Albertville : {"train":14,"bus":18,"bateau":4} · 325 Ko · 0 s
-01-02T06:43:26 ✅ Interlaken : {"tram":6,"train":35,"bus":13,"bateau":48,"cable":15} · 290 Ko · 0 s
-01-02T06:43:34 ✅ Montreux : {"metro":1,"tram":6,"train":27,"bus":22,"bateau":30} · 400 Ko · 0 s
-01-02T06:43:37 ✅ Fribourg : {"tram":10,"train":39,"bus":32,"bateau":45} · 499 Ko · 0 s
-01-02T06:43:40 ✅ Thoune : {"tram":8,"train":41,"bus":28,"bateau":39,"cable":9} · 470 Ko · 0 s
 01-02T06:50:20 899 villes à faire, 392 régions
 01-02T06:52:39 ⬇️ rhone-alpes 537 Mo, 137 s
 01-02T06:59:22 ⬇️ nord-ovest 599 Mo, 374 s
@@ -398,3 +390,11 @@
 01-02T10:15:23 ✅ Whitby : {"train":5,"bus":2} · 52 Ko · 0 s
 01-02T10:15:24 ✅ Kingston upon Hull : {"train":6,"bus":2,"bateau":2} · 40 Ko · 0 s
 01-02T10:15:26 ✅ Grimsby : {"train":4,"bateau":2} · 14 Ko · 0 s
+01-02T10:15:46 ⬇️ west-sussex 51 Mo, 18 s
+01-02T10:16:38 ⬇️ surrey 44 Mo, 22 s
+01-02T10:17:31 ⬇️ east-sussex 23 Mo, 23 s
+01-02T10:18:03 ✅ Brighton : {"train":19,"bus":59,"bateau":1} · 710 Ko · 0 s
+01-02T10:18:06 ✅ Canterbury : {"train":7,"bus":18,"bateau":5} · 159 Ko · 0 s
+01-02T10:18:28 ⬇️ west-midlands 60 Mo, 23 s
+01-02T10:19:14 ⬇️ worcestershire 21 Mo, 16 s
+01-02T10:19:46 ✅ Stratford-upon-Avon : {"tram":2,"train":10,"bus":1} · 108 Ko · 0 s

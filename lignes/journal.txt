@@ -1,7 +1,3 @@
-01-01T21:53:40 ✅ Chemnitz : {"tram":10,"train":11,"bus":38,"bateau":4,"cable":1} · 597 Ko · 0 s
-01-01T21:53:47 ✅ Halle (Saale) : {"tram":23,"train":27,"bus":36,"bateau":3} · 541 Ko · 0 s
-01-01T21:53:49 ✅ Magdeburg : {"tram":12,"train":16,"bus":28,"bateau":2} · 296 Ko · 0 s
-01-01T21:53:53 ✅ Erfurt : {"tram":6,"train":22,"bus":20} · 377 Ko · 0 s
 01-01T21:55:25 ⬇️ switzerland 555 Mo, 92 s
 01-01T21:55:58 ⬇️ freiburg-regbez 162 Mo, 32 s
 01-01T21:56:04 ✅ Zurich : {"metro":1,"tram":19,"train":42,"bus":57,"bateau":110,"cable":2} · 798 Ko · 1 s
@@ -398,3 +394,7 @@ then ways in
 01-02T01:04:13 ✅ Córdoba : {"train":2,"bus":120} · 1277 Ko · 0 s
 01-02T01:04:14 ✅ Montevideo : {"train":4,"bus":2,"bateau":1} · 47 Ko · 0 s
 01-02T01:04:16 ✅ Rosario : {"tram":1,"train":1,"bus":67,"bateau":2} · 411 Ko · 0 s
+01-02T01:07:04 ⬇️ chile 355 Mo, 165 s
+01-02T01:07:07 ✅ Santiago : {"metro":8,"tram":1,"train":5,"bus":48,"cable":2} · 503 Ko · 0 s
+01-02T01:09:04 ⬇️ peru 260 Mo, 117 s
+01-02T01:09:07 ✅ Lima : {"metro":2,"bus":37,"bateau":11} · 210 Ko · 1 s

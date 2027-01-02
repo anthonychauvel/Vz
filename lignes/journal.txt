@@ -1,8 +1,3 @@
-01-01T21:38:20    … overpass.kumi.systems 0 s http 504
-01-01T21:38:39 ✅ Turin : {"metro":1,"tram":10,"train":16,"bus":68,"bateau":2} · 442 Ko · 70 s
-01-01T21:38:39    … overpass.kumi.systems 0 s http 504
-01-01T21:38:46    … overpass.kumi.systems 0 s http 504
-01-01T21:38:46 ❌ Ljubljana → grottes de postojna http 504
 01-01T21:38:46    … overpass-api.de 1 s fetch failed
 01-01T21:39:02    … overpass.private.coffee 0 s http 504
 01-01T21:39:17    … overpass.private.coffee 0 s http 504
@@ -398,3 +393,8 @@
 01-02T00:20:20 ✅ Jacksonville : {"bus":4,"bateau":3} · 16 Ko · 0 s
 01-02T00:21:56 ⬇️ us/louisiana 148 Mo, 95 s
 01-02T00:21:57 ✅ La Nouvelle-Orléans : {"tram":4,"bus":7,"bateau":4} · 38 Ko · 0 s
+01-02T00:23:29 ⬇️ us/washington 368 Mo, 90 s
+01-02T00:23:32 ✅ Seattle : {"metro":1,"tram":6,"train":3,"bus":62,"bateau":16} · 486 Ko · 0 s
+01-02T00:35:18 ⬇️ quebec 1171 Mo, 706 s
+01-02T00:35:22 ✅ Montréal : {"metro":4,"tram":3,"train":10,"bus":114,"bateau":9} · 419 Ko · 1 s
+01-02T00:35:24 ✅ Québec : {"train":2,"bus":20,"bateau":1} · 118 Ko · 0 s

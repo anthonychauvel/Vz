@@ -1,12 +1,3 @@
-01-01T22:01:26 ✅ Brescia : {"metro":1,"train":9,"bus":36,"bateau":69} · 747 Ko · 0 s
-01-01T22:01:32 ✅ Monza : {"metro":5,"tram":21,"train":48,"bus":7,"bateau":13} · 344 Ko · 1 s
-01-01T22:01:36 ✅ Bergamo : {"metro":1,"tram":3,"train":21,"bus":59,"bateau":29} · 474 Ko · 0 s
-01-01T22:04:00 ⬇️ nord-est 629 Mo, 144 s
-01-01T22:04:03 ✅ Venise : {"tram":3,"train":15,"bus":50,"bateau":104} · 426 Ko · 0 s
-01-01T22:04:07 ✅ Gênes : {"metro":2,"tram":3,"train":4,"bus":105,"bateau":13} · 717 Ko · 0 s
-01-01T22:04:12 ✅ Verona : {"train":8,"bus":41,"bateau":43} · 597 Ko · 0 s
-01-01T22:04:15 ✅ Padova : {"tram":3,"train":15,"bus":41,"bateau":3} · 412 Ko · 0 s
-01-01T22:04:19 ✅ Prato : {"tram":2,"train":2,"bus":14,"bateau":1} · 405 Ko · 0 s
 01-01T22:04:24 ✅ Modena : {"train":14,"bus":36} · 313 Ko · 0 s
 01-01T22:04:30 ✅ Parma : {"train":6,"bus":2} · 32 Ko · 0 s
 01-01T22:04:34 ✅ Reggio nell'Emilia : {"train":11,"bus":16} · 95 Ko · 0 s
@@ -398,3 +389,12 @@ then ways in
 01-02T01:24:01 ✅ Mansfield : {"tram":7,"train":14,"bus":28} · 407 Ko · 0 s
 01-02T01:24:03 ✅ Lincoln : {"train":7,"bus":5} · 101 Ko · 0 s
 01-02T01:24:06 ✅ Chesterfield : {"tram":7,"train":19,"bus":32} · 416 Ko · 0 s
+01-02T01:27:18 ⬇️ aragon 97 Mo, 189 s
+01-02T01:27:20 ✅ Zaragoza : {"tram":1,"train":7,"bus":76} · 381 Ko · 0 s
+01-02T01:27:22 ❌ Lleida Relation ID twice in input. Maybe you are using a history or change file?
+This command expects the input file to be ordered: First nodes in order of ID,
+then wa
+01-02T01:28:15 ⬇️ dolnoslaskie 184 Mo, 53 s
+01-02T01:29:20 ⬇️ opolskie 56 Mo, 65 s
+01-02T01:29:23 ✅ Wrocław : {"tram":25,"train":16,"bus":74} · 691 Ko · 1 s
+01-02T01:29:25 ✅ Opole : {"train":2,"bus":25} · 287 Ko · 0 s

@@ -1,14 +1,3 @@
-01-02T07:26:36 ✅ Pau : {"train":6,"bus":50} · 396 Ko · 0 s
-01-02T07:26:38 ✅ Arcachon : {"train":2,"bus":15,"bateau":8} · 366 Ko · 0 s
-01-02T07:27:35 ⬇️ bretagne 332 Mo, 56 s
-01-02T07:28:59 ⬇️ basse-normandie 145 Mo, 54 s
-01-02T07:29:31 ✅ Saint-Malo : {"train":4,"bus":19,"bateau":8} · 214 Ko · 0 s
-01-02T07:29:33 ✅ Dinan : {"train":6,"bus":13,"bateau":6} · 146 Ko · 0 s
-01-02T07:29:35 ✅ Quimper : {"train":3,"bus":47,"bateau":7} · 459 Ko · 0 s
-01-02T07:29:37 ✅ Concarneau : {"train":3,"bus":12,"bateau":9} · 120 Ko · 0 s
-01-02T07:29:41 ✅ Vannes : {"train":4,"bus":34,"bateau":17} · 357 Ko · 0 s
-01-02T07:29:43 ✅ Lorient : {"train":5,"bus":40,"bateau":12} · 281 Ko · 0 s
-01-02T07:29:45 ✅ Bayeux : {"tram":3,"train":3,"bus":6} · 223 Ko · 0 s
 01-02T07:29:47 ✅ Le Mans : {"tram":2,"train":8,"bus":47} · 717 Ko · 0 s
 01-02T07:29:49 ✅ Morlaix : {"train":4,"bus":20,"bateau":5} · 201 Ko · 0 s
 01-02T07:29:50 ✅ Roscoff : {"train":2,"bus":2,"bateau":5} · 46 Ko · 0 s
@@ -398,3 +387,14 @@
 01-02T10:37:21 ⬇️ northumberland 26 Mo, 20 s
 01-02T10:37:53 ✅ Newcastle upon Tyne : {"tram":2,"train":6,"bus":30,"bateau":1} · 365 Ko · 0 s
 01-02T10:37:56 ✅ Durham : {"tram":2,"train":9,"bus":10,"bateau":2} · 236 Ko · 0 s
+01-02T10:37:59 ✅ Sunderland : {"tram":2,"train":7,"bus":2,"bateau":1} · 111 Ko · 0 s
+01-02T10:38:01 ✅ Middlesbrough : {"train":7,"bus":17,"bateau":1} · 234 Ko · 0 s
+01-02T10:42:01 ⬇️ scotland 333 Mo, 240 s
+01-02T10:42:34 ✅ Keswick : {"train":5,"bus":4,"bateau":11} · 87 Ko · 0 s
+01-02T10:42:35 ✅ Inverness : {"train":8,"bus":11,"bateau":2} · 170 Ko · 0 s
+01-02T10:42:36 ✅ Fort William : {"train":2,"bus":7,"bateau":3} · 105 Ko · 0 s
+01-02T10:42:37 ✅ Oban : {"train":1,"bus":1,"bateau":13} · 35 Ko · 0 s
+01-02T10:42:38 ✅ Portree : {"bus":11,"bateau":6} · 83 Ko · 0 s
+01-02T10:42:40 ✅ Aberdeen : {"train":5,"bus":76,"bateau":1} · 816 Ko · 0 s
+01-02T10:42:42 ✅ Stirling : {"metro":1,"train":4,"bus":8,"bateau":1} · 222 Ko · 0 s
+01-02T10:42:43 ✅ Saint Andrews : {"train":5,"bus":4,"bateau":2} · 54 Ko · 0 s

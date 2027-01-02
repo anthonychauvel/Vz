@@ -1,6 +1,6 @@
 // « Simuler mon voyage » : on rejoue le voyage jour par jour, de ville en ville, et on choisit au fur et à mesure (où aller, comment y aller).
 // Rien n’est figé : chaque choix est rangé par trajet. Une visite retirée, une visite ajoutée, un hôtel enfin trouvé : le reste du plan est gardé, seul ce qui a changé est redemandé.
-import { tour, quartiers, km as kmOrdre, duree as dureeOrdre } from './ordre.js?v=6';
+import { tour, quartiers, km as kmOrdre, duree as dureeOrdre } from './ordre.js?v=7';
 import { gare } from './gares.js?v=4';
 import { metres, trace } from './trajets.js?v=15';
 import { TYPES as TP, trouve, portion, regional, depuisR, ligneEntre, liaisonPrete, regionalPret, minE, minutesR, attente } from './transports.js?v=19';

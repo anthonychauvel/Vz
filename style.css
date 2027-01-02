@@ -180,3 +180,8 @@ body.opt #vue:not([hidden])~#fps{display:block!important;top:auto;bottom:calc(en
 
 /* voir de l’extérieur : cases à cocher confortables */
 .dehors{display:grid;gap:6px;margin-top:8px}.dehors label{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;border:1px solid #dbe3f0;border-radius:12px;background:#fff}.dehors input{flex:none;width:22px;height:22px;accent-color:#16213e}.dehors span{flex:1;font-size:14px;font-weight:600}.dehors small{display:block;font-weight:400;color:#51607a}.act:disabled{opacity:.45}
+/* écran d’ouverture : on ne voit le labo qu’une fois la bonne page en place */
+#voile{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 42%,#3a12a0,#240a6e 45%,#12063f);color:#fff;text-align:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;pointer-events:none}
+.charge #voile{opacity:1;visibility:visible;transition:none;pointer-events:auto}#voile img{width:180px;height:180px;animation:v-flotte 2.4s ease-in-out infinite}#voile strong{font-size:1.25rem}#voile span{color:#e0d4ff;font-size:.95rem}
+#voile i{width:120px;height:4px;margin-top:8px;border-radius:2px;background:linear-gradient(90deg,#ffffff2e 0 35%,#f5b8ff 50%,#ffffff2e 65%) 0 0/300% 100%;animation:v-barre 1.3s linear infinite}body:not(.charge) #voile *{animation-play-state:paused}
+.charge #b-ret{z-index:61;opacity:1}@keyframes v-flotte{50%{transform:translateY(-8px)}}@keyframes v-barre{from{background-position:100% 0}to{background-position:0 0}}@media (prefers-reduced-motion:reduce){#voile img,#voile i{animation:none}}

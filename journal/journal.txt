@@ -1,17 +1,3 @@
-01-02T02:20:10 ❌ régions Oklahoma City Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1018 ms: Could not connect to server
-01-02T02:20:11 ❌ régions Hamamatsu Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
-01-02T02:20:12 ❌ régions Milwaukee Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
-01-02T02:20:13 ❌ régions Gold Coast Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
-01-02T02:20:14 ❌ régions Hachiōji Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1042 ms: Could not connect to server
-01-02T02:20:15 ❌ régions Albuquerque Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1032 ms: Could not connect to server
-01-02T02:20:17 ❌ régions Kagoshima Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
 01-02T02:20:18 ❌ régions Tucson Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1028 ms: Could not connect to server
 01-02T02:20:19 ❌ régions Nashville Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
@@ -398,3 +384,17 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T08:36:46 ⬇️ noord-brabant 208 Mo, 36 s
 01-02T08:37:20 ✅ Utrecht : {"metro":5,"tram":19,"train":21,"bus":66,"bateau":41} · 627 Ko · 1 s
 01-02T08:37:24 ✅ Haarlem : {"metro":5,"tram":21,"train":13,"bus":26,"bateau":25} · 297 Ko · 0 s
+01-02T08:37:29 ✅ Leiden : {"metro":10,"tram":27,"train":20,"bus":36,"bateau":38} · 580 Ko · 0 s
+01-02T08:37:33 ✅ Eindhoven : {"train":3,"bus":44,"bateau":3} · 247 Ko · 0 s
+01-02T08:37:38 ✅ Tilburg : {"train":7,"bus":22,"bateau":33} · 225 Ko · 0 s
+01-02T08:37:41 ✅ Almere Stad : {"metro":5,"tram":17,"train":17,"bus":17,"bateau":30} · 287 Ko · 0 s
+01-02T08:37:46 ✅ Breda : {"tram":1,"train":6,"bus":22,"bateau":43} · 200 Ko · 0 s
+01-02T08:37:49 ✅ Amersfoort : {"metro":3,"tram":5,"train":20,"bus":41,"bateau":33} · 384 Ko · 0 s
+01-02T08:37:54 ✅ 's-Hertogenbosch : {"train":8,"bus":32,"bateau":47} · 297 Ko · 0 s
+01-02T08:37:57 ✅ Dordrecht : {"metro":5,"tram":20,"train":10,"bus":18,"bateau":62} · 368 Ko · 0 s
+01-02T08:38:07 ⬇️ groningen 57 Mo, 10 s
+01-02T08:38:46 ⬇️ drenthe 64 Mo, 9 s
+01-02T08:39:49 ⬇️ friesland 90 Mo, 33 s
+01-02T08:41:21 ⬇️ niedersachsen 514 Mo, 62 s
+01-02T08:41:55 ✅ Groningen : {"train":8,"bus":52,"bateau":6} · 475 Ko · 0 s
+01-02T08:41:58 ✅ Hannover : {"tram":15,"train":20,"bus":18,"bateau":7} · 271 Ko · 0 s

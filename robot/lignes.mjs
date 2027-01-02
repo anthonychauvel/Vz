@@ -24,16 +24,16 @@ const uneVille = async ({ n, lo, la, f, a }) => {
     ecris(f + '.json', { ville: n, source: '© OpenStreetMap, licence ODbL', L }); const x = { f, v: n, p: [lo, la], d: jour, n: L.length, ...(B.incomplet ? { i: 1 } : {}) }; a ? I.villes.splice(I.villes.indexOf(a), 1, x) : I.villes.push(x); ecris('index.json', I); faits++;
     const c = L.reduce((o, l) => (o[l.t] = (o[l.t] || 0) + 1, o), {}); dit(`✅ ${n} : ${JSON.stringify(c)}${B.incomplet ? ' (incomplet)' : ''} · ${Math.round(fs.statSync(D + f + '.json').size / 1024)} Ko · ${Math.round((Date.now() - t) / 1000)} s`); if (faits % 10 === 0) git(`Lignes : ${faits} villes`);
   } catch (e) { rates++; dit(`❌ ${n} : ${e.message}`); } };
-// Geofabrik injoignable : on attend 10 minutes sans insister (et on avance les excursions pendant ce temps), puis on reprend au même endroit
+// Geofabrik injoignable (panne, ou trop de téléchargements à leur goût) : on attend une heure sans insister (et on avance les excursions pendant ce temps), puis on reprend au même endroit
 const message = e => (String(e.stderr || '').trim().split('\n').pop() || e.message).slice(0, 160), reseau = e => /curl: \((6|7|28|35|52|56)\)|error: (403|429|5\d\d)/.test(String(e.stderr || ''));
-const patiente = async e => { dit('⏸️ Geofabrik ne répond pas :', message(e)); git('Journal du robot'); const t = Date.now() + 600000 * (+process.env.RYTHME || 1); local = null; if (AF.length) await une(AF.shift());
+const patiente = async e => { dit('⏸️ Geofabrik ne répond pas :', message(e)); git('Journal du robot'); const t = Date.now() + 3600000 * (+process.env.RYTHME || 1); local = null; if (AF.length) await une(AF.shift());
   // en attendant, quelques villes par le service en ligne, une demande à la fois ; au premier raté on le laisse tranquille
-  while (AFV.length && Date.now() < Math.min(t, FIN)) { const v = AFV.shift(); essais = 3; await uneVille(v); essais = 6; v.a = I.villes.find(x => x.f === v.f); if (!v.a || v.a.i) { AFV.push(v); break; } await dodo(8000); }
+  let ko = 0, vus = 0; while (AFV.length && Date.now() < Math.min(t, FIN)) { const v = AFV.shift(); essais = 3; await uneVille(v); essais = 6; v.a = I.villes.find(x => x.f === v.f); if (!v.a || v.a.i) { AFV.push(v); if (++ko > 2) break; await dodo(300000); } else ko = 0; if (++vus % 5 === 0) git('Lignes des villes'); await dodo(8000); }
   await new Promise(z => setTimeout(z, Math.max(0, t - Date.now()))); };
 while (AFV.length && Date.now() < FIN) try { await regions(); break; } catch (e) { await patiente(e); }
 for (const v of AFV) v.R = await regionsDe([v.lo, v.la]).catch(() => []);
 dit(`${AFV.length} villes à faire, ${new Set(AFV.flatMap(v => v.R.map(r => r.id))).size} régions`); git('Journal du robot');
-while (AFV.length && Date.now() < FIN) { const v0 = AFV[0]; let ok = v0.R.length > 0; let pause = 0; for (const r of v0.R) if (!estPret(r)) try { if (Date.now() - envoi > 240000) git('Journal du robot'); dit('⬇️', r.id, prepare(r)); await dodo(5000); } catch (e) { if (reseau(e)) { await patiente(e); pause = 1; break; } ok = false; dit('❌', r.id, message(e)); } if (pause) continue; if (!ok) { rates++; AFV.shift(); continue; }
+while (AFV.length && Date.now() < FIN) { const v0 = AFV[0]; let ok = v0.R.length > 0; let pause = 0; for (const r of v0.R) if (!estPret(r)) try { if (Date.now() - envoi > 240000) git('Journal du robot'); dit('⬇️', r.id, prepare(r)); await dodo(30000); } catch (e) { if (reseau(e)) { await patiente(e); pause = 1; break; } ok = false; dit('❌', r.id, message(e)); } if (pause) continue; if (!ok) { rates++; AFV.shift(); continue; }
   for (const v of AFV.filter(v => v.R.length && v.R.every(estPret))) { AFV.splice(AFV.indexOf(v), 1); try { local = await ouvre([v.lo, v.la], v.R); await uneVille(v); } catch (e) { rates++; dit('❌', v.n, String(e.stderr || e.message).slice(0, 160)); } local = null; if (Date.now() > FIN) break; }
   for (const r of v0.R) if (!AFV.some(v => v.R.some(x => x.id === r.id))) libere(r); if (Date.now() - envoi > 240000) git('Journal du robot'); }
 git('Lignes des villes');

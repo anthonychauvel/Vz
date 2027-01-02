@@ -25,8 +25,8 @@ const uneVille = async ({ n, lo, la, f, a }) => {
     const c = L.reduce((o, l) => (o[l.t] = (o[l.t] || 0) + 1, o), {}); dit(`✅ ${n} : ${JSON.stringify(c)}${B.incomplet ? ' (incomplet)' : ''} · ${Math.round(fs.statSync(D + f + '.json').size / 1024)} Ko · ${Math.round((Date.now() - t) / 1000)} s`); if (faits % 10 === 0) git(`Lignes : ${faits} villes`);
   } catch (e) { rates++; dit(`❌ ${n} : ${e.message}`); } };
 for (const v of AFV) try { v.R = await regionsDe([v.lo, v.la]); } catch (e) { dit('❌ régions', v.n, e.message); v.R = []; }
-dit(`${AFV.length} villes à faire, ${new Set(AFV.flatMap(v => v.R.map(r => r.id))).size} régions`);
-while (AFV.length && Date.now() < FIN) { const v0 = AFV[0]; let ok = v0.R.length > 0; for (const r of v0.R) if (!estPret(r)) try { dit('⬇️', r.id, prepare(r)); } catch (e) { ok = false; dit('❌', r.id, String(e.stderr || e.message).slice(0, 160)); } if (!ok) { rates++; AFV.shift(); continue; }
+dit(`${AFV.length} villes à faire, ${new Set(AFV.flatMap(v => v.R.map(r => r.id))).size} régions`); git('Journal du robot');
+while (AFV.length && Date.now() < FIN) { const v0 = AFV[0]; let ok = v0.R.length > 0; for (const r of v0.R) if (!estPret(r)) try { if (Date.now() - envoi > 240000) git('Journal du robot'); dit('⬇️', r.id, prepare(r)); } catch (e) { ok = false; dit('❌', r.id, String(e.stderr || e.message).slice(0, 160)); } if (!ok) { rates++; AFV.shift(); continue; }
   for (const v of AFV.filter(v => v.R.length && v.R.every(estPret))) { AFV.splice(AFV.indexOf(v), 1); try { local = await ouvre([v.lo, v.la], v.R); await uneVille(v); } catch (e) { rates++; dit('❌', v.n, String(e.stderr || e.message).slice(0, 160)); } local = null; if (Date.now() > FIN) break; }
   for (const r of v0.R) if (!AFV.some(v => v.R.some(x => x.id === r.id))) libere(r); if (Date.now() - envoi > 240000) git('Journal du robot'); }
 git('Lignes des villes');

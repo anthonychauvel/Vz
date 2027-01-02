@@ -1,13 +1,3 @@
-01-02T10:42:35 ✅ Inverness : {"train":8,"bus":11,"bateau":2} · 170 Ko · 0 s
-01-02T10:42:36 ✅ Fort William : {"train":2,"bus":7,"bateau":3} · 105 Ko · 0 s
-01-02T10:42:37 ✅ Oban : {"train":1,"bus":1,"bateau":13} · 35 Ko · 0 s
-01-02T10:42:38 ✅ Portree : {"bus":11,"bateau":6} · 83 Ko · 0 s
-01-02T10:42:40 ✅ Aberdeen : {"train":5,"bus":76,"bateau":1} · 816 Ko · 0 s
-01-02T10:42:42 ✅ Stirling : {"metro":1,"train":4,"bus":8,"bateau":1} · 222 Ko · 0 s
-01-02T10:42:43 ✅ Saint Andrews : {"train":5,"bus":4,"bateau":2} · 54 Ko · 0 s
-01-02T10:42:47 ✅ Dundee : {"train":4,"bus":26,"bateau":1} · 275 Ko · 0 s
-01-02T11:04:25 ⬇️ england 1734 Mo, 1298 s
-01-02T11:05:01 ✅ Llandudno : {"tram":1,"train":4,"bus":4} · 91 Ko · 0 s
 01-02T11:05:31 ⬇️ leicestershire 21 Mo, 28 s
 01-02T11:06:04 ✅ Northampton : {"train":6,"bus":7} · 114 Ko · 0 s
 01-02T11:06:06 ✅ Coventry : {"tram":2,"train":14,"bus":12,"bateau":1} · 222 Ko · 0 s
@@ -398,3 +388,13 @@
 01-02T18:52:18 ⬇️ uzbekistan 127 Mo, 13 s
 01-02T18:52:48 ✅ Samarkand : {"tram":2} · 4 Ko · 0 s
 01-02T18:52:49 ✅ Bukhara : {} · 0 Ko · 0 s
+01-02T18:53:13 ⬇️ kazakhstan 231 Mo, 23 s
+01-02T18:53:45 ✅ Tashkent : {"metro":4,"bus":15} · 91 Ko · 0 s
+01-02T18:53:59 ⬇️ us/hawaii 28 Mo, 14 s
+01-02T18:54:31 ✅ Honolulu : {"metro":2,"bus":66,"bateau":1} · 663 Ko · 0 s
+01-02T18:54:32 ✅ Lahaina : {"bus":2,"bateau":1} · 8 Ko · 0 s
+01-02T18:54:32 ❌ Kailua-Kona : aucune ligne
+01-02T18:54:32 ❌ Hilo : aucune ligne
+01-02T18:56:35 ⬇️ us/florida 666 Mo, 123 s
+01-02T18:57:06 ✅ Key West : {"bus":3,"bateau":4} · 15 Ko · 0 s
+01-02T18:57:09 ✅ Orlando : {"metro":5,"tram":1,"train":3,"bus":41,"bateau":17} · 284 Ko · 0 s

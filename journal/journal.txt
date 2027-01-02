@@ -1,16 +1,3 @@
-01-02T10:18:03 ✅ Brighton : {"train":19,"bus":59,"bateau":1} · 710 Ko · 0 s
-01-02T10:18:06 ✅ Canterbury : {"train":7,"bus":18,"bateau":5} · 159 Ko · 0 s
-01-02T10:18:28 ⬇️ west-midlands 60 Mo, 23 s
-01-02T10:19:14 ⬇️ worcestershire 21 Mo, 16 s
-01-02T10:19:46 ✅ Stratford-upon-Avon : {"tram":2,"train":10,"bus":1} · 108 Ko · 0 s
-01-02T10:20:08 ⬇️ hampshire 63 Mo, 20 s
-01-02T10:21:50 ⬇️ greater-london 132 Mo, 72 s
-01-02T10:22:25 ✅ Slough : {"metro":10,"tram":2,"train":45,"bus":33,"bateau":2} · 628 Ko · 1 s
-01-02T10:22:27 ✅ Reading : {"metro":1,"train":17,"bus":29,"bateau":1} · 267 Ko · 0 s
-01-02T10:22:32 ✅ Southend-on-Sea : {"train":13,"bus":30,"bateau":4} · 481 Ko · 0 s
-01-02T10:22:36 ✅ Luton : {"metro":3,"tram":1,"train":21,"bus":19} · 296 Ko · 0 s
-01-02T10:22:41 ✅ Bexley : {"metro":11,"tram":8,"train":82,"bus":26,"bateau":35,"cable":1} · 969 Ko · 1 s
-01-02T10:22:48 ✅ Sutton : {"metro":12,"tram":8,"train":89,"bus":21,"bateau":34,"cable":1} · 1009 Ko · 1 s
 01-02T10:22:51 ✅ Swindon : {"train":1,"bus":58} · 959 Ko · 1 s
 01-02T10:22:54 ✅ Crawley : {"tram":3,"train":45,"bus":28} · 660 Ko · 0 s
 01-02T10:22:58 ✅ Basildon : {"metro":3,"tram":3,"train":20,"bus":24,"bateau":7} · 355 Ko · 0 s
@@ -398,3 +385,16 @@
 01-02T18:17:01 ✅ Kota Kinabalu : {"bus":2,"bateau":3} · 13 Ko · 0 s
 01-02T18:17:01 ✅ Kuching : {"bateau":10} · 7 Ko · 0 s
 01-02T18:17:02 ✅ Langkawi : {"bateau":8} · 7 Ko · 0 s
+01-02T18:18:11 ⬇️ sumatra 284 Mo, 67 s
+01-02T18:18:43 ✅ Malacca : {"bus":3,"bateau":1} · 15 Ko · 0 s
+01-02T18:19:57 ⬇️ nusa-tenggara 178 Mo, 75 s
+01-02T18:20:29 ✅ Ubud : {"bus":3,"bateau":21} · 35 Ko · 0 s
+01-02T18:20:30 ✅ Denpasar : {"bus":8,"bateau":19} · 70 Ko · 0 s
+01-02T18:20:31 ✅ Kuta : {"bus":6,"bateau":16} · 53 Ko · 0 s
+01-02T18:27:18 ⬇️ java 901 Mo, 407 s
+01-02T18:27:50 ✅ Yogyakarta : {"train":36,"bus":19,"bateau":3} · 250 Ko · 0 s
+01-02T18:27:52 ✅ Bandung : {"train":13,"bus":73} · 495 Ko · 0 s
+01-02T18:27:55 ✅ Jakarta : {"metro":1,"tram":5,"train":58,"bus":31,"bateau":7} · 288 Ko · 0 s
+01-02T18:27:56 ✅ Surabaya : {"train":19,"bus":2,"bateau":17} · 107 Ko · 0 s
+01-02T18:27:59 ✅ Bekasi : {"metro":1,"tram":4,"train":61,"bus":3,"bateau":4} · 224 Ko · 0 s
+01-02T18:28:01 ✅ Tangerang : {"metro":1,"tram":5,"train":52,"bus":9,"bateau":13} · 130 Ko · 0 s

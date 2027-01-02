@@ -1,10 +1,3 @@
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
-01-02T02:20:27 ❌ régions Raleigh Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
-01-02T02:20:28 ❌ régions Ōita Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1069 ms: Could not connect to server
-01-02T02:20:29 ❌ régions Omaha Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1049 ms: Could not connect to server
 01-02T02:20:30 ❌ régions Yokosuka Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
 01-02T02:20:31 ❌ régions Minneapolis Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
@@ -398,3 +391,10 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T08:49:51 ✅ Ulm : {"tram":2,"train":17,"bus":43,"bateau":5} · 474 Ko · 0 s
 01-02T08:49:56 ✅ Pforzheim : {"tram":24,"train":29,"bus":46,"bateau":2,"cable":1} · 779 Ko · 1 s
 01-02T08:50:01 ✅ Reutlingen : {"tram":11,"train":23,"bus":42} · 507 Ko · 1 s
+01-02T08:50:34 ⬇️ brandenburg 299 Mo, 32 s
+01-02T08:51:23 ⬇️ berlin 101 Mo, 19 s
+01-02T08:51:58 ✅ Potsdam : {"metro":9,"tram":39,"train":26,"bus":38,"bateau":6} · 636 Ko · 1 s
+01-02T08:52:26 ⬇️ saarland 56 Mo, 28 s
+01-02T08:53:03 ⬇️ luxembourg 48 Mo, 7 s
+01-02T08:54:47 ⬇️ lorraine 173 Mo, 74 s
+01-02T08:55:21 ✅ Trèves : {"train":12,"bus":65,"bateau":2} · 733 Ko · 0 s

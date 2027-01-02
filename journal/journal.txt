@@ -1,11 +1,3 @@
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
-01-02T02:18:52 ❌ régions Phoenix Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
-01-02T02:18:53 ❌ régions Isfahan Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
-01-02T02:18:54 ❌ régions Harare Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
-01-02T02:18:55 ❌ régions Bekasi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
 01-02T02:18:56 ❌ régions Asunción Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
@@ -398,3 +390,11 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T07:02:41 ✅ Côme : {"metro":1,"tram":6,"train":34,"bus":51,"bateau":144,"cable":2} · 867 Ko · 0 s
 01-02T07:02:46 ✅ Bellagio : {"tram":4,"train":21,"bus":11,"bateau":136,"cable":2} · 431 Ko · 0 s
 01-02T07:02:52 ✅ Aoste : {"train":1,"bus":15} · 146 Ko · 0 s
+01-02T07:03:00 ✅ Sion : {"train":17,"bus":36,"cable":5} · 412 Ko · 0 s
+01-02T07:03:05 ✅ Saint-Moritz : {"tram":2,"train":10,"bus":13,"bateau":2,"cable":7} · 324 Ko · 0 s
+01-02T07:04:01 ⬇️ languedoc-roussillon 273 Mo, 56 s
+01-02T07:06:29 ⬇️ midi-pyrenees 367 Mo, 118 s
+01-02T07:07:02 ✅ Carcassonne : {"train":33,"bus":26} · 318 Ko · 0 s
+01-02T07:07:04 ✅ Sète : {"tram":6,"train":42,"bus":27,"bateau":4} · 316 Ko · 0 s
+01-02T07:07:05 ✅ Béziers : {"train":56,"bus":40,"bateau":1} · 422 Ko · 0 s
+01-02T07:07:07 ✅ Albi : {"train":4,"bus":37} · 235 Ko · 0 s

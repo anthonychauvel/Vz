@@ -1,15 +1,3 @@
-01-02T09:05:16 ✅ Hallstatt : {"train":3,"bus":10,"bateau":22,"cable":1} · 127 Ko · 0 s
-01-02T09:05:58 ⬇️ freiburg-regbez 162 Mo, 42 s
-01-02T09:06:33 ✅ Konstanz : {"tram":1,"train":33,"bus":44,"bateau":88} · 582 Ko · 0 s
-01-02T09:06:42 ✅ Friedrichshafen : {"tram":1,"train":32,"bus":36,"bateau":73} · 588 Ko · 0 s
-01-02T09:06:50 ✅ Baden-Baden : {"tram":24,"train":23,"bus":37,"bateau":3,"cable":1} · 514 Ko · 0 s
-01-02T09:06:58 ✅ Saint-Gall : {"tram":2,"train":34,"bus":43,"bateau":69,"cable":6} · 630 Ko · 0 s
-01-02T09:07:05 ✅ Winterthour : {"metro":1,"tram":18,"train":38,"bus":46,"bateau":86,"cable":2} · 666 Ko · 1 s
-01-02T09:07:10 ✅ Schaffhouse : {"metro":1,"tram":3,"train":34,"bus":33,"bateau":35} · 449 Ko · 0 s
-01-02T09:07:45 ⬇️ schleswig-holstein 160 Mo, 35 s
-01-02T09:08:49 ⬇️ mecklenburg-vorpommern 129 Mo, 35 s
-01-02T09:09:22 ✅ Lübeck : {"metro":1,"train":10,"bus":37,"bateau":16} · 418 Ko · 0 s
-01-02T09:09:25 ✅ Rostock : {"tram":6,"train":7,"bus":24,"bateau":13} · 254 Ko · 0 s
 01-02T09:09:27 ✅ Stralsund : {"train":9,"bus":10,"bateau":27} · 171 Ko · 0 s
 01-02T09:09:28 ✅ Schwerin : {"tram":4,"train":5,"bus":22,"bateau":5} · 164 Ko · 0 s
 01-02T09:09:30 ✅ Kiel : {"train":12,"bus":56,"bateau":17} · 583 Ko · 0 s
@@ -398,3 +386,15 @@
 01-02T16:49:13 ✅ Bodrum : {"bus":2,"bateau":21} · 25 Ko · 0 s
 01-02T16:49:14 ✅ Fethiye : {"bus":15,"bateau":4} · 89 Ko · 0 s
 01-02T16:49:16 ✅ Marmaris : {"bateau":3} · 3 Ko · 0 s
+01-02T16:49:20 ✅ Kuşadası : {"train":3,"bateau":9} · 12 Ko · 0 s
+01-02T16:49:22 ✅ Selçuk : {"train":5,"bateau":3} · 18 Ko · 0 s
+01-02T16:49:23 ✅ Pamukkale : {} · 0 Ko · 0 s
+01-02T16:49:23 ❌ Alanya : aucune ligne
+01-02T16:49:25 ✅ Kaş : {"bateau":5} · 6 Ko · 0 s
+01-02T16:49:26 ✅ Trabzon : {"bus":4} · 14 Ko · 0 s
+01-02T16:49:26 ✅ Çanakkale : {"bateau":4} · 2 Ko · 0 s
+01-02T16:49:42 ⬇️ cyprus 38 Mo, 16 s
+01-02T16:50:14 ✅ Nicosia : {"bus":22,"bateau":2} · 155 Ko · 0 s
+01-02T16:50:16 ✅ Larnaca : {"bus":28,"bateau":1} · 240 Ko · 0 s
+01-02T16:50:17 ✅ Limassol : {"bus":36,"bateau":1} · 181 Ko · 0 s
+01-02T16:50:19 ✅ Paphos : {"bus":22} · 114 Ko · 0 s

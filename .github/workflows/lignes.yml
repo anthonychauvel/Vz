@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # un passage qui attendait son tour doit partir de l’état actuel, pas de celui d’il y a 5 h
       - uses: actions/setup-node@v4
         with:
           node-version: 22

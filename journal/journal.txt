@@ -1,7 +1,3 @@
-01-02T07:11:02 ✅ Cassis : {"metro":2,"tram":3,"train":18,"bus":31,"bateau":19} · 371 Ko · 0 s
-01-02T07:11:06 ✅ Nîmes : {"train":33,"bus":56} · 497 Ko · 0 s
-01-02T07:11:08 ✅ Aubagne : {"metro":2,"tram":3,"train":19,"bus":43,"bateau":23,"cable":1} · 579 Ko · 0 s
-01-02T07:11:13 ✅ Briançon : {"train":8,"bus":37} · 289 Ko · 0 s
 01-02T07:11:15 ✅ Toulon : {"tram":1,"train":7,"bus":38,"bateau":20,"cable":1} · 473 Ko · 0 s
 01-02T07:11:17 ⬇️ monaco 1 Mo, 2 s
 01-02T07:16:36 ⬇️ alps 2351 Mo, 288 s
@@ -398,3 +394,7 @@
 01-02T10:27:08 ✅ St Ives : {"train":4,"bus":7,"bateau":8} · 112 Ko · 0 s
 01-02T10:27:10 ✅ Plymouth : {"train":7,"bus":5,"bateau":14} · 73 Ko · 0 s
 01-02T10:27:56 ⬇️ lancashire 43 Mo, 47 s
+01-02T10:28:57 ⬇️ merseyside 26 Mo, 28 s
+01-02T10:29:58 ⬇️ cumbria 46 Mo, 31 s
+01-02T10:31:33 ⬇️ greater-manchester 53 Mo, 65 s
+01-02T10:32:06 ✅ Blackpool : {"tram":1,"train":10,"bus":19,"bateau":4} · 179 Ko · 0 s

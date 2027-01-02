@@ -1,13 +1,3 @@
-01-02T04:40:04 ❌ Hiroshima → miyajima http 504
-01-02T04:40:05    … overpass.private.coffee 1 s http 504
-01-02T04:40:12    … overpass-api.de 0 s fetch failed
-01-02T04:40:27    … overpass.kumi.systems 0 s http 504
-01-02T04:40:34    … overpass.private.coffee 1 s http 504
-01-02T04:40:46    … overpass.kumi.systems 1 s http 504
-01-02T04:40:47    … overpass-api.de 0 s fetch failed
-01-02T04:41:17 ✅ Bristol : {"bus":66,"bateau":8} (incomplet) · 624 Ko · 72 s
-01-02T04:46:27    … overpass.private.coffee 2 s http 504
-01-02T04:46:34    … overpass.private.coffee 1 s http 504
 01-02T04:46:47    … overpass.kumi.systems 1 s http 504
 01-02T04:46:47    … overpass-api.de 0 s fetch failed
 01-02T04:47:07    … overpass.private.coffee 0 s http 504
@@ -398,3 +388,13 @@
 01-02T09:11:05 ⬇️ thueringen 161 Mo, 95 s
 01-02T09:12:36 ⬇️ sachsen-anhalt 179 Mo, 59 s
 01-02T09:13:10 ✅ Weimar : {"tram":6,"train":24,"bus":29} · 459 Ko · 0 s
+01-02T09:13:14 ✅ Jena : {"tram":5,"train":18,"bus":38} · 561 Ko · 0 s
+01-02T09:13:16 ✅ Gotha : {"tram":6,"train":21,"bus":8} · 218 Ko · 0 s
+01-02T09:13:22 ✅ Göttingen : {"tram":9,"train":14,"bus":56} · 658 Ko · 0 s
+01-02T09:13:26 ✅ Brandenburg an der Havel : {"tram":2,"train":8,"bus":24,"bateau":4} · 224 Ko · 0 s
+01-02T09:13:31 ✅ Wernigerode : {"tram":3,"train":13,"bus":19} · 292 Ko · 0 s
+01-02T09:13:35 ✅ Braunschweig : {"tram":6,"train":13,"bus":26} · 307 Ko · 0 s
+01-02T09:13:40 ✅ Wolfsburg : {"tram":6,"train":14,"bus":27} · 324 Ko · 0 s
+01-02T09:15:17 ⬇️ sachsen 272 Mo, 98 s
+01-02T09:15:52 ✅ Gera : {"tram":4,"train":18,"bus":35} · 680 Ko · 0 s
+01-02T09:17:06 ⬇️ dolnoslaskie 184 Mo, 74 s

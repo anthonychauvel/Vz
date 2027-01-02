@@ -1,14 +1,3 @@
-01-02T02:18:45 ❌ régions Curitiba Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1027 ms: Could not connect to server
-01-02T02:18:46 ❌ régions Bandung Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
-01-02T02:18:48 ❌ régions Manaus Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
-01-02T02:18:49 ❌ régions Kaduna Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1050 ms: Could not connect to server
-01-02T02:18:50 ❌ régions Phnom Penh Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1261 ms: Could not connect to server
-01-02T02:18:51 ❌ régions Philadelphia Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
 01-02T02:18:52 ❌ régions Phoenix Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
@@ -398,3 +387,14 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T06:50:20 899 villes à faire, 392 régions
 01-02T06:52:39 ⬇️ rhone-alpes 537 Mo, 137 s
 01-02T06:59:22 ⬇️ nord-ovest 599 Mo, 374 s
+01-02T07:01:29 ⬇️ switzerland 555 Mo, 95 s
+01-02T07:02:05 ✅ Chamonix-Mont-Blanc : {"train":14,"bus":25} · 291 Ko · 0 s
+01-02T07:02:09 ✅ Zermatt : {"tram":2,"train":4,"bus":2} · 30 Ko · 0 s
+01-02T07:02:14 ✅ Grindelwald : {"tram":5,"train":21,"bus":10,"bateau":45,"cable":18} · 229 Ko · 0 s
+01-02T07:02:20 ✅ Lugano : {"tram":5,"train":23,"bus":54,"bateau":175,"cable":4} · 795 Ko · 0 s
+01-02T07:02:25 ✅ Locarno : {"tram":4,"train":12,"bus":20,"bateau":114,"cable":6} · 394 Ko · 0 s
+01-02T07:02:30 ✅ Bellinzona : {"tram":5,"train":13,"bus":19,"bateau":127,"cable":5} · 393 Ko · 0 s
+01-02T07:02:35 ✅ Andermatt : {"tram":2,"train":11,"bus":9,"bateau":9,"cable":18} · 167 Ko · 0 s
+01-02T07:02:41 ✅ Côme : {"metro":1,"tram":6,"train":34,"bus":51,"bateau":144,"cable":2} · 867 Ko · 0 s
+01-02T07:02:46 ✅ Bellagio : {"tram":4,"train":21,"bus":11,"bateau":136,"cable":2} · 431 Ko · 0 s
+01-02T07:02:52 ✅ Aoste : {"train":1,"bus":15} · 146 Ko · 0 s

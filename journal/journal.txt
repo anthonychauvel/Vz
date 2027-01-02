@@ -1,18 +1,3 @@
-01-02T09:20:09 ⬇️ ustecky 113 Mo, 31 s
-01-02T09:20:43 ✅ Görlitz : {"tram":2,"train":14,"bus":16,"bateau":2} · 205 Ko · 0 s
-01-02T09:20:47 ✅ Cottbus : {"tram":4,"train":14,"bus":36,"bateau":5} · 372 Ko · 0 s
-01-02T09:24:23 ⬇️ detmold-regbez 138 Mo, 214 s
-01-02T09:24:59 ✅ Kassel : {"tram":11,"train":13,"bus":25} · 447 Ko · 0 s
-01-02T09:25:10 ⬇️ karlovarsky 31 Mo, 10 s
-01-02T09:25:45 ✅ Zwickau : {"tram":10,"train":14,"bus":36,"bateau":1} · 551 Ko · 0 s
-01-02T09:25:49 ✅ Plauen : {"tram":5,"train":17,"bus":27,"bateau":3} · 501 Ko · 0 s
-01-02T09:25:52 ⬇️ liechtenstein 4 Mo, 3 s
-01-02T09:26:29 ✅ Coire : {"tram":1,"train":19,"bus":19,"bateau":19} · 341 Ko · 0 s
-01-02T09:26:36 ✅ Davos : {"tram":1,"train":17,"bus":14} · 237 Ko · 0 s
-01-02T09:27:54 ⬇️ jihocesky 98 Mo, 77 s
-01-02T09:28:29 ✅ Linz : {"tram":6,"train":18,"bus":78,"bateau":7} · 921 Ko · 1 s
-01-02T09:28:34 ✅ Český Krumlov : {"train":7,"bus":13,"bateau":11} · 146 Ko · 0 s
-01-02T09:28:38 ✅ České Budějovice : {"train":9,"bus":30,"bateau":9} · 179 Ko · 0 s
 01-02T09:30:33 ⬇️ slovenia 316 Mo, 115 s
 01-02T09:31:08 ✅ Klagenfurt am Wörthersee : {"tram":1,"train":8,"bus":37,"bateau":18} · 528 Ko · 0 s
 01-02T09:31:13 ✅ Bled : {"tram":1,"train":8,"bus":47,"bateau":11} · 239 Ko · 0 s
@@ -398,3 +383,18 @@
 01-02T16:56:50 ⬇️ gcc-states 259 Mo, 99 s
 01-02T16:58:33 ⬇️ egypt 180 Mo, 73 s
 01-02T16:59:05 ✅ Aqaba : {"bus":16,"bateau":1} · 96 Ko · 0 s
+01-02T16:59:07 ✅ Mascate : {"bus":1} · 6 Ko · 0 s
+01-02T16:59:07 ✅ Assouan : {"bateau":13} · 8 Ko · 0 s
+01-02T16:59:08 ✅ Hurghada : {"bateau":6} · 4 Ko · 0 s
+01-02T16:59:08 ✅ Sharm el-Sheikh : {"bus":2,"bateau":1} · 5 Ko · 0 s
+01-02T16:59:08 ❌ Dahab : aucune ligne
+01-02T17:00:47 ⬇️ morocco 246 Mo, 99 s
+01-02T17:01:18 ✅ Fès : {"train":1} · 3 Ko · 0 s
+01-02T17:01:18 ✅ Essaouira : {} · 0 Ko · 0 s
+01-02T17:01:19 ✅ Agadir : {"bus":19} · 116 Ko · 0 s
+01-02T17:01:20 ✅ Meknès : {"bus":17} · 89 Ko · 0 s
+01-02T17:01:21 ❌ Chefchaouen : aucune ligne
+01-02T17:01:21 ❌ Ouarzazate : aucune ligne
+01-02T17:02:51 ⬇️ andalucia 201 Mo, 90 s
+01-02T17:03:23 ✅ Tanger : {"train":1,"bus":47,"bateau":4} · 337 Ko · 0 s
+01-02T17:03:26 ✅ Algeciras : {"bus":25,"bateau":5} · 172 Ko · 0 s

@@ -1,13 +1,3 @@
-01-02T09:30:33 ⬇️ slovenia 316 Mo, 115 s
-01-02T09:31:08 ✅ Klagenfurt am Wörthersee : {"tram":1,"train":8,"bus":37,"bateau":18} · 528 Ko · 0 s
-01-02T09:31:13 ✅ Bled : {"tram":1,"train":8,"bus":47,"bateau":11} · 239 Ko · 0 s
-01-02T09:34:04 ⬇️ nord-est 629 Mo, 169 s
-01-02T09:34:40 ✅ Villach : {"train":6,"bus":35,"bateau":22} · 463 Ko · 0 s
-01-02T09:34:44 ✅ Lucques : {"tram":1,"train":6,"bus":6,"bateau":1} · 50 Ko · 0 s
-01-02T09:34:46 ✅ Vicence : {"tram":1,"train":9,"bus":7} · 74 Ko · 0 s
-01-02T09:34:50 ✅ Mantoue : {"train":10,"bus":5,"bateau":6} · 63 Ko · 0 s
-01-02T09:34:54 ✅ Sirmione : {"metro":1,"train":6,"bus":12,"bateau":60} · 328 Ko · 0 s
-01-02T09:34:59 ✅ Trente : {"train":4,"bus":65,"bateau":13} · 818 Ko · 0 s
 01-02T09:35:01 ✅ Bolzano : {"tram":1,"train":5,"bus":49,"cable":3} · 543 Ko · 0 s
 01-02T09:35:06 ✅ Merano : {"tram":1,"train":4,"bus":42,"cable":2} · 424 Ko · 0 s
 01-02T09:35:12 ✅ Cortina d'Ampezzo : {"train":4,"bus":17} · 249 Ko · 0 s
@@ -398,3 +388,13 @@
 01-02T17:02:51 ⬇️ andalucia 201 Mo, 90 s
 01-02T17:03:23 ✅ Tanger : {"train":1,"bus":47,"bateau":4} · 337 Ko · 0 s
 01-02T17:03:26 ✅ Algeciras : {"bus":25,"bateau":5} · 172 Ko · 0 s
+01-02T17:04:06 ⬇️ tunisia 85 Mo, 38 s
+01-02T17:04:36 ✅ Sousse : {} · 0 Ko · 0 s
+01-02T17:04:36 ✅ Hammamet : {} · 0 Ko · 0 s
+01-02T17:04:37 ✅ Sfax : {"bateau":2} · 2 Ko · 0 s
+01-02T17:04:37 ✅ Djerba : {"bateau":4} · 2 Ko · 0 s
+01-02T17:05:15 ⬇️ senegal-and-gambia 106 Mo, 38 s
+01-02T17:05:46 ✅ Dakar : {"train":1,"bus":9,"bateau":2} · 38 Ko · 0 s
+01-02T17:07:51 ⬇️ kenya 354 Mo, 125 s
+01-02T17:08:23 ✅ Nairobi : {"train":6,"bus":7} · 50 Ko · 0 s
+01-02T17:08:23 ✅ Mombasa : {"train":2,"bateau":1} · 5 Ko · 0 s

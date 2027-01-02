@@ -1,7 +1,3 @@
-01-01T21:56:04 ✅ Zurich : {"metro":1,"tram":19,"train":42,"bus":57,"bateau":110,"cable":2} · 798 Ko · 1 s
-01-01T21:56:07 ✅ Lucerne : {"tram":7,"train":32,"bus":33,"bateau":136,"cable":18} · 505 Ko · 1 s
-01-01T21:57:02 ⬇️ rhone-alpes 537 Mo, 55 s
-01-01T21:57:17 ⬇️ franche-comte 126 Mo, 15 s
 01-01T21:57:23 ✅ Genève : {"tram":6,"train":21,"bus":44,"bateau":38} · 522 Ko · 1 s
 01-01T21:57:28 ✅ Lausanne : {"metro":1,"tram":7,"train":32,"bus":28,"bateau":46} · 419 Ko · 0 s
 01-01T21:57:31 ✅ Besançon : {"tram":2,"train":10,"bus":39} · 303 Ko · 0 s
@@ -398,3 +394,7 @@ then ways in
 01-02T01:09:07 ✅ Lima : {"metro":2,"bus":37,"bateau":11} · 210 Ko · 1 s
 01-02T01:11:48 ⬇️ new-south-wales 275 Mo, 159 s
 01-02T01:11:51 ✅ Sydney : {"metro":1,"tram":6,"train":18,"bus":115,"bateau":105} · 1117 Ko · 1 s
+01-02T01:14:56 ⬇️ victoria 248 Mo, 183 s
+01-02T01:15:00 ✅ Melbourne : {"tram":24,"train":47,"bus":41,"bateau":5} · 738 Ko · 1 s
+01-02T01:16:28 ⬇️ queensland 201 Mo, 88 s
+01-02T01:16:32 ✅ Brisbane : {"train":8,"bus":184,"bateau":42} · 1623 Ko · 1 s

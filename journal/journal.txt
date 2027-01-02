@@ -1,14 +1,3 @@
-01-02T02:42:35 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1242 ms: Could not connect to server
-01-02T02:42:44 ➖ Birmingham → stonehenge pas de train
-01-02T02:52:37 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1013 ms: Could not connect to server
-01-02T02:52:46 ✅ Berlin → potsdam RE1 (Berlin Ostkreuz → Potsdam Charlottenhof)
-01-02T03:02:40 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1185 ms: Could not connect to server
-01-02T03:02:49 ✅ Leipzig → potsdam FLX 35 (Leipzig Hauptbahnhof → Berlin Hauptbahnhof (tief)) + RB23 (Berlin Hauptbahnhof → Potsdam Charlottenhof)
-01-02T03:12:42 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
-01-02T03:12:49 ✅ Prague → kutna hora R9 (Praha-Vršovice → Kutná Hora hlavní nádraží) + S28 (Kutná Hora hlavní nádraží → Kutná Hora-Vrchlice)
-01-02T03:22:45 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1192 ms: Could not connect to server
-01-02T03:22:56 ✅ Ljubljana → grottes de postojna IC (Ljubljana → Postonja)
-01-02T03:32:48 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1209 ms: Could not connect to server
 01-02T03:32:58 ➖ Zagreb → grottes de postojna pas de train
 01-02T03:42:50 ⏸️ Geofabrik ne répond pas : curl: (7) Failed to connect to download.geofabrik.de port 443 after 1040 ms: Could not connect to server
 01-02T03:42:59 ➖ Athènes → cap sounion pas de train
@@ -398,3 +387,14 @@
 01-02T09:01:51 ✅ Ingolstadt : {"train":7,"bus":74,"bateau":8} · 1593 Ko · 1 s
 01-02T09:03:58 ⬇️ austria 819 Mo, 127 s
 01-02T09:04:34 ✅ Füssen : {"train":9,"bus":17,"bateau":12} · 783 Ko · 0 s
+01-02T09:04:43 ✅ Garmisch-Partenkirchen : {"tram":7,"train":11,"bus":19,"bateau":23,"cable":2} · 489 Ko · 0 s
+01-02T09:04:49 ✅ Berchtesgaden : {"train":16,"bus":14,"bateau":10} · 181 Ko · 0 s
+01-02T09:04:57 ✅ Lindau : {"tram":1,"train":30,"bus":47,"bateau":37,"cable":3} · 553 Ko · 0 s
+01-02T09:05:03 ✅ Zell am See : {"train":5,"bus":13,"bateau":9} · 195 Ko · 0 s
+01-02T09:05:08 ✅ Kitzbühel : {"train":8,"bus":9,"cable":1} · 184 Ko · 0 s
+01-02T09:05:11 ✅ Gmunden : {"tram":1,"train":13,"bus":24,"bateau":14,"cable":1} · 354 Ko · 0 s
+01-02T09:05:14 ✅ Melk : {"train":11,"bus":17,"bateau":3} · 439 Ko · 0 s
+01-02T09:05:16 ✅ Hallstatt : {"train":3,"bus":10,"bateau":22,"cable":1} · 127 Ko · 0 s
+01-02T09:05:58 ⬇️ freiburg-regbez 162 Mo, 42 s
+01-02T09:06:33 ✅ Konstanz : {"tram":1,"train":33,"bus":44,"bateau":88} · 582 Ko · 0 s
+01-02T09:06:42 ✅ Friedrichshafen : {"tram":1,"train":32,"bus":36,"bateau":73} · 588 Ko · 0 s

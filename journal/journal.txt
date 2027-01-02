@@ -1,9 +1,3 @@
-01-02T07:54:20 ✅ Trapani : {"train":1,"bus":7,"bateau":10} · 21 Ko · 0 s
-01-02T07:54:21 ✅ Cefalù : {"train":2,"bateau":1} · 25 Ko · 0 s
-01-02T07:54:21 ✅ Olbia : {"train":1,"bus":4,"bateau":6} · 27 Ko · 0 s
-01-02T07:54:22 ✅ Alghero : {"tram":2,"train":1,"bus":4,"bateau":2} · 22 Ko · 0 s
-01-02T07:54:23 ✅ Sassari : {"tram":2,"train":2,"bateau":8} · 23 Ko · 0 s
-01-02T07:56:46 ⬇️ belgium 703 Mo, 143 s
 01-02T08:14:06 ⬇️ united-kingdom 2311 Mo, 1010 s
 01-02T08:14:47 ✅ Dunkerque : {"tram":1,"train":9,"bus":26,"bateau":2} · 236 Ko · 0 s
 01-02T08:14:52 ✅ Valenciennes : {"metro":1,"tram":2,"train":18,"bus":32} · 438 Ko · 1 s
@@ -398,3 +392,9 @@
 01-02T15:55:15 ✅ Oświęcim : {"tram":18,"train":27,"bus":17} · 383 Ko · 1 s
 01-02T15:55:21 ✅ Katowice : {"tram":24,"train":28,"bus":98} · 1109 Ko · 1 s
 01-02T15:55:26 ✅ Dąbrowa Górnicza : {"tram":24,"train":21,"bus":36} · 592 Ko · 1 s
+01-02T15:55:35 ⬇️ karlovarsky 31 Mo, 7 s
+01-02T15:57:00 ⬇️ sachsen 272 Mo, 55 s
+01-02T15:57:53 ⬇️ ustecky 113 Mo, 23 s
+01-02T15:58:51 ⬇️ plzensky 72 Mo, 28 s
+01-02T15:59:33 ⬇️ oberpfalz 86 Mo, 11 s
+01-02T16:00:07 ✅ Karlovy Vary : {"train":10,"bus":8} · 131 Ko · 0 s

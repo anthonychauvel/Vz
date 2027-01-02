@@ -1,9 +1,3 @@
-01-02T09:38:39 ✅ Foggia : {"train":3,"bus":1} · 10 Ko · 0 s
-01-02T09:38:44 ⬇️ malta 9 Mo, 5 s
-01-02T09:39:16 ✅ Victoria : {"bus":17,"bateau":14} · 101 Ko · 0 s
-01-02T09:39:19 ⬇️ andorra 4 Mo, 3 s
-01-02T09:39:52 ✅ Andorre-la-Vieille : {"train":2,"bus":10} · 88 Ko · 0 s
-01-02T09:40:51 ⬇️ andalucia 201 Mo, 59 s
 01-02T09:41:23 ✅ Cadiz : {"tram":1,"train":2,"bus":39,"bateau":5} · 307 Ko · 0 s
 01-02T09:41:24 ✅ Ronda : {"bus":16,"bateau":1} · 200 Ko · 0 s
 01-02T09:41:26 ✅ Nerja : {"bus":7} · 37 Ko · 0 s
@@ -398,3 +392,9 @@
 01-02T17:27:25 ✅ Hamamatsu : {"tram":1,"train":4,"bus":4,"bateau":3} · 48 Ko · 0 s
 01-02T17:27:27 ✅ Niigata : {"train":5,"bateau":5} · 15 Ko · 0 s
 01-02T17:30:52 ⬇️ kanto 534 Mo, 205 s
+01-02T17:33:43 ⬇️ tohoku 315 Mo, 140 s
+01-02T17:34:17 ✅ Nikko : {"train":9,"bus":29,"bateau":1} · 195 Ko · 0 s
+01-02T17:34:22 ✅ Hakone : {"metro":1,"tram":1,"train":15,"bus":8,"bateau":7,"cable":1} · 225 Ko · 0 s
+01-02T17:34:27 ✅ Kamakura : {"metro":13,"tram":2,"train":30,"bus":66,"bateau":14} · 465 Ko · 0 s
+01-02T17:34:31 ✅ Nagano : {"train":8,"bus":7,"bateau":2} · 59 Ko · 0 s
+01-02T17:34:33 ✅ Sendai : {"metro":2,"train":13,"bus":9,"bateau":8} · 112 Ko · 0 s

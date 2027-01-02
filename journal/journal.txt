@@ -1,15 +1,3 @@
-01-02T10:35:19 ✅ Wigan : {"tram":11,"train":34,"bus":26,"bateau":3} · 443 Ko · 0 s
-01-02T10:35:22 ✅ Warrington : {"tram":10,"train":37,"bus":16,"bateau":3} · 375 Ko · 0 s
-01-02T10:35:25 ✅ Telford : {"tram":1,"train":14,"bus":5} · 123 Ko · 0 s
-01-02T10:35:42 ⬇️ tyne-and-wear 20 Mo, 17 s
-01-02T10:36:32 ⬇️ durham 24 Mo, 18 s
-01-02T10:37:21 ⬇️ northumberland 26 Mo, 20 s
-01-02T10:37:53 ✅ Newcastle upon Tyne : {"tram":2,"train":6,"bus":30,"bateau":1} · 365 Ko · 0 s
-01-02T10:37:56 ✅ Durham : {"tram":2,"train":9,"bus":10,"bateau":2} · 236 Ko · 0 s
-01-02T10:37:59 ✅ Sunderland : {"tram":2,"train":7,"bus":2,"bateau":1} · 111 Ko · 0 s
-01-02T10:38:01 ✅ Middlesbrough : {"train":7,"bus":17,"bateau":1} · 234 Ko · 0 s
-01-02T10:42:01 ⬇️ scotland 333 Mo, 240 s
-01-02T10:42:34 ✅ Keswick : {"train":5,"bus":4,"bateau":11} · 87 Ko · 0 s
 01-02T10:42:35 ✅ Inverness : {"train":8,"bus":11,"bateau":2} · 170 Ko · 0 s
 01-02T10:42:36 ✅ Fort William : {"train":2,"bus":7,"bateau":3} · 105 Ko · 0 s
 01-02T10:42:37 ✅ Oban : {"train":1,"bus":1,"bateau":13} · 35 Ko · 0 s
@@ -398,3 +386,15 @@
 01-02T18:50:57 ⬇️ pakistan 160 Mo, 77 s
 01-02T18:51:28 ❌ Amritsar : aucune ligne
 01-02T18:51:28 ✅ Karachi : {"train":4,"bateau":5} · 7 Ko · 0 s
+01-02T18:51:30 ✅ Lahore : {"metro":1,"bateau":1} · 5 Ko · 0 s
+01-02T18:51:30 ✅ Faisalabad : {} · 0 Ko · 0 s
+01-02T18:51:31 ✅ Rawalpindi : {"train":1} · 1 Ko · 0 s
+01-02T18:51:31 ✅ Multan : {} · 0 Ko · 0 s
+01-02T18:51:31 ✅ Hyderabad : {"train":3} · 8 Ko · 0 s
+01-02T18:51:31 ✅ Gujranwala : {} · 0 Ko · 0 s
+01-02T18:51:31 ✅ Peshawar : {"train":2} · 1 Ko · 0 s
+01-02T18:51:34 ⬇️ maldives 4 Mo, 3 s
+01-02T18:52:05 ✅ Malé : {"bus":5,"bateau":24} · 32 Ko · 0 s
+01-02T18:52:18 ⬇️ uzbekistan 127 Mo, 13 s
+01-02T18:52:48 ✅ Samarkand : {"tram":2} · 4 Ko · 0 s
+01-02T18:52:49 ✅ Bukhara : {} · 0 Ko · 0 s

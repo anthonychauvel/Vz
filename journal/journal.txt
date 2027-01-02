@@ -1,17 +1,3 @@
-01-02T05:51:01 ✅ Bochum : {"metro":19,"tram":36,"train":52,"bus":41,"bateau":21} · 923 Ko · 102 s
-01-02T05:51:17    … overpass.kumi.systems 0 s http 504
-01-02T05:51:29    … overpass.kumi.systems 0 s http 504
-01-02T05:51:36    … overpass.kumi.systems 1 s http 504
-01-02T05:51:50    … overpass-api.de 2 s fetch failed
-01-02T05:51:50 ✅ Las Palmas de Gran Canaria : {"bus":71} · 726 Ko · 41 s
-01-02T05:52:00    … overpass.private.coffee 1 s http 504
-01-02T05:52:06    … overpass.kumi.systems 1 s http 504
-01-02T05:52:19    … overpass-api.de 0 s fetch failed
-01-02T05:52:19    … overpass.private.coffee 1 s http 504
-01-02T05:52:26    … overpass.kumi.systems 1 s http 504
-01-02T05:52:38    … overpass-api.de 0 s fetch failed
-01-02T05:52:39    … overpass.private.coffee 1 s http 504
-01-02T05:52:51    … overpass.kumi.systems 0 s http 504
 01-02T05:52:58    … overpass.kumi.systems 1 s http 504
 01-02T05:53:10    … overpass-api.de 0 s fetch failed
 01-02T05:53:10 ✅ Tirana : {"bus":30} (incomplet) · 86 Ko · 71 s
@@ -398,3 +384,17 @@
 01-02T09:51:47 ⬇️ asturias 37 Mo, 36 s
 01-02T09:52:19 ✅ Oviedo : {"train":14,"bus":39} · 314 Ko · 0 s
 01-02T09:52:21 ✅ Gijón : {"train":14,"bus":24} · 243 Ko · 0 s
+01-02T09:52:28 ⬇️ la-rioja 15 Mo, 6 s
+01-02T09:53:00 ✅ Logroño : {"bus":22} · 216 Ko · 0 s
+01-02T09:53:02 ✅ Gasteiz / Vitoria : {"tram":2,"train":10,"bus":41} · 428 Ko · 0 s
+01-02T09:53:38 ⬇️ valencia 143 Mo, 36 s
+01-02T09:54:10 ✅ Benidorm : {"tram":6,"train":1,"bus":21,"bateau":2} · 233 Ko · 0 s
+01-02T09:54:27 ⬇️ islas-baleares 47 Mo, 17 s
+01-02T09:54:58 ✅ Ibiza : {"bus":13,"bateau":12} · 109 Ko · 0 s
+01-02T09:54:58 ✅ Ciutadella : {"bus":10,"bateau":2} · 53 Ko · 0 s
+01-02T09:54:59 ✅ Mahón : {"bus":18,"bateau":3} · 71 Ko · 0 s
+01-02T09:55:01 ✅ Sóller : {"tram":3,"train":4,"bus":9,"bateau":4} · 119 Ko · 0 s
+01-02T09:55:37 ⬇️ canary-islands 61 Mo, 36 s
+01-02T09:56:08 ✅ Santa Cruz de Tenerife : {"tram":4,"bus":64,"bateau":3} · 539 Ko · 0 s
+01-02T09:56:10 ✅ Puerto de la Cruz : {"tram":4,"bus":33,"bateau":1} · 450 Ko · 0 s
+01-02T09:56:11 ✅ Maspalomas : {"bus":20,"bateau":5} · 411 Ko · 0 s

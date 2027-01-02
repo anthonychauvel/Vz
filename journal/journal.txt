@@ -1,6 +1,3 @@
-01-02T10:24:55 ✅ Southampton : {"train":13,"bus":17,"bateau":22} · 211 Ko · 0 s
-01-02T10:24:57 ✅ Bournemouth : {"train":3,"bus":32,"bateau":9} · 520 Ko · 0 s
-01-02T10:25:34 ⬇️ devon 60 Mo, 38 s
 01-02T10:26:06 ✅ Torquay : {"train":4,"bus":2,"bateau":26} · 87 Ko · 0 s
 01-02T10:26:08 ✅ Exeter : {"train":4,"bus":22,"bateau":10} · 218 Ko · 0 s
 01-02T10:26:35 ⬇️ cornwall 36 Mo, 28 s
@@ -398,3 +395,6 @@
 01-02T18:33:51 ✅ Quezon City : {"metro":1,"tram":2,"train":3,"bus":37,"bateau":23} · 212 Ko · 0 s
 01-02T18:33:51 ❌ Budta : aucune ligne
 01-02T18:33:52 ✅ Davao : {"bateau":9} · 7 Ko · 0 s
+01-02T18:37:14 ⬇️ sri-lanka 145 Mo, 200 s
+01-02T18:37:46 ✅ Colombo : {"train":2,"bus":3} · 15 Ko · 0 s
+01-02T18:37:47 ✅ Kandy : {} · 0 Ko · 0 s

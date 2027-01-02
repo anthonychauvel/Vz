@@ -1,9 +1,3 @@
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
-01-02T02:19:08 ❌ régions Fukuoka Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1052 ms: Could not connect to server
-01-02T02:19:09 ❌ régions Antananarivo Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
-01-02T02:19:10 ❌ régions Hyderabad Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
 01-02T02:19:11 ❌ régions Valencia Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
@@ -398,3 +392,9 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T07:22:15 ✅ La Rochelle : {"train":5,"bus":40,"bateau":12} · 411 Ko · 0 s
 01-02T07:22:17 ✅ Angers : {"tram":3,"train":4,"bus":56,"bateau":1} · 572 Ko · 0 s
 01-02T07:22:18 ✅ Poitiers : {"train":7,"bus":23,"bateau":1} · 217 Ko · 0 s
+01-02T07:24:33 ⬇️ aquitaine 299 Mo, 133 s
+01-02T07:25:20 ⬇️ navarra 38 Mo, 17 s
+01-02T07:26:01 ⬇️ pais-vasco 70 Mo, 12 s
+01-02T07:26:34 ✅ Biarritz : {"train":7,"bus":56,"bateau":3} · 574 Ko · 0 s
+01-02T07:26:36 ✅ Pau : {"train":6,"bus":50} · 396 Ko · 0 s
+01-02T07:26:38 ✅ Arcachon : {"train":2,"bus":15,"bateau":8} · 366 Ko · 0 s

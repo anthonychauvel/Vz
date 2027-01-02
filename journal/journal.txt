@@ -1,13 +1,3 @@
-01-02T11:53:17 ✅ Tromsø : {"bus":16,"bateau":16} · 110 Ko · 0 s
-01-02T11:53:18 ✅ Bodø : {"train":1,"bus":5,"bateau":70} · 151 Ko · 0 s
-01-02T11:55:51 ⬇️ vestlandet 259 Mo, 151 s
-01-02T11:56:22 ✅ Ålesund : {"bus":2,"bateau":23} · 30 Ko · 0 s
-01-02T11:56:22 ✅ Voss : {"train":1,"bus":7,"bateau":3} · 61 Ko · 0 s
-01-02T12:09:12 ⬇️ finland 783 Mo, 769 s
-01-02T12:09:43 ✅ Rovaniemi : {"bus":4} · 26 Ko · 0 s
-01-02T12:10:37 ⬇️ iceland 65 Mo, 53 s
-01-02T12:11:08 ✅ Akureyri : {"bus":11,"bateau":1} · 61 Ko · 0 s
-01-02T12:11:08 ✅ Húsavík : {"bus":2,"bateau":1} · 8 Ko · 0 s
 01-02T12:11:09 ✅ Keflavík : {"bus":7} · 47 Ko · 0 s
 01-02T12:11:09 ✅ Vík : {"bus":1} · 5 Ko · 0 s
 01-02T12:13:39 ⬇️ estonia 126 Mo, 150 s
@@ -398,3 +388,13 @@
 01-02T19:40:58 ✅ Mesa : {"tram":5,"bus":2} · 25 Ko · 0 s
 01-02T19:42:03 ⬇️ socal 676 Mo, 65 s
 01-02T19:42:35 ✅ Santa Barbara : {"train":1,"bus":13,"bateau":2} · 78 Ko · 0 s
+01-02T19:42:40 ✅ Santa Monica : {"metro":3,"tram":5,"train":4,"bus":38,"bateau":4} · 415 Ko · 0 s
+01-02T19:42:42 ✅ Palm Springs : {"bus":1,"cable":1} · 4 Ko · 0 s
+01-02T19:43:49 ⬇️ norcal 661 Mo, 66 s
+01-02T19:44:20 ✅ Monterey : {} · 0 Ko · 0 s
+01-02T19:44:22 ✅ Santa Cruz : {"tram":1,"train":1,"bus":25,"bateau":2} · 240 Ko · 0 s
+01-02T19:44:24 ✅ Napa : {"train":3,"bateau":2} · 12 Ko · 0 s
+01-02T19:44:27 ✅ San Jose 2 : {"metro":2,"tram":3,"train":10,"bus":19} · 238 Ko · 0 s
+01-02T19:45:45 ⬇️ us/oregon 257 Mo, 78 s
+01-02T19:48:54 ⬇️ us/washington 368 Mo, 159 s
+01-02T19:49:28 ✅ Portland : {"tram":8,"train":2,"bus":34,"bateau":1,"cable":1} · 405 Ko · 0 s

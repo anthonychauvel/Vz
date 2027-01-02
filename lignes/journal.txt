@@ -1,12 +1,3 @@
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
-01-02T02:17:41 ❌ régions Chengdu Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
-01-02T02:17:42 ❌ régions Baghdad Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
-01-02T02:17:43 ❌ régions Nanjing Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1030 ms: Could not connect to server
-01-02T02:17:44 ❌ régions Tehran Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
 01-02T02:17:45 ❌ régions Nanchong Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
 01-02T02:17:46 ❌ régions Xi’an Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
@@ -398,3 +389,12 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T05:03:17    … overpass-api.de 0 s fetch failed
 01-02T05:03:23    … overpass.private.coffee 1 s http 504
 01-02T05:03:57 ✅ Poznań : {"train":9} (incomplet) · 32 Ko · 113 s
+01-02T05:09:08    … overpass.kumi.systems 1 s http 504
+01-02T05:10:01 ✅ Bremen : {"tram":11,"train":11,"bus":28,"bateau":10} · 389 Ko · 54 s
+01-02T05:10:44    … overpass.kumi.systems 0 s http 504
+01-02T05:10:50    … overpass.kumi.systems 1 s http 504
+01-02T05:11:03    … overpass-api.de 0 s fetch failed
+01-02T05:11:03    … overpass.private.coffee 1 s http 504
+01-02T05:11:10    … overpass.kumi.systems 1 s http 504
+01-02T05:11:22    … overpass-api.de 0 s fetch failed
+01-02T05:11:22 ✅ Hannover : {"tram":15,"train":20,"bateau":2} (incomplet) · 159 Ko · 73 s

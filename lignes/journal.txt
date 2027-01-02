@@ -1,12 +1,3 @@
-01-01T21:50:58 ⬇️ duesseldorf-regbez 218 Mo, 23 s
-01-01T21:51:05 ✅ Cologne : {"metro":7,"tram":26,"train":29,"bus":25,"bateau":8} · 393 Ko · 1 s
-01-01T21:51:10 ✅ Bonn : {"tram":20,"train":24,"bus":39,"bateau":9} · 527 Ko · 1 s
-01-01T21:52:16 ⬇️ sachsen 271 Mo, 66 s
-01-01T21:52:34 ⬇️ ustecky 113 Mo, 18 s
-01-01T21:52:39 ✅ Dresde : {"metro":1,"tram":14,"train":24,"bus":32,"bateau":14,"cable":1} · 667 Ko · 1 s
-01-01T21:53:00 ⬇️ thueringen 161 Mo, 20 s
-01-01T21:53:30 ⬇️ sachsen-anhalt 179 Mo, 30 s
-01-01T21:53:35 ✅ Leipzig : {"tram":23,"train":28,"bus":26,"bateau":14} · 507 Ko · 1 s
 01-01T21:53:40 ✅ Chemnitz : {"tram":10,"train":11,"bus":38,"bateau":4,"cable":1} · 597 Ko · 0 s
 01-01T21:53:47 ✅ Halle (Saale) : {"tram":23,"train":27,"bus":36,"bateau":3} · 541 Ko · 0 s
 01-01T21:53:49 ✅ Magdeburg : {"tram":12,"train":16,"bus":28,"bateau":2} · 296 Ko · 0 s
@@ -398,3 +389,12 @@ then ways in
 01-02T00:59:56 ✅ Rio de Janeiro : {"metro":3,"tram":7,"train":7,"bus":3,"bateau":28,"cable":1} · 116 Ko · 1 s
 01-02T01:00:00 ✅ São Paulo : {"metro":8,"tram":1,"train":8,"bus":141,"bateau":6} · 1176 Ko · 1 s
 01-02T01:00:02 ✅ Belo Horizonte : {"metro":2,"bus":1} · 13 Ko · 0 s
+01-02T01:00:08 ✅ Guarulhos : {"metro":8,"tram":1,"train":8,"bus":20,"bateau":3} · 243 Ko · 1 s
+01-02T01:00:11 ✅ Campinas : {"bus":143} · 1707 Ko · 0 s
+01-02T01:00:14 ✅ Nova Iguaçu : {"metro":3,"tram":7,"train":8,"bus":4,"bateau":22,"cable":1} · 116 Ko · 1 s
+01-02T01:03:37 ⬇️ argentina 441 Mo, 202 s
+01-02T01:04:06 ⬇️ uruguay 57 Mo, 30 s
+01-02T01:04:11 ✅ Buenos Aires : {"metro":6,"tram":2,"train":12,"bus":185,"bateau":8} · 1518 Ko · 1 s
+01-02T01:04:13 ✅ Córdoba : {"train":2,"bus":120} · 1277 Ko · 0 s
+01-02T01:04:14 ✅ Montevideo : {"train":4,"bus":2,"bateau":1} · 47 Ko · 0 s
+01-02T01:04:16 ✅ Rosario : {"tram":1,"train":1,"bus":67,"bateau":2} · 411 Ko · 0 s

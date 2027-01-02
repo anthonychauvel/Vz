@@ -1,13 +1,3 @@
-01-02T07:29:53 ✅ Saint-Nazaire : {"train":9,"bus":15,"bateau":2} · 180 Ko · 0 s
-01-02T07:30:31 ⬇️ haute-normandie 108 Mo, 38 s
-01-02T07:31:03 ✅ Honfleur : {"tram":4,"train":6,"bus":13,"bateau":2} · 348 Ko · 0 s
-01-02T07:31:05 ✅ Étretat : {"tram":4,"train":3,"bus":4,"bateau":1} · 52 Ko · 0 s
-01-02T07:31:07 ✅ Deauville : {"tram":6,"train":7,"bus":3,"bateau":3} · 413 Ko · 0 s
-01-02T07:31:11 ✅ Rouen : {"tram":1,"train":8,"bus":36,"bateau":9} · 384 Ko · 0 s
-01-02T07:31:13 ✅ Le Havre : {"tram":4,"train":6,"bus":24,"bateau":3} · 319 Ko · 0 s
-01-02T07:31:16 ✅ Caen : {"tram":3,"train":8,"bus":53,"bateau":2} · 1463 Ko · 0 s
-01-02T07:32:03 ⬇️ picardie 134 Mo, 47 s
-01-02T07:34:36 ⬇️ nord-pas-de-calais 244 Mo, 123 s
 01-02T07:35:08 ✅ Amiens : {"train":15,"bus":26} · 219 Ko · 0 s
 01-02T07:35:24 ⬇️ champagne-ardenne 106 Mo, 14 s
 01-02T07:35:56 ✅ Reims : {"tram":2,"train":14,"bus":16} · 112 Ko · 0 s
@@ -398,3 +388,13 @@
 01-02T10:42:47 ✅ Dundee : {"train":4,"bus":26,"bateau":1} · 275 Ko · 0 s
 01-02T11:04:25 ⬇️ england 1734 Mo, 1298 s
 01-02T11:05:01 ✅ Llandudno : {"tram":1,"train":4,"bus":4} · 91 Ko · 0 s
+01-02T11:05:31 ⬇️ leicestershire 21 Mo, 28 s
+01-02T11:06:04 ✅ Northampton : {"train":6,"bus":7} · 114 Ko · 0 s
+01-02T11:06:06 ✅ Coventry : {"tram":2,"train":14,"bus":12,"bateau":1} · 222 Ko · 0 s
+01-02T11:10:17 ⬇️ ireland-and-northern-ireland 422 Mo, 251 s
+01-02T11:10:49 ✅ Cork : {"train":6,"bus":19,"bateau":3} · 130 Ko · 0 s
+01-02T11:10:50 ✅ Kilkenny : {"bus":12} · 102 Ko · 0 s
+01-02T11:10:51 ✅ Dingle : {"bus":2,"bateau":3} · 20 Ko · 0 s
+01-02T11:10:52 ✅ Waterford : {"train":2,"bus":6,"bateau":1} · 58 Ko · 0 s
+01-02T11:10:53 ✅ Sligo : {"bus":6,"bateau":1} · 60 Ko · 0 s
+01-02T11:10:55 ✅ Londonderry : {"bus":5,"bateau":2} · 32 Ko · 0 s

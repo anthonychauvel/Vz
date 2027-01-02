@@ -1,400 +1,399 @@
-01-01T22:27:59 ✅ Madrid : {"metro":14,"tram":4,"train":17,"bus":215} · 1519 Ko · 1 s
-01-01T22:28:03 ✅ Móstoles : {"metro":14,"tram":4,"train":16,"bus":42} · 562 Ko · 1 s
-01-01T22:28:06 ✅ Alcalá de Henares : {"metro":11,"tram":1,"train":13,"bus":34} · 391 Ko · 0 s
-01-01T22:28:09 ✅ Albacete : {"bus":12} · 38 Ko · 0 s
-01-01T22:29:31 ⬇️ cataluna 276 Mo, 82 s
-01-01T22:29:36 ✅ Barcelone : {"metro":14,"tram":9,"train":27,"bus":156,"bateau":13,"cable":3} · 1278 Ko · 1 s
-01-01T22:29:41 ✅ Terrassa : {"metro":14,"tram":9,"train":29,"bus":44,"bateau":9,"cable":3} · 594 Ko · 1 s
-01-01T22:29:43 ✅ Tarragona : {"train":10,"bus":33,"bateau":4} · 240 Ko · 0 s
-01-01T22:29:47 ✅ Mataró : {"metro":14,"tram":9,"train":26,"bus":26,"bateau":14,"cable":2} · 372 Ko · 1 s
-01-01T22:30:09 ⬇️ andalucia 201 Mo, 22 s
-01-01T22:30:11 ✅ Séville : {"metro":1,"tram":1,"train":5,"bus":72,"bateau":1} · 365 Ko · 0 s
-01-01T22:30:13 ✅ Malaga : {"tram":2,"train":2,"bus":56,"bateau":2} · 324 Ko · 0 s
-01-01T22:30:16 ✅ Grenade : {"tram":1,"train":1,"bus":86} · 558 Ko · 0 s
-01-01T22:30:17 ✅ Córdoba ES : {"bus":17} · 86 Ko · 0 s
-01-01T22:30:19 ✅ Jerez de la Frontera : {"tram":1,"train":2,"bus":55,"bateau":5} · 360 Ko · 0 s
-01-01T22:30:23 ✅ Almería : {"train":1,"bus":25,"bateau":3} · 142 Ko · 0 s
-01-01T22:30:24 ✅ Huelva : {"bus":6,"bateau":7} · 27 Ko · 0 s
-01-01T22:30:26 ✅ Marbella : {"train":2,"bus":19,"bateau":1} · 190 Ko · 0 s
-01-01T22:30:27 ✅ Jaén : {"tram":1,"bus":9} · 41 Ko · 0 s
-01-01T22:30:54 ⬇️ valencia 143 Mo, 27 s
-01-01T22:30:57 ✅ Valence : {"metro":6,"tram":4,"train":7,"bus":119,"bateau":5} · 937 Ko · 0 s
-01-01T22:30:59 ✅ Alicante : {"tram":5,"train":6,"bus":48,"bateau":6} · 299 Ko · 0 s
-01-01T22:31:01 ✅ Castelló de la Plana : {"train":3,"bus":43} · 280 Ko · 0 s
-01-01T22:31:10 ⬇️ pais-vasco 70 Mo, 9 s
-01-01T22:31:30 ⬇️ castilla-y-leon 180 Mo, 19 s
-01-01T22:31:36 ⬇️ cantabria 36 Mo, 6 s
-01-01T22:31:39 ✅ Bilbao : {"metro":3,"tram":5,"train":12,"bus":85,"bateau":5} · 743 Ko · 0 s
-01-01T22:31:40 ✅ Valladolid : {"train":3,"bus":29} · 164 Ko · 0 s
-01-01T22:31:42 ✅ Santander : {"tram":1,"train":7,"bus":39,"bateau":5} · 271 Ko · 0 s
-01-01T22:31:46 ✅ Burgos : {"bus":27} · 122 Ko · 0 s
-01-01T22:31:47 ✅ Salamanca : {"train":1,"bus":35} · 135 Ko · 0 s
-01-01T22:31:49 ✅ León : {"train":3,"bus":15} · 86 Ko · 0 s
-01-01T22:31:59 ⬇️ navarra 38 Mo, 10 s
-01-01T22:32:29 ⬇️ aquitaine 299 Mo, 30 s
-01-01T22:32:32 ✅ Saint-Sébastien : {"train":10,"bus":70,"bateau":4} · 494 Ko · 0 s
-01-01T22:32:35 ✅ Pamplona : {"train":3,"bus":65} · 430 Ko · 0 s
-01-01T22:32:47 ⬇️ islas-baleares 47 Mo, 12 s
-01-01T22:32:49 ✅ Palma : {"tram":3,"train":4,"bus":65,"bateau":6} · 564 Ko · 0 s
-01-01T22:33:54 ⬇️ portugal 433 Mo, 64 s
-01-01T22:33:58 ✅ Lisbonne : {"metro":4,"tram":14,"train":40,"bus":98,"bateau":13} · 1017 Ko · 1 s
-01-01T22:34:02 ✅ Porto : {"tram":10,"train":41,"bus":88,"bateau":3} · 816 Ko · 0 s
-01-01T22:34:05 ✅ Setúbal : {"metro":4,"tram":13,"train":38,"bus":61,"bateau":13} · 663 Ko · 1 s
-01-01T22:36:04 ⬇️ denmark 500 Mo, 118 s
-01-01T22:44:37 ⬇️ sweden 1125 Mo, 513 s
-01-01T22:44:41 ✅ Copenhague : {"metro":4,"tram":9,"train":23,"bus":31,"bateau":17} · 361 Ko · 0 s
-01-01T22:44:47 ✅ Stockholm : {"metro":7,"tram":7,"train":13,"bus":118,"bateau":187} · 1311 Ko · 1 s
-01-01T22:44:50 ✅ Göteborg : {"tram":14,"train":8,"bus":72,"bateau":49} · 688 Ko · 0 s
-01-01T22:44:53 ✅ Malmö : {"metro":4,"tram":9,"train":18,"bus":41,"bateau":15} · 397 Ko · 0 s
-01-01T22:44:55 ✅ Århus : {"tram":2,"train":4,"bus":21,"bateau":6} · 277 Ko · 0 s
-01-01T22:44:58 ✅ Uppsala : {"train":6,"bus":58} · 514 Ko · 0 s
-01-01T22:45:00 ✅ Odense : {"tram":1,"train":4,"bus":17,"bateau":2} · 109 Ko · 0 s
-01-01T22:45:02 ✅ Aalborg : {"train":3,"bus":10,"bateau":2} · 63 Ko · 0 s
-01-01T22:45:04 ✅ Västerås : {"train":2,"bus":23,"bateau":1} · 140 Ko · 0 s
-01-01T22:45:05 ✅ Örebro : {"train":4,"bus":13,"bateau":2} · 100 Ko · 0 s
-01-01T22:48:41 ⬇️ ostlandet 458 Mo, 216 s
-01-01T22:48:44 ✅ Oslo : {"metro":5,"tram":6,"train":16,"bus":52,"bateau":72} · 696 Ko · 1 s
-01-01T22:49:15 ⬇️ vestlandet 259 Mo, 28 s
-01-01T22:49:17 ✅ Bergen : {"tram":5,"train":2,"bus":18,"bateau":34,"cable":1} · 175 Ko · 0 s
-01-01T22:49:18 ✅ Stavanger : {"train":1,"bateau":163} · 265 Ko · 0 s
-01-01T22:51:43 ⬇️ finland 783 Mo, 146 s
-01-01T22:52:42 ✅ Helsinki : {"metro":2,"tram":16,"train":13,"bus":145,"bateau":62} · 1203 Ko · 1 s
-01-01T22:52:46 ✅ Espoo : {"metro":2,"tram":16,"train":13,"bus":41,"bateau":62} · 475 Ko · 0 s
-01-01T22:52:48 ✅ Tampere : {"tram":2,"train":2,"bus":52,"bateau":31} · 407 Ko · 0 s
-01-01T22:52:51 ✅ Vantaa : {"metro":2,"tram":16,"train":13,"bus":36,"bateau":61} · 480 Ko · 1 s
-01-01T22:52:54 ✅ Turku : {"bus":61,"bateau":35} · 516 Ko · 0 s
-01-01T22:52:56 ✅ Oulu : {"bus":45} · 305 Ko · 0 s
-01-01T22:53:16 ⬇️ iceland 65 Mo, 19 s
-01-01T22:53:18 ✅ Reykjavik : {"bus":23,"bateau":1} · 174 Ko · 0 s
-01-01T22:54:01 ⬇️ estonia 126 Mo, 43 s
-01-01T22:54:58 ✅ Tallinn : {"tram":6,"train":14,"bus":136,"bateau":6} · 797 Ko · 0 s
-01-01T22:55:48 ⬇️ latvia 142 Mo, 48 s
-01-01T22:55:51 ✅ Riga : {"tram":8,"train":31,"bus":66} · 471 Ko · 0 s
-01-01T22:56:21 ⬇️ lithuania 225 Mo, 30 s
-01-01T22:58:24 ⬇️ belarus 354 Mo, 122 s
-01-01T22:58:26 ✅ Vilnius : {"train":13,"bus":104} · 697 Ko · 0 s
-01-01T22:58:28 ✅ Kaunas : {"train":4,"bus":27,"bateau":2} · 137 Ko · 0 s
-01-01T22:58:29 ✅ Klaipėda : {"train":1,"bus":2,"bateau":7} · 12 Ko · 0 s
-01-01T22:58:30 ✅ Šiauliai : {"bus":33} · 108 Ko · 0 s
-01-01T22:58:31 ✅ Panevėžys : {"tram":1,"bus":3} · 6 Ko · 0 s
-01-01T22:58:33 ✅ Daugavpils : {"tram":4,"train":4,"bus":24} · 188 Ko · 0 s
-01-01T22:59:43 ⬇️ mazowieckie 305 Mo, 70 s
-01-01T22:59:47 ✅ Varsovie : {"metro":2,"tram":26,"train":32,"bus":96,"bateau":7} · 912 Ko · 1 s
-01-01T23:00:44 ⬇️ malopolskie 205 Mo, 55 s
-01-01T23:01:30 ⬇️ swietokrzyskie 90 Mo, 45 s
-01-01T23:01:34 ✅ Cracovie : {"tram":24,"train":13,"bus":95,"bateau":1} · 900 Ko · 1 s
-01-01T23:01:36 ✅ Radom : {"train":7,"bus":40,"bateau":1} · 309 Ko · 0 s
-01-01T23:01:41 ✅ Kielce : {"train":2,"bus":50} · 430 Ko · 0 s
-01-01T23:02:21 ⬇️ pomorskie 120 Mo, 40 s
-01-01T23:02:24 ✅ Gdansk : {"tram":11,"train":3,"bus":69,"bateau":11} · 738 Ko · 1 s
-01-01T23:02:27 ✅ Gdynia : {"tram":11,"train":3,"bus":67,"bateau":12} · 711 Ko · 1 s
-01-01T23:02:44 ⬇️ praha 45 Mo, 17 s
-01-01T23:03:35 ⬇️ stredocesky 183 Mo, 51 s
-01-01T23:03:39 ✅ Prague : {"metro":3,"tram":40,"train":45,"bus":70,"bateau":8} · 1017 Ko · 1 s
-01-01T23:04:55 ⬇️ hungary 335 Mo, 76 s
-01-01T23:08:10 ⬇️ slovakia 351 Mo, 195 s
-01-01T23:08:15 ✅ Budapest : {"metro":4,"tram":47,"train":36,"bus":122,"bateau":10,"cable":1} · 1135 Ko · 1 s
-01-01T23:08:19 ✅ Košice : {"tram":14,"train":13,"bus":12} · 184 Ko · 0 s
-01-01T23:08:22 ✅ Miskolc : {"tram":3,"train":4,"bus":44} · 278 Ko · 0 s
-01-01T23:08:25 ✅ Győr : {"train":4,"bus":66,"bateau":1} · 296 Ko · 0 s
-01-01T23:08:26 ✅ Nyíregyháza : {"train":1,"bus":61} · 252 Ko · 0 s
-01-01T23:10:02 ⬇️ austria 819 Mo, 94 s
-01-01T23:10:09 ✅ Bratislava : {"tram":4,"train":24,"bus":96,"bateau":9} · 677 Ko · 1 s
-01-01T23:10:15 ✅ Graz : {"tram":10,"train":9,"bus":82} · 1235 Ko · 1 s
-01-01T23:13:14 ⬇️ slovenia 316 Mo, 180 s
-01-01T23:13:17 ✅ Ljubljana : {"tram":1,"train":3,"bus":38} · 245 Ko · 0 s
-01-01T23:13:40 ⬇️ croatia 203 Mo, 23 s
-01-01T23:13:43 ✅ Zagreb : {"tram":20,"train":42,"bus":47} · 290 Ko · 0 s
-01-01T23:13:47 ✅ Trieste : {"tram":1,"train":9,"bus":70,"bateau":13} · 819 Ko · 0 s
-01-01T23:13:50 ✅ Pécs : {"train":4,"bus":91} · 493 Ko · 0 s
-01-01T23:13:53 ✅ Rijeka : {"train":5,"bus":42,"bateau":4} · 432 Ko · 0 s
-01-01T23:14:23 ⬇️ bosnia-herzegovina 164 Mo, 30 s
-01-01T23:14:25 ✅ Split : {"train":2,"bus":31,"bateau":13} · 274 Ko · 0 s
-01-01T23:14:27 ✅ Sarajevo : {"tram":6,"bus":19} · 110 Ko · 0 s
-01-01T23:14:29 ✅ Banja Luka : {"train":2,"bus":1} · 12 Ko · 0 s
-01-01T23:14:29 ✅ Zenica : {"bus":5} · 100 Ko · 0 s
-01-01T23:14:32 ✅ Tuzla : {"bus":4} · 40 Ko · 0 s
-01-01T23:14:56 ⬇️ montenegro 35 Mo, 24 s
-01-01T23:14:58 ✅ Dubrovnik : {"bus":18,"bateau":11} · 148 Ko · 0 s
-01-01T23:15:56 ⬇️ serbia 246 Mo, 59 s
-01-01T23:15:59 ✅ Belgrade : {"tram":12,"train":65,"bus":74,"bateau":4} · 620 Ko · 0 s
-01-01T23:16:01 ✅ Niš : {"train":15,"bus":16} · 109 Ko · 0 s
-01-01T23:16:03 ✅ Novi Sad : {"train":34,"bus":21,"bateau":3} · 145 Ko · 0 s
-01-01T23:16:04 ✅ Kragujevac : {"train":11,"bus":22} · 140 Ko · 0 s
-01-01T23:16:05 ✅ Čačak : {"train":12,"bus":6} · 40 Ko · 0 s
-01-01T23:16:35 ⬇️ bulgaria 181 Mo, 30 s
-01-01T23:16:37 ✅ Sofia : {"metro":4,"tram":17,"train":2,"bus":58} · 395 Ko · 0 s
-01-01T23:16:39 ✅ Plovdiv : {"train":1,"bus":29} · 176 Ko · 0 s
-01-01T23:16:41 ✅ Varna : {"train":2,"bus":42,"bateau":2} · 252 Ko · 0 s
-01-01T23:16:44 ✅ Burgas : {"bus":1,"bateau":3} · 7 Ko · 0 s
-01-01T23:16:45 ✅ Stara Zagora : {"bus":30} · 222 Ko · 0 s
-01-01T23:16:45 ✅ Pleven : {"bus":2} · 4 Ko · 0 s
-01-01T23:17:56 ⬇️ romania 337 Mo, 71 s
-01-01T23:17:59 ✅ Bucarest : {"metro":5,"tram":24,"train":6,"bus":46} · 254 Ko · 0 s
-01-01T23:18:00 ✅ Cluj-Napoca : {"tram":3,"bus":63} · 186 Ko · 0 s
-01-01T23:18:02 ✅ Timişoara : {"tram":9,"train":13,"bus":47,"bateau":1} · 218 Ko · 0 s
-01-01T23:18:04 ✅ Craiova : {"tram":3,"train":8,"bus":22} · 129 Ko · 0 s
-01-01T23:18:05 ✅ Constanţa : {"train":3,"bus":21,"bateau":2,"cable":1} · 79 Ko · 0 s
-01-01T23:18:07 ✅ Braşov : {"train":4,"bus":78} · 318 Ko · 0 s
-01-01T23:18:08 ✅ Ploieşti : {"tram":2,"bus":8} · 21 Ko · 0 s
-01-01T23:18:12 ✅ Oradea : {"tram":8,"train":3} · 16 Ko · 0 s
-01-01T23:18:15 ✅ Debrecen : {"tram":2,"train":5,"bus":102} · 360 Ko · 0 s
-01-01T23:18:15 ✅ Bacău : {"bus":1} · 1 Ko · 0 s
-01-01T23:18:17 ✅ Arad : {"tram":9,"train":7} · 31 Ko · 0 s
-01-01T23:18:18 ✅ Piteşti : {"train":2,"bus":12} · 31 Ko · 0 s
-01-01T23:18:21 ✅ Szeged : {"tram":6,"train":3,"bus":49,"bateau":1} · 221 Ko · 0 s
-01-01T23:18:22 ✅ Ruse : {"train":1,"bus":9} · 33 Ko · 0 s
-01-01T23:18:24 ✅ Sibiu : {"train":3,"bus":21} · 129 Ko · 0 s
-01-01T23:18:25 ✅ Târgu-Mureş : {"bus":22} · 69 Ko · 0 s
-01-01T23:18:25 ✅ Baia Mare : {"bus":2} · 7 Ko · 0 s
-01-01T23:18:27 ✅ Buzău : {"train":1} · 1 Ko · 0 s
-01-01T23:18:28 ✅ Botoşani : {"train":1} · 4 Ko · 0 s
-01-01T23:21:34 ⬇️ greece 344 Mo, 186 s
-01-01T23:21:36 ✅ Athènes : {"metro":3,"tram":3,"train":4,"bus":87,"bateau":34} · 520 Ko · 0 s
-01-01T23:21:39 ✅ Thessalonique : {"metro":2,"train":3,"bus":78,"bateau":2} · 361 Ko · 0 s
-01-01T23:21:40 ✅ Pátra : {"train":2,"bus":2,"bateau":3} · 14 Ko · 0 s
-01-01T23:21:41 ✅ Lárisa : {"train":2,"bus":6} · 23 Ko · 0 s
-01-01T23:21:43 ✅ Irákleion : {"bus":10,"bateau":4} · 79 Ko · 0 s
-01-01T23:23:07 ⬇️ turkey 659 Mo, 84 s
-01-01T23:23:11 ✅ Istanbul : {"metro":12,"tram":10,"train":3,"bus":102,"bateau":81} · 892 Ko · 1 s
-01-01T23:23:14 ✅ Ankara : {"metro":4,"tram":1,"train":1,"bus":176} · 1102 Ko · 0 s
-01-01T23:23:16 ✅ Izmir : {"metro":1,"tram":5,"train":5,"bus":21,"bateau":16} · 132 Ko · 0 s
-01-01T23:23:19 ✅ Antalya : {"tram":4,"bus":6} · 66 Ko · 0 s
-01-01T23:23:20 ✅ Bursa : {"metro":2,"tram":1,"bateau":3} · 12 Ko · 0 s
-01-01T23:23:21 ✅ Adana : {"metro":1,"bus":2} · 14 Ko · 0 s
-01-01T23:23:22 ✅ Gaziantep : {"tram":3,"train":1} · 14 Ko · 0 s
-01-01T23:23:23 ✅ Konya : {"tram":5,"bus":4} · 24 Ko · 0 s
-01-01T23:23:23 ✅ Diyarbakır : {} · 0 Ko · 0 s
-01-01T23:23:25 ✅ Kayseri : {"tram":7,"bus":25} · 131 Ko · 0 s
-01-01T23:23:25 ✅ Mersin : {"bateau":2} · 1 Ko · 0 s
-01-01T23:23:25 ✅ Eskişehir : {"tram":4} · 11 Ko · 0 s
-01-01T23:23:26 ✅ Şanlıurfa : {} · 0 Ko · 0 s
-01-01T23:23:28 ✅ Malatya : {"bus":3,"bateau":1} · 17 Ko · 0 s
-01-01T23:23:31 ✅ Sultangazi : {"metro":12,"tram":10,"train":3,"bus":46,"bateau":80} · 554 Ko · 1 s
-01-01T23:23:35 ✅ Maltepe : {"metro":12,"tram":10,"train":2,"bus":35,"bateau":83} · 495 Ko · 1 s
-01-01T23:23:35 ✅ Erzurum : {} · 0 Ko · 0 s
-01-01T23:24:08 ⬇️ egypt 180 Mo, 33 s
-01-01T23:24:09 ✅ Le Caire : {"metro":5,"train":1,"bateau":3} · 32 Ko · 0 s
-01-01T23:24:09 ✅ Alexandrie : {} · 0 Ko · 0 s
-01-01T23:24:09 ✅ Louxor : {"bateau":4} · 2 Ko · 0 s
-01-01T23:25:08 ⬇️ morocco 245 Mo, 59 s
-01-01T23:25:10 ✅ Marrakech : {"bus":37} · 179 Ko · 0 s
-01-01T23:25:12 ✅ Casablanca : {"tram":4,"train":5,"bus":36} · 239 Ko · 0 s
-01-01T23:25:13 ✅ Rabat : {"tram":2,"train":4,"bus":32} · 206 Ko · 0 s
-01-01T23:25:27 ⬇️ tunisia 85 Mo, 12 s
-01-01T23:25:28 ✅ Tunis : {"tram":8,"train":1,"bus":2,"bateau":4} · 49 Ko · 0 s
-01-01T23:26:56 ⬇️ south-africa-and-lesotho 553 Mo, 89 s
-01-01T23:26:58 ✅ Le Cap : {"tram":1,"train":10,"bus":25,"bateau":1} · 186 Ko · 0 s
-01-01T23:26:59 ✅ Durban : {"train":9,"bus":3} · 70 Ko · 0 s
-01-01T23:27:00 ✅ Johannesburg : {"train":35,"bus":10} · 148 Ko · 0 s
-01-01T23:27:02 ✅ Soweto : {"train":31,"bus":7} · 107 Ko · 0 s
-01-01T23:27:03 ✅ Pretoria : {"train":17,"bus":12} · 62 Ko · 0 s
-01-01T23:27:45 ⬇️ gcc-states 259 Mo, 42 s
-01-01T23:27:47 ✅ Dubaï : {"metro":6,"tram":2,"bus":15,"bateau":16} · 104 Ko · 0 s
-01-01T23:27:48 ✅ Abou Dabi : {"bus":6} · 28 Ko · 0 s
-01-01T23:27:49 ✅ Doha : {"metro":3,"tram":7,"bus":1,"bateau":2} · 36 Ko · 0 s
-01-01T23:27:50 ✅ Riyadh : {"metro":6,"tram":1} · 27 Ko · 0 s
-01-01T23:27:53 ✅ Dubai AE : {"metro":6,"tram":2,"bus":2,"bateau":16} · 50 Ko · 0 s
-01-01T23:27:54 ✅ Jeddah : {"bateau":1} · 1 Ko · 0 s
-01-01T23:27:55 ✅ Sharjah : {"metro":6,"tram":2,"bus":3,"bateau":16} · 53 Ko · 0 s
-01-01T23:27:56 ✅ Mecca : {"metro":1,"bus":11} · 79 Ko · 0 s
-01-01T23:27:56 ✅ Medina : {} · 0 Ko · 0 s
-01-01T23:28:50 ⬇️ kanto 534 Mo, 53 s
-01-01T23:28:55 ✅ Tokyo : {"metro":34,"tram":6,"train":100,"bus":47,"bateau":19} · 1015 Ko · 1 s
-01-01T23:29:00 ✅ Yokohama : {"metro":30,"tram":4,"train":56,"bus":26,"bateau":26} · 702 Ko · 1 s
-01-01T23:29:05 ✅ Saitama : {"metro":29,"tram":6,"train":83,"bus":40,"bateau":9} · 730 Ko · 1 s
-01-01T23:29:08 ✅ Chiba : {"metro":22,"tram":2,"train":39,"bus":15,"bateau":15} · 410 Ko · 0 s
-01-01T23:29:13 ✅ Honchō : {"metro":33,"tram":4,"train":81,"bus":48,"bateau":20} · 757 Ko · 1 s
-01-01T23:29:18 ✅ Utsunomiya : {"train":18,"bus":47} · 434 Ko · 0 s
-01-01T23:30:26 ⬇️ kansai 359 Mo, 69 s
-01-01T23:30:29 ✅ Kyoto : {"metro":4,"tram":5,"train":17,"bus":93,"bateau":6,"cable":1} · 629 Ko · 0 s
-01-01T23:30:33 ✅ Osaka : {"metro":9,"tram":6,"train":52,"bus":20,"bateau":20} · 489 Ko · 1 s
-01-01T23:30:36 ✅ Kobe : {"metro":8,"tram":5,"train":43,"bus":24,"bateau":22} · 462 Ko · 0 s
-01-01T23:30:40 ✅ Hirakata : {"metro":9,"tram":7,"train":46,"bus":9,"bateau":18} · 402 Ko · 1 s
-01-01T23:31:13 ⬇️ chugoku 240 Mo, 33 s
-01-01T23:31:28 ⬇️ shikoku 94 Mo, 15 s
-01-01T23:31:31 ✅ Hiroshima : {"metro":2,"tram":9,"train":3,"bus":167,"bateau":21,"cable":2} · 1443 Ko · 1 s
-01-01T23:31:33 ✅ Okayama : {"tram":2,"train":12,"bateau":32} · 73 Ko · 0 s
-01-01T23:31:35 ✅ Himeji : {"train":10,"bus":41,"bateau":11} · 273 Ko · 0 s
-01-01T23:31:37 ✅ Matsuyama : {"tram":4,"train":6,"bus":3,"bateau":23} · 85 Ko · 0 s
-01-01T23:31:39 ✅ Kurashiki : {"tram":2,"train":14,"bateau":48} · 92 Ko · 0 s
-01-01T23:32:15 ⬇️ south-korea 297 Mo, 34 s
-01-01T23:32:47 ⬇️ north-korea 94 Mo, 32 s
-01-01T23:32:51 ✅ Séoul : {"metro":10,"tram":6,"train":19,"bus":34,"bateau":4} · 463 Ko · 1 s
-01-01T23:32:53 ✅ Busan : {"metro":4,"tram":2,"train":2,"bus":1,"bateau":4} · 55 Ko · 0 s
-01-01T23:32:56 ✅ Incheon : {"metro":11,"tram":5,"train":18,"bus":34,"bateau":20} · 326 Ko · 0 s
-01-01T23:32:57 ✅ Daegu : {"metro":3,"train":1} · 28 Ko · 0 s
-01-01T23:32:59 ✅ Daejeon : {"metro":1,"bus":36,"bateau":1} · 241 Ko · 0 s
-01-01T23:33:01 ✅ Gwangju : {"metro":1,"tram":1,"train":1,"bus":33} · 281 Ko · 0 s
-01-01T23:33:04 ✅ Suwon : {"metro":10,"tram":3,"train":16,"bus":3,"bateau":4} · 225 Ko · 0 s
-01-01T23:33:08 ✅ Goyang-si : {"metro":11,"tram":6,"train":19,"bateau":16} · 281 Ko · 0 s
-01-01T23:33:11 ✅ Seongnam-si : {"metro":9,"tram":3,"train":19,"bus":5,"bateau":4} · 319 Ko · 0 s
-01-01T23:33:12 ✅ Ulsan : {"metro":3,"train":1,"bus":4} · 32 Ko · 0 s
-01-01T23:33:16 ✅ Jeonju : {"train":2} · 5 Ko · 0 s
-01-01T23:33:19 ✅ Ansan-si : {"metro":11,"tram":4,"train":18,"bateau":23} · 272 Ko · 0 s
-01-01T23:33:21 ✅ Cheongju-si : {"metro":1} · 1 Ko · 0 s
-01-01T23:33:22 ✅ Changwon : {"metro":3,"tram":1,"train":1,"bateau":1} · 19 Ko · 0 s
-01-01T23:33:24 ✅ Pohang : {"bus":3,"bateau":4} · 35 Ko · 0 s
-01-01T23:33:27 ✅ Uijeongbu-si : {"metro":10,"tram":5,"train":16,"bus":2,"bateau":4} · 242 Ko · 0 s
-01-01T23:33:28 ✅ Jeju City : {"bateau":5} · 4 Ko · 0 s
-01-01T23:33:49 ⬇️ hong-kong 38 Mo, 22 s
-01-01T23:34:09 ⬇️ guangdong 178 Mo, 19 s
-01-01T23:34:16 ✅ Hong Kong : {"metro":24,"tram":22,"train":25,"bus":307,"bateau":92,"cable":1} · 3348 Ko · 2 s
-01-01T23:34:20 ✅ Guangzhou : {"metro":20,"tram":5,"train":76,"bus":197,"bateau":12} · 1470 Ko · 1 s
-01-01T23:34:27 ✅ Shenzhen : {"metro":26,"tram":23,"train":51,"bus":46,"bateau":84} · 758 Ko · 2 s
-01-01T23:34:33 ✅ Dongguan : {"metro":11,"tram":5,"train":35,"bus":49,"bateau":8} · 442 Ko · 0 s
-01-01T23:34:33 ✅ Shantou : {"bus":5,"bateau":17} · 29 Ko · 0 s
-01-01T23:35:55 ⬇️ taiwan 341 Mo, 82 s
-01-01T23:35:59 ✅ Taipei : {"metro":9,"tram":2,"train":8,"bus":169,"bateau":16} · 1353 Ko · 1 s
-01-01T23:36:02 ✅ Kaohsiung : {"metro":2,"tram":1,"train":3,"bus":52,"bateau":7} · 310 Ko · 0 s
-01-01T23:36:05 ✅ Taichung : {"metro":1,"train":5,"bus":178,"bateau":2} · 1330 Ko · 0 s
-01-01T23:36:07 ✅ Tainan : {"metro":1,"train":1,"bus":48,"bateau":1} · 302 Ko · 0 s
-01-01T23:36:10 ✅ Hsinchu : {"metro":1,"train":18,"bus":83,"bateau":1} · 500 Ko · 0 s
-01-01T23:36:13 ✅ Taoyuan City : {"metro":9,"tram":2,"train":18,"bus":94,"bateau":7} · 648 Ko · 0 s
-01-01T23:36:21 ⬇️ shanghai 26 Mo, 8 s
-01-01T23:36:33 ⬇️ jiangsu 81 Mo, 12 s
-01-01T23:36:37 ✅ Shanghai : {"metro":18,"tram":3,"train":76,"bus":174,"bateau":24} · 966 Ko · 1 s
-01-01T23:36:40 ✅ Suzhou : {"metro":11,"train":14,"bus":19,"bateau":10} · 196 Ko · 0 s
-01-01T23:36:49 ⬇️ beijing 38 Mo, 6 s
-01-01T23:36:52 ✅ Pékin : {"metro":29,"tram":4,"train":87,"bus":77,"bateau":17} · 611 Ko · 1 s
-01-01T23:37:21 ⬇️ malaysia-singapore-brunei 256 Mo, 29 s
-01-01T23:37:51 ⬇️ sumatra 284 Mo, 30 s
-01-01T23:37:55 ✅ Singapour : {"metro":11,"tram":1,"train":2,"bus":112,"bateau":38,"cable":1} · 965 Ko · 1 s
-01-01T23:37:57 ✅ Kuala Lumpur : {"metro":3,"tram":4,"train":6,"bus":26,"bateau":6} · 317 Ko · 0 s
-01-01T23:37:59 ✅ Medan : {"train":4,"bus":2,"bateau":2} · 17 Ko · 0 s
-01-01T23:37:59 ✅ Palembang : {"tram":1,"bateau":2} · 7 Ko · 0 s
-01-01T23:38:02 ✅ Batam : {"metro":10,"tram":1,"bateau":53,"cable":1} · 111 Ko · 0 s
-01-01T23:39:00 ⬇️ thailand 332 Mo, 58 s
-01-01T23:39:03 ✅ Bangkok : {"metro":8,"train":100,"bus":56,"bateau":48} · 429 Ko · 0 s
-01-01T23:39:04 ✅ Kota Bharu : {"bateau":2} · 2 Ko · 0 s
-01-01T23:40:02 ⬇️ vietnam 336 Mo, 58 s
-01-01T23:40:04 ✅ Hanoï : {"metro":2,"train":8,"bus":73,"bateau":21} · 612 Ko · 0 s
-01-01T23:40:07 ✅ Hô Chi Minh-Ville : {"metro":1,"bus":19,"bateau":37} · 177 Ko · 0 s
-01-01T23:41:11 ⬇️ northern-zone 226 Mo, 62 s
-01-01T23:42:21 ⬇️ central-zone 354 Mo, 70 s
-01-01T23:42:23 ✅ Delhi : {"metro":13,"train":21,"bus":94} · 417 Ko · 0 s
-01-01T23:43:27 ⬇️ western-zone 226 Mo, 64 s
-01-01T23:43:30 ✅ Mumbai : {"metro":8,"train":26,"bus":1,"bateau":17} · 144 Ko · 0 s
-01-01T23:45:51 ⬇️ us/new-york 502 Mo, 141 s
-01-01T23:46:32 ⬇️ us/new-jersey 168 Mo, 41 s
-01-01T23:48:12 ⬇️ us/connecticut 218 Mo, 100 s
-01-01T23:48:18 ✅ New York : {"metro":33,"tram":4,"train":25,"bus":69,"bateau":80,"cable":1} · 850 Ko · 1 s
-01-01T23:48:24 ✅ The Bronx : {"metro":33,"tram":4,"train":26,"bus":12,"bateau":80,"cable":1} · 549 Ko · 1 s
-01-01T23:48:29 ✅ Staten Island : {"metro":33,"tram":4,"train":19,"bus":14,"bateau":82,"cable":1} · 508 Ko · 1 s
-01-01T23:48:39 ⬇️ us/district-of-columbia 21 Mo, 8 s
-01-01T23:49:08 ⬇️ us/maryland 219 Mo, 30 s
-01-01T23:49:54 ⬇️ us/virginia 431 Mo, 46 s
-01-01T23:49:59 ✅ Washington : {"metro":6,"train":7,"bus":64,"bateau":9} · 541 Ko · 1 s
-01-01T23:50:01 ✅ Baltimore : {"metro":1,"tram":1,"train":4,"bus":51,"bateau":3} · 431 Ko · 0 s
-01-01T23:51:02 ⬇️ us/massachusetts 313 Mo, 61 s
-01-01T23:51:05 ✅ Boston : {"metro":3,"tram":5,"train":15,"bus":40,"bateau":33} · 327 Ko · 0 s
-01-01T23:53:45 ⬇️ us/illinois 368 Mo, 160 s
-01-02T00:04:21 ⬇️ us-midwest 2570 Mo, 635 s
-01-02T00:05:22 ⬇️ us/indiana 205 Mo, 61 s
-01-02T00:05:27 ✅ Chicago : {"metro":8,"tram":1,"train":19,"bus":54,"bateau":7} · 515 Ko · 0 s
-01-02T00:05:29 ✅ Indianapolis : {"bus":22} · 78 Ko · 0 s
-01-02T00:10:07 ⬇️ norcal 661 Mo, 276 s
-01-02T00:10:10 ✅ San Francisco : {"metro":6,"tram":8,"train":9,"bus":77,"bateau":16,"cable":3} · 700 Ko · 1 s
-01-02T00:10:13 ✅ San Jose : {"metro":2,"tram":3,"train":10,"bus":19} · 238 Ko · 0 s
-01-02T00:10:15 ✅ Fresno : {"bus":2} · 8 Ko · 0 s
-01-02T00:10:17 ✅ Sacramento : {"tram":4,"train":2,"bus":32} · 151 Ko · 0 s
-01-02T00:17:19 ⬇️ socal 676 Mo, 420 s
-01-02T00:17:24 ✅ Los Angeles : {"metro":3,"tram":6,"train":7,"bus":48,"bateau":2} · 452 Ko · 1 s
-01-02T00:17:27 ✅ Long Beach : {"metro":1,"tram":5,"train":3,"bus":7,"bateau":11} · 66 Ko · 0 s
-01-02T00:18:08 ⬇️ us/nevada 125 Mo, 39 s
-01-02T00:18:11 ✅ Las Vegas : {"metro":1,"tram":5,"bus":26} · 177 Ko · 0 s
-01-02T00:20:15 ⬇️ us/florida 666 Mo, 124 s
-01-02T00:20:18 ✅ Miami : {"metro":6,"train":3,"bus":36,"bateau":4} · 383 Ko · 0 s
-01-02T00:20:20 ✅ Jacksonville : {"bus":4,"bateau":3} · 16 Ko · 0 s
-01-02T00:21:56 ⬇️ us/louisiana 148 Mo, 95 s
-01-02T00:21:57 ✅ La Nouvelle-Orléans : {"tram":4,"bus":7,"bateau":4} · 38 Ko · 0 s
-01-02T00:23:29 ⬇️ us/washington 368 Mo, 90 s
-01-02T00:23:32 ✅ Seattle : {"metro":1,"tram":6,"train":3,"bus":62,"bateau":16} · 486 Ko · 0 s
-01-02T00:35:18 ⬇️ quebec 1171 Mo, 706 s
-01-02T00:35:22 ✅ Montréal : {"metro":4,"tram":3,"train":10,"bus":114,"bateau":9} · 419 Ko · 1 s
-01-02T00:35:24 ✅ Québec : {"train":2,"bus":20,"bateau":1} · 118 Ko · 0 s
-01-02T00:47:48 ⬇️ ontario 1022 Mo, 742 s
-01-02T00:47:52 ✅ Toronto : {"metro":4,"tram":18,"train":14,"bus":21,"bateau":4} · 199 Ko · 0 s
-01-02T00:47:55 ❌ Ottawa Way ID twice in input. Maybe you are using a history or change file?
-This command expects the input file to be ordered: First nodes in order of ID,
-then ways in
-01-02T00:47:58 ✅ Mississauga : {"metro":4,"tram":18,"train":12,"bus":33,"bateau":4} · 461 Ko · 0 s
-01-02T00:48:03 ✅ Scarborough : {"metro":4,"tram":18,"train":11,"bus":41,"bateau":4} · 398 Ko · 0 s
-01-02T00:48:05 ✅ Hamilton : {"train":3,"bus":45} · 226 Ko · 0 s
-01-02T00:48:09 ✅ Brampton : {"metro":3,"tram":17,"train":5,"bus":2,"bateau":2} · 75 Ko · 0 s
-01-02T00:49:36 ⬇️ southcoast-admreg 119 Mo, 86 s
-01-02T00:50:08 ⬇️ island-admreg 111 Mo, 32 s
-01-02T00:50:11 ✅ Vancouver : {"metro":3,"train":1,"bus":36,"bateau":11} · 261 Ko · 0 s
-01-02T00:55:49 ⬇️ mexico 652 Mo, 338 s
-01-02T00:55:51 ✅ Mexico : {"metro":12,"tram":1,"train":2,"bus":8,"cable":1} · 90 Ko · 0 s
-01-02T00:55:55 ✅ Ecatepec de Morelos : {"metro":12,"tram":1,"train":2,"cable":1} · 43 Ko · 0 s
-01-02T00:55:56 ✅ Guadalajara : {"metro":1,"tram":3} · 10 Ko · 0 s
-01-02T00:55:57 ✅ Puebla : {"bateau":1} · 1 Ko · 0 s
-01-02T00:56:00 ✅ San Diego : {"tram":5,"train":3,"bus":9,"bateau":3} · 88 Ko · 0 s
-01-02T00:56:04 ✅ Tijuana : {"tram":4,"train":3,"bus":2,"bateau":3} · 31 Ko · 0 s
-01-02T00:56:04 ✅ León de los Aldama : {"bus":1} · 1 Ko · 0 s
-01-02T00:56:05 ✅ Monterrey : {"metro":3,"bus":4} · 10 Ko · 0 s
-01-02T00:59:53 ⬇️ sudeste 869 Mo, 228 s
-01-02T00:59:56 ✅ Rio de Janeiro : {"metro":3,"tram":7,"train":7,"bus":3,"bateau":28,"cable":1} · 116 Ko · 1 s
-01-02T01:00:00 ✅ São Paulo : {"metro":8,"tram":1,"train":8,"bus":141,"bateau":6} · 1176 Ko · 1 s
-01-02T01:00:02 ✅ Belo Horizonte : {"metro":2,"bus":1} · 13 Ko · 0 s
-01-02T01:00:08 ✅ Guarulhos : {"metro":8,"tram":1,"train":8,"bus":20,"bateau":3} · 243 Ko · 1 s
-01-02T01:00:11 ✅ Campinas : {"bus":143} · 1707 Ko · 0 s
-01-02T01:00:14 ✅ Nova Iguaçu : {"metro":3,"tram":7,"train":8,"bus":4,"bateau":22,"cable":1} · 116 Ko · 1 s
-01-02T01:03:37 ⬇️ argentina 441 Mo, 202 s
-01-02T01:04:06 ⬇️ uruguay 57 Mo, 30 s
-01-02T01:04:11 ✅ Buenos Aires : {"metro":6,"tram":2,"train":12,"bus":185,"bateau":8} · 1518 Ko · 1 s
-01-02T01:04:13 ✅ Córdoba : {"train":2,"bus":120} · 1277 Ko · 0 s
-01-02T01:04:14 ✅ Montevideo : {"train":4,"bus":2,"bateau":1} · 47 Ko · 0 s
-01-02T01:04:16 ✅ Rosario : {"tram":1,"train":1,"bus":67,"bateau":2} · 411 Ko · 0 s
-01-02T01:07:04 ⬇️ chile 355 Mo, 165 s
-01-02T01:07:07 ✅ Santiago : {"metro":8,"tram":1,"train":5,"bus":48,"cable":2} · 503 Ko · 0 s
-01-02T01:09:04 ⬇️ peru 260 Mo, 117 s
-01-02T01:09:07 ✅ Lima : {"metro":2,"bus":37,"bateau":11} · 210 Ko · 1 s
-01-02T01:11:48 ⬇️ new-south-wales 275 Mo, 159 s
-01-02T01:11:51 ✅ Sydney : {"metro":1,"tram":6,"train":18,"bus":115,"bateau":105} · 1117 Ko · 1 s
-01-02T01:14:56 ⬇️ victoria 248 Mo, 183 s
-01-02T01:15:00 ✅ Melbourne : {"tram":24,"train":47,"bus":41,"bateau":5} · 738 Ko · 1 s
-01-02T01:16:28 ⬇️ queensland 201 Mo, 88 s
-01-02T01:16:32 ✅ Brisbane : {"train":8,"bus":184,"bateau":42} · 1623 Ko · 1 s
-01-02T01:18:41 ⬇️ new-zealand 409 Mo, 128 s
-01-02T01:18:44 ✅ Auckland : {"tram":2,"train":5,"bus":64,"bateau":32} · 448 Ko · 0 s
-01-02T01:18:46 ✅ Wellington : {"train":4,"bus":71,"bateau":4,"cable":1} · 520 Ko · 0 s
-01-02T01:21:16 ⬇️ lodzkie 134 Mo, 150 s
-01-02T01:21:19 ✅ Łódź : {"tram":23,"train":6,"bus":70} · 637 Ko · 1 s
-01-02T01:21:31 ⬇️ nottinghamshire 39 Mo, 10 s
-01-02T01:21:42 ⬇️ leicestershire 21 Mo, 11 s
-01-02T01:22:01 ⬇️ derbyshire 44 Mo, 19 s
-01-02T01:22:08 ⬇️ staffordshire 31 Mo, 7 s
-01-02T01:23:15 ⬇️ lincolnshire 44 Mo, 67 s
-01-02T01:23:18 ⬇️ rutland 2 Mo, 3 s
-01-02T01:23:21 ✅ Nottingham : {"tram":3,"train":12,"bus":85} · 496 Ko · 0 s
-01-02T01:23:31 ⬇️ south-yorkshire 32 Mo, 10 s
-01-02T01:23:42 ⬇️ west-yorkshire 55 Mo, 11 s
-01-02T01:23:54 ⬇️ north-yorkshire 62 Mo, 11 s
-01-02T01:23:58 ✅ Sheffield : {"tram":4,"train":28,"bus":46} · 778 Ko · 1 s
-01-02T01:24:01 ✅ Mansfield : {"tram":7,"train":14,"bus":28} · 407 Ko · 0 s
-01-02T01:24:03 ✅ Lincoln : {"train":7,"bus":5} · 101 Ko · 0 s
-01-02T01:24:06 ✅ Chesterfield : {"tram":7,"train":19,"bus":32} · 416 Ko · 0 s
-01-02T01:27:18 ⬇️ aragon 97 Mo, 189 s
-01-02T01:27:20 ✅ Zaragoza : {"tram":1,"train":7,"bus":76} · 381 Ko · 0 s
-01-02T01:27:22 ❌ Lleida Relation ID twice in input. Maybe you are using a history or change file?
-This command expects the input file to be ordered: First nodes in order of ID,
-then wa
-01-02T01:28:15 ⬇️ dolnoslaskie 184 Mo, 53 s
-01-02T01:29:20 ⬇️ opolskie 56 Mo, 65 s
-01-02T01:29:23 ✅ Wrocław : {"tram":25,"train":16,"bus":74} · 691 Ko · 1 s
-01-02T01:29:25 ✅ Opole : {"train":2,"bus":25} · 287 Ko · 0 s
-01-02T01:29:35 ⬇️ bristol 13 Mo, 8 s
-01-02T01:29:57 ⬇️ somerset 51 Mo, 22 s
-01-02T01:30:16 ⬇️ gloucestershire 42 Mo, 19 s
-01-02T01:40:59 ⬇️ england 1734 Mo, 643 s
-01-02T01:41:34 ⬇️ wales 152 Mo, 35 s
-01-02T01:41:54 ⬇️ wiltshire 35 Mo, 20 s
-01-02T01:41:58 ❌ Bristol Node ID twice in input. Maybe you are using a history or change file?
-This command expects the input file to be ordered: First nodes in order of ID,
-then ways i
-01-02T01:42:03 ❌ Cardiff Relation ID twice in input. Maybe you are using a history or change file?
-This command expects the input file to be ordered: First nodes in order of ID,
-then wa
-01-02T01:42:05 ✅ Swansea : {"train":9,"bus":40} · 319 Ko · 0 s
+01-02T02:17:06 ❌ régions Exeter Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
+01-02T02:17:07 ❌ régions Bremerhaven Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:17:08 ❌ régions Pescara Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:17:09 ❌ régions Algeciras Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
+01-02T02:17:10 ❌ régions Rouen Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:17:11 ❌ régions Reutlingen Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:17:12 ❌ régions Satu Mare Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:17:13 ❌ régions Zwolle Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:17:14 ❌ régions Chelmsford Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1049 ms: Could not connect to server
+01-02T02:17:15 ❌ régions Perpignan Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:17:16 ❌ régions Caen Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:17:17 ❌ régions Mendip Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
+01-02T02:17:18 ❌ régions Avignon Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:17:19 ❌ régions Poitiers Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1096 ms: Could not connect to server
+01-02T02:17:20 ❌ régions Pau Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:17:22 ❌ régions La Rochelle Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1055 ms: Could not connect to server
+01-02T02:17:23 ❌ régions Antibes Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:17:24 ❌ régions Calais Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1029 ms: Could not connect to server
+01-02T02:17:25 ❌ régions Béziers Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
+01-02T02:17:26 ❌ régions Dunkerque Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
+01-02T02:17:27 ❌ régions Bourges Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1027 ms: Could not connect to server
+01-02T02:17:28 ❌ régions Saint-Nazaire Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
+01-02T02:17:29 ❌ régions Quimper Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1049 ms: Could not connect to server
+01-02T02:17:30 ❌ régions Noisy-le-Grand Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
+01-02T02:17:31 ❌ régions Troyes Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
+01-02T02:17:32 ❌ régions Karachi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:17:33 ❌ régions Tianjin Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:17:34 ❌ régions Dhaka Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:17:35 ❌ régions Wuhan Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1028 ms: Could not connect to server
+01-02T02:17:36 ❌ régions Lagos Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
+01-02T02:17:37 ❌ régions Jakarta Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1028 ms: Could not connect to server
+01-02T02:17:38 ❌ régions Kinshasa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
+01-02T02:17:39 ❌ régions Bogotá Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
+01-02T02:17:40 ❌ régions Chongqing Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
+01-02T02:17:41 ❌ régions Chengdu Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:17:42 ❌ régions Baghdad Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
+01-02T02:17:43 ❌ régions Nanjing Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1030 ms: Could not connect to server
+01-02T02:17:44 ❌ régions Tehran Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
+01-02T02:17:45 ❌ régions Nanchong Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
+01-02T02:17:46 ❌ régions Xi’an Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
+01-02T02:17:47 ❌ régions Lahore Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
+01-02T02:17:49 ❌ régions Shenyang Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:17:50 ❌ régions Hangzhou Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:17:51 ❌ régions Harbin Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:17:52 ❌ régions Tai’an Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
+01-02T02:17:53 ❌ régions Bengaluru Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
+01-02T02:17:54 ❌ régions Kolkata Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1028 ms: Could not connect to server
+01-02T02:17:55 ❌ régions Yangon Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
+01-02T02:17:56 ❌ régions Jinan Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
+01-02T02:17:57 ❌ régions Chennai Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
+01-02T02:17:58 ❌ régions Zhengzhou Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1050 ms: Could not connect to server
+01-02T02:17:59 ❌ régions Changchun Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1033 ms: Could not connect to server
+01-02T02:18:00 ❌ régions Dalian Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
+01-02T02:18:01 ❌ régions Chittagong Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1033 ms: Could not connect to server
+01-02T02:18:02 ❌ régions Abidjan Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:18:03 ❌ régions Kano Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:18:04 ❌ régions Ibadan Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:18:05 ❌ régions Kabul Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
+01-02T02:18:06 ❌ régions Caracas Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
+01-02T02:18:07 ❌ régions Kyiv Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
+01-02T02:18:08 ❌ régions Luanda Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
+01-02T02:18:09 ❌ régions Quezon City Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1067 ms: Could not connect to server
+01-02T02:18:10 ❌ régions Addis Ababa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1050 ms: Could not connect to server
+01-02T02:18:11 ❌ régions Nairobi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:18:12 ❌ régions Salvador Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
+01-02T02:18:14 ❌ régions Dar es Salaam Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
+01-02T02:18:15 ❌ régions Basrah Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
+01-02T02:18:16 ❌ régions Mogadishu Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:18:17 ❌ régions Faisalabad Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
+01-02T02:18:18 ❌ régions Dakar Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
+01-02T02:18:19 ❌ régions Fortaleza Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:18:20 ❌ régions Cali Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1069 ms: Could not connect to server
+01-02T02:18:21 ❌ régions Surabaya Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
+01-02T02:18:22 ❌ régions Mashhad Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1016 ms: Could not connect to server
+01-02T02:18:23 ❌ régions Houston Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
+01-02T02:18:24 ❌ régions Queens Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:18:25 ❌ régions Maracaibo Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:18:26 ❌ régions Brasília Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:18:27 ❌ régions Santo Domingo Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:18:28 ❌ régions Nagoya Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
+01-02T02:18:29 ❌ régions Al Mawşil al Jadīdah Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:18:30 ❌ régions Almaty Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:18:32 ❌ régions Medellín Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1718 ms: Could not connect to server
+01-02T02:18:33 ❌ régions Tashkent Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
+01-02T02:18:34 ❌ régions Algiers Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
+01-02T02:18:35 ❌ régions Khartoum Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
+01-02T02:18:36 ❌ régions Accra Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1053 ms: Could not connect to server
+01-02T02:18:37 ❌ régions Guayaquil Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:18:38 ❌ régions Sanaa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:18:39 ❌ régions Beirut Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
+01-02T02:18:40 ❌ régions Perth Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1073 ms: Could not connect to server
+01-02T02:18:41 ❌ régions Sapporo Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:18:42 ❌ régions Camayenne Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
+01-02T02:18:43 ❌ régions Maracay Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:18:44 ❌ régions Rawalpindi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1027 ms: Could not connect to server
+01-02T02:18:45 ❌ régions Curitiba Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1027 ms: Could not connect to server
+01-02T02:18:46 ❌ régions Bandung Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
+01-02T02:18:48 ❌ régions Manaus Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
+01-02T02:18:49 ❌ régions Kaduna Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1050 ms: Could not connect to server
+01-02T02:18:50 ❌ régions Phnom Penh Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1261 ms: Could not connect to server
+01-02T02:18:51 ❌ régions Philadelphia Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
+01-02T02:18:52 ❌ régions Phoenix Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
+01-02T02:18:53 ❌ régions Isfahan Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:18:54 ❌ régions Harare Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
+01-02T02:18:55 ❌ régions Bekasi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
+01-02T02:18:56 ❌ régions Asunción Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
+01-02T02:18:57 ❌ régions Recife Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1069 ms: Could not connect to server
+01-02T02:18:58 ❌ régions San Antonio Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1031 ms: Could not connect to server
+01-02T02:18:59 ❌ régions Kumasi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:19:00 ❌ régions Karaj Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
+01-02T02:19:01 ❌ régions Kathmandu Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:19:02 ❌ régions Multan Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
+01-02T02:19:03 ❌ régions Kharkiv Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:19:04 ❌ régions Tabriz Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1069 ms: Could not connect to server
+01-02T02:19:06 ❌ régions Belém Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
+01-02T02:19:07 ❌ régions Quito Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
+01-02T02:19:08 ❌ régions Fukuoka Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1052 ms: Could not connect to server
+01-02T02:19:09 ❌ régions Antananarivo Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
+01-02T02:19:10 ❌ régions Hyderabad Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
+01-02T02:19:11 ❌ régions Valencia Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
+01-02T02:19:12 ❌ régions Gujranwala Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:19:13 ❌ régions Barranquilla Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
+01-02T02:19:14 ❌ régions Lubumbashi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1067 ms: Could not connect to server
+01-02T02:19:15 ❌ régions Porto Alegre Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1069 ms: Could not connect to server
+01-02T02:19:16 ❌ régions Tangerang Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
+01-02T02:19:17 ❌ régions Santa Cruz de la Sierra Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
+01-02T02:19:18 ❌ régions Kampala Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:19:19 ❌ régions Khulna Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:19:20 ❌ régions Douala Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
+01-02T02:19:21 ❌ régions Makassar Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:19:22 ❌ régions Juárez Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1027 ms: Could not connect to server
+01-02T02:19:23 ❌ régions South Tangerang Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:19:24 ❌ régions Dallas Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
+01-02T02:19:25 ❌ régions Yaoundé Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1058 ms: Could not connect to server
+01-02T02:19:26 ❌ régions Bamako Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:19:28 ❌ régions Semarang Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1069 ms: Could not connect to server
+01-02T02:19:29 ❌ régions Amman Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:19:30 ❌ régions Budta Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
+01-02T02:19:31 ❌ régions Lusaka Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1070 ms: Could not connect to server
+01-02T02:19:32 ❌ régions Shiraz Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1027 ms: Could not connect to server
+01-02T02:19:33 ❌ régions Port-au-Prince Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1068 ms: Could not connect to server
+01-02T02:19:34 ❌ régions Adelaide Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1028 ms: Could not connect to server
+01-02T02:19:35 ❌ régions Peshawar Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
+01-02T02:19:36 ❌ régions Davao Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1018 ms: Could not connect to server
+01-02T02:19:37 ❌ régions Mandalay Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:19:38 ❌ régions Santiago de los Caballeros Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
+01-02T02:19:39 ❌ régions Depok Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1040 ms: Could not connect to server
+01-02T02:19:40 ❌ régions Maputo Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
+01-02T02:19:41 ❌ régions Goiânia Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1077 ms: Could not connect to server
+01-02T02:19:42 ❌ régions Tripoli Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1027 ms: Could not connect to server
+01-02T02:19:43 ❌ régions Port Harcourt Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1022 ms: Could not connect to server
+01-02T02:19:44 ❌ régions Benin City Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1018 ms: Could not connect to server
+01-02T02:19:45 ❌ régions Baku Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
+01-02T02:19:46 ❌ régions Maiduguri Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
+01-02T02:19:47 ❌ régions Yerevan Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:19:48 ❌ régions Ouagadougou Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1045 ms: Could not connect to server
+01-02T02:19:49 ❌ régions Sendai Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:19:51 ❌ régions Tbilisi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
+01-02T02:19:52 ❌ régions Dnipro Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1046 ms: Could not connect to server
+01-02T02:19:53 ❌ régions Donetsk Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:19:54 ❌ régions Calgary Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
+01-02T02:19:55 ❌ régions Odessa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1030 ms: Could not connect to server
+01-02T02:19:56 ❌ régions Kitakyushu Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
+01-02T02:19:57 ❌ régions Austin Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:19:58 ❌ régions Columbus Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
+01-02T02:19:59 ❌ régions Fort Worth Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1041 ms: Could not connect to server
+01-02T02:20:00 ❌ régions Charlotte Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
+01-02T02:20:01 ❌ régions Ottawa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1026 ms: Could not connect to server
+01-02T02:20:02 ❌ régions Edmonton Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:20:03 ❌ régions Shizuoka Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1049 ms: Could not connect to server
+01-02T02:20:04 ❌ régions Denver Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:20:05 ❌ régions Kumamoto Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:20:06 ❌ régions Detroit Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:20:07 ❌ régions Memphis Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1043 ms: Could not connect to server
+01-02T02:20:08 ❌ régions Portland Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
+01-02T02:20:09 ❌ régions Winnipeg Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
+01-02T02:20:10 ❌ régions Oklahoma City Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1018 ms: Could not connect to server
+01-02T02:20:11 ❌ régions Hamamatsu Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1025 ms: Could not connect to server
+01-02T02:20:12 ❌ régions Milwaukee Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
+01-02T02:20:13 ❌ régions Gold Coast Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:20:14 ❌ régions Hachiōji Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1042 ms: Could not connect to server
+01-02T02:20:15 ❌ régions Albuquerque Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1032 ms: Could not connect to server
+01-02T02:20:17 ❌ régions Kagoshima Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:20:18 ❌ régions Tucson Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1028 ms: Could not connect to server
+01-02T02:20:19 ❌ régions Nashville Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:20:20 ❌ régions Niigata Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1041 ms: Could not connect to server
+01-02T02:20:21 ❌ régions Kansas City Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
+01-02T02:20:22 ❌ régions Mesa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:20:23 ❌ régions Atlanta Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:20:24 ❌ régions Kanazawa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
+01-02T02:20:25 ❌ régions Colorado Springs Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1027 ms: Could not connect to server
+01-02T02:20:26 ❌ régions Virginia Beach Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
+01-02T02:20:27 ❌ régions Raleigh Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
+01-02T02:20:28 ❌ régions Ōita Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1069 ms: Could not connect to server
+01-02T02:20:29 ❌ régions Omaha Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1049 ms: Could not connect to server
+01-02T02:20:30 ❌ régions Yokosuka Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1019 ms: Could not connect to server
+01-02T02:20:31 ❌ régions Minneapolis Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
+01-02T02:20:32 ❌ régions Nagasaki Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
+01-02T02:20:33 ❌ régions Tulsa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
+curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
+01-02T02:20:33 387 villes à faire, 0 régions

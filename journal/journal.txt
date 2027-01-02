@@ -1,8 +1,3 @@
-01-02T04:46:47    … overpass.kumi.systems 1 s http 504
-01-02T04:46:47    … overpass-api.de 0 s fetch failed
-01-02T04:47:07    … overpass.private.coffee 0 s http 504
-01-02T04:47:26    … overpass.private.coffee 0 s http 504
-01-02T04:47:33    … overpass.private.coffee 1 s http 504
 01-02T04:48:17    … overpass.kumi.systems 32 s http 504
 01-02T04:48:17 ✅ Essen : {"train":48,"bus":45,"bateau":7} (incomplet) · 633 Ko · 112 s
 01-02T04:53:27    … overpass-api.de 2 s fetch failed
@@ -398,3 +393,8 @@
 01-02T09:15:17 ⬇️ sachsen 272 Mo, 98 s
 01-02T09:15:52 ✅ Gera : {"tram":4,"train":18,"bus":35} · 680 Ko · 0 s
 01-02T09:17:06 ⬇️ dolnoslaskie 184 Mo, 74 s
+01-02T09:17:56 ⬇️ liberecky 47 Mo, 19 s
+01-02T09:19:08 ⬇️ lubuskie 64 Mo, 42 s
+01-02T09:20:09 ⬇️ ustecky 113 Mo, 31 s
+01-02T09:20:43 ✅ Görlitz : {"tram":2,"train":14,"bus":16,"bateau":2} · 205 Ko · 0 s
+01-02T09:20:47 ✅ Cottbus : {"tram":4,"train":14,"bus":36,"bateau":5} · 372 Ko · 0 s

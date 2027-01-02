@@ -6,7 +6,7 @@ import { metres, trace } from './trajets.js?v=15';
 import { TYPES as TP, trouve, portion, regional, depuisR, ligneEntre, liaisonPrete, regionalPret, minE, minutesR, attente } from './transports.js?v=17';
 import { jours, memeVille, aeroports } from './voyage.js?v=23';
 import { arrivee, ecartH } from './fuseaux.js?v=1';
-import { liaison, durees } from './liaisons.js?v=4';
+import { liaison, durees } from './liaisons.js?v=5';
 const DEBUT = 9.5 * 60, FIN = 18.5 * 60, PAR_JOUR = 5;
 export function simulation(C) {
   const { map, $, esc, ouvre, toast, lire, ranger, badge } = C, T = C.voyage, K = 'labo-simu-' + T.id; let S = lire(K) || {}, course = 0, auto = false; S = { jours: S.jours || {}, mode: S.mode || {}, sans: S.sans || {}, perso: S.perso || T.gens.map((_, i) => i), tard: S.tard || {}, fini: S.fini || Object.fromEntries(Object.keys(S.jours || {}).map(d => [d, 1])), visite: S.visite || {}, repas: S.repas || {}, log: S.log || {}, tout: S.tout || {}, plus: S.plus || {}, cote: S.cote || {}, libre: S.libre || {}, tps: S.tps || {}, heure: S.heure || {}, duree: S.duree || {}, arr: S.arr || {}, deb: S.deb || {}, trj: S.trj || {}, qui: S.qui || {} }; const sauve = () => ranger(K, S);

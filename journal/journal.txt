@@ -1,8 +1,3 @@
-01-02T02:19:04 ❌ régions Tabriz Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1069 ms: Could not connect to server
-01-02T02:19:06 ❌ régions Belém Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
-01-02T02:19:07 ❌ régions Quito Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1051 ms: Could not connect to server
 01-02T02:19:08 ❌ régions Fukuoka Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1052 ms: Could not connect to server
@@ -398,3 +393,8 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T07:17:24 ✅ Menton : {"tram":4,"train":9,"bus":37,"bateau":4} · 447 Ko · 0 s
 01-02T07:17:33 ✅ Monaco : {"tram":4,"train":13,"bus":53,"bateau":9} · 735 Ko · 0 s
 01-02T07:17:37 ✅ Sanremo : {"train":7,"bus":6,"bateau":1} · 126 Ko · 0 s
+01-02T07:19:07 ⬇️ poitou-charentes 232 Mo, 88 s
+01-02T07:21:42 ⬇️ pays-de-la-loire 376 Mo, 126 s
+01-02T07:22:15 ✅ La Rochelle : {"train":5,"bus":40,"bateau":12} · 411 Ko · 0 s
+01-02T07:22:17 ✅ Angers : {"tram":3,"train":4,"bus":56,"bateau":1} · 572 Ko · 0 s
+01-02T07:22:18 ✅ Poitiers : {"train":7,"bus":23,"bateau":1} · 217 Ko · 0 s

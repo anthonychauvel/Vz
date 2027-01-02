@@ -1,15 +1,3 @@
-01-02T07:11:15 ✅ Toulon : {"tram":1,"train":7,"bus":38,"bateau":20,"cable":1} · 473 Ko · 0 s
-01-02T07:11:17 ⬇️ monaco 1 Mo, 2 s
-01-02T07:16:36 ⬇️ alps 2351 Mo, 288 s
-01-02T07:17:14 ✅ Antibes : {"tram":4,"train":10,"bus":20,"bateau":15} · 284 Ko · 0 s
-01-02T07:17:24 ✅ Menton : {"tram":4,"train":9,"bus":37,"bateau":4} · 447 Ko · 0 s
-01-02T07:17:33 ✅ Monaco : {"tram":4,"train":13,"bus":53,"bateau":9} · 735 Ko · 0 s
-01-02T07:17:37 ✅ Sanremo : {"train":7,"bus":6,"bateau":1} · 126 Ko · 0 s
-01-02T07:19:07 ⬇️ poitou-charentes 232 Mo, 88 s
-01-02T07:21:42 ⬇️ pays-de-la-loire 376 Mo, 126 s
-01-02T07:22:15 ✅ La Rochelle : {"train":5,"bus":40,"bateau":12} · 411 Ko · 0 s
-01-02T07:22:17 ✅ Angers : {"tram":3,"train":4,"bus":56,"bateau":1} · 572 Ko · 0 s
-01-02T07:22:18 ✅ Poitiers : {"train":7,"bus":23,"bateau":1} · 217 Ko · 0 s
 01-02T07:24:33 ⬇️ aquitaine 299 Mo, 133 s
 01-02T07:25:20 ⬇️ navarra 38 Mo, 17 s
 01-02T07:26:01 ⬇️ pais-vasco 70 Mo, 12 s
@@ -398,3 +386,15 @@
 01-02T10:29:58 ⬇️ cumbria 46 Mo, 31 s
 01-02T10:31:33 ⬇️ greater-manchester 53 Mo, 65 s
 01-02T10:32:06 ✅ Blackpool : {"tram":1,"train":10,"bus":19,"bateau":4} · 179 Ko · 0 s
+01-02T10:32:09 ✅ Windermere : {"train":5,"bus":7,"bateau":12} · 124 Ko · 0 s
+01-02T10:32:12 ✅ Preston : {"tram":3,"train":13,"bus":38,"bateau":3} · 389 Ko · 0 s
+01-02T10:32:15 ✅ Blackburn : {"tram":7,"train":16,"bus":26} · 295 Ko · 0 s
+01-02T10:33:04 ⬇️ cheshire 39 Mo, 50 s
+01-02T10:33:47 ⬇️ shropshire 25 Mo, 13 s
+01-02T10:34:40 ⬇️ staffordshire 31 Mo, 22 s
+01-02T10:35:13 ✅ Chester : {"tram":1,"train":25,"bus":42,"bateau":3} · 566 Ko · 0 s
+01-02T10:35:15 ✅ Wolverhampton : {"tram":3,"train":14,"bus":59,"bateau":1} · 744 Ko · 0 s
+01-02T10:35:19 ✅ Wigan : {"tram":11,"train":34,"bus":26,"bateau":3} · 443 Ko · 0 s
+01-02T10:35:22 ✅ Warrington : {"tram":10,"train":37,"bus":16,"bateau":3} · 375 Ko · 0 s
+01-02T10:35:25 ✅ Telford : {"tram":1,"train":14,"bus":5} · 123 Ko · 0 s
+01-02T10:35:42 ⬇️ tyne-and-wear 20 Mo, 17 s

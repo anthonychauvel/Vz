@@ -1,9 +1,3 @@
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
-01-02T02:19:11 ❌ régions Valencia Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1024 ms: Could not connect to server
-01-02T02:19:12 ❌ régions Gujranwala Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
-01-02T02:19:13 ❌ régions Barranquilla Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1044 ms: Could not connect to server
 01-02T02:19:14 ❌ régions Lubumbashi Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1067 ms: Could not connect to server
@@ -398,3 +392,9 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T07:26:34 ✅ Biarritz : {"train":7,"bus":56,"bateau":3} · 574 Ko · 0 s
 01-02T07:26:36 ✅ Pau : {"train":6,"bus":50} · 396 Ko · 0 s
 01-02T07:26:38 ✅ Arcachon : {"train":2,"bus":15,"bateau":8} · 366 Ko · 0 s
+01-02T07:27:35 ⬇️ bretagne 332 Mo, 56 s
+01-02T07:28:59 ⬇️ basse-normandie 145 Mo, 54 s
+01-02T07:29:31 ✅ Saint-Malo : {"train":4,"bus":19,"bateau":8} · 214 Ko · 0 s
+01-02T07:29:33 ✅ Dinan : {"train":6,"bus":13,"bateau":6} · 146 Ko · 0 s
+01-02T07:29:35 ✅ Quimper : {"train":3,"bus":47,"bateau":7} · 459 Ko · 0 s
+01-02T07:29:37 ✅ Concarneau : {"train":3,"bus":12,"bateau":9} · 120 Ko · 0 s

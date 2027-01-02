@@ -1,11 +1,3 @@
-01-02T09:04:34 ✅ Füssen : {"train":9,"bus":17,"bateau":12} · 783 Ko · 0 s
-01-02T09:04:43 ✅ Garmisch-Partenkirchen : {"tram":7,"train":11,"bus":19,"bateau":23,"cable":2} · 489 Ko · 0 s
-01-02T09:04:49 ✅ Berchtesgaden : {"train":16,"bus":14,"bateau":10} · 181 Ko · 0 s
-01-02T09:04:57 ✅ Lindau : {"tram":1,"train":30,"bus":47,"bateau":37,"cable":3} · 553 Ko · 0 s
-01-02T09:05:03 ✅ Zell am See : {"train":5,"bus":13,"bateau":9} · 195 Ko · 0 s
-01-02T09:05:08 ✅ Kitzbühel : {"train":8,"bus":9,"cable":1} · 184 Ko · 0 s
-01-02T09:05:11 ✅ Gmunden : {"tram":1,"train":13,"bus":24,"bateau":14,"cable":1} · 354 Ko · 0 s
-01-02T09:05:14 ✅ Melk : {"train":11,"bus":17,"bateau":3} · 439 Ko · 0 s
 01-02T09:05:16 ✅ Hallstatt : {"train":3,"bus":10,"bateau":22,"cable":1} · 127 Ko · 0 s
 01-02T09:05:58 ⬇️ freiburg-regbez 162 Mo, 42 s
 01-02T09:06:33 ✅ Konstanz : {"tram":1,"train":33,"bus":44,"bateau":88} · 582 Ko · 0 s
@@ -398,3 +390,11 @@
 01-02T16:44:59 ✅ Sighișoara : {} · 0 Ko · 0 s
 01-02T16:45:24 ⬇️ moldova 102 Mo, 25 s
 01-02T16:45:56 ✅ Iaşi : {"tram":9,"train":1,"bus":19} · 97 Ko · 0 s
+01-02T16:48:33 ⬇️ turkey 659 Mo, 156 s
+01-02T16:49:06 ✅ Rhodes : {"bus":6,"bateau":10} · 36 Ko · 0 s
+01-02T16:49:09 ✅ Kos : {"bus":9,"bateau":30} · 50 Ko · 0 s
+01-02T16:49:10 ✅ Göreme : {"bus":5} · 17 Ko · 0 s
+01-02T16:49:11 ✅ Nevşehir : {"bus":5} · 14 Ko · 0 s
+01-02T16:49:13 ✅ Bodrum : {"bus":2,"bateau":21} · 25 Ko · 0 s
+01-02T16:49:14 ✅ Fethiye : {"bus":15,"bateau":4} · 89 Ko · 0 s
+01-02T16:49:16 ✅ Marmaris : {"bateau":3} · 3 Ko · 0 s

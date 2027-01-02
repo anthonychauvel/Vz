@@ -1,8 +1,3 @@
-01-02T02:18:27 ❌ régions Santo Domingo Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
-01-02T02:18:28 ❌ régions Nagoya Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1048 ms: Could not connect to server
-01-02T02:18:29 ❌ régions Al Mawşil al Jadīdah Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
 01-02T02:18:30 ❌ régions Almaty Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1047 ms: Could not connect to server
@@ -398,3 +393,8 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T05:59:15    … overpass-api.de 0 s fetch failed
 01-02T05:59:16    … overpass.private.coffee 1 s http 504
 01-02T06:00:03 ✅ Stoke-on-Trent : {"bateau":1} (incomplet) · 1 Ko · 105 s
+01-02T06:05:37    … overpass.kumi.systems 2 s http 504
+01-02T06:06:03    … overpass.kumi.systems 0 s http 504
+01-02T06:06:10    … overpass.kumi.systems 1 s http 504
+01-02T06:06:22    … overpass-api.de 0 s fetch failed
+01-02T06:06:37 ✅ Brno : {"tram":11,"train":9,"bateau":1,"cable":1} (incomplet) · 116 Ko · 86 s

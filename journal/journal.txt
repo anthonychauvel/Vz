@@ -1,13 +1,3 @@
-01-02T02:20:18 ❌ régions Tucson Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1028 ms: Could not connect to server
-01-02T02:20:19 ❌ régions Nashville Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
-01-02T02:20:20 ❌ régions Niigata Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1041 ms: Could not connect to server
-01-02T02:20:21 ❌ régions Kansas City Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Could not connect to server
-01-02T02:20:22 ❌ régions Mesa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
-curl: (7) Failed to connect to download.geofabrik.de port 443 after 1021 ms: Could not connect to server
 01-02T02:20:23 ❌ régions Atlanta Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
 curl: (7) Failed to connect to download.geofabrik.de port 443 after 1023 ms: Could not connect to server
 01-02T02:20:24 ❌ régions Kanazawa Command failed: curl -sSfL --retry 4 --retry-delay 20 --connect-timeout 30 --speed-limit 20000 --speed-time 120 --max-time 2400 -A Vezoria-lignes/1 (+https://github.com/anthonychauvel/Vz) -o /home/runner/work/_temp/extraits/index.json https://download.geofabrik.de/index-v1.json
@@ -398,3 +388,13 @@ curl: (7) Failed to connect to download.geofabrik.de port 443 after 1020 ms: Cou
 01-02T08:41:21 ⬇️ niedersachsen 514 Mo, 62 s
 01-02T08:41:55 ✅ Groningen : {"train":8,"bus":52,"bateau":6} · 475 Ko · 0 s
 01-02T08:41:58 ✅ Hannover : {"tram":15,"train":20,"bus":18,"bateau":7} · 271 Ko · 0 s
+01-02T08:42:21 ⬇️ karlsruhe-regbez 157 Mo, 22 s
+01-02T08:43:37 ⬇️ hessen 350 Mo, 46 s
+01-02T08:44:30 ⬇️ stuttgart-regbez 214 Mo, 22 s
+01-02T08:45:20 ⬇️ unterfranken 105 Mo, 20 s
+01-02T08:45:57 ✅ Heidelberg : {"tram":24,"train":35,"bus":47,"bateau":2} · 645 Ko · 1 s
+01-02T08:46:04 ✅ Mannheim : {"tram":23,"train":34,"bus":49,"bateau":3} · 540 Ko · 1 s
+01-02T08:46:10 ✅ Mayence : {"metro":10,"tram":27,"train":57,"bus":72,"bateau":11} · 1191 Ko · 1 s
+01-02T08:46:16 ✅ Wiesbaden : {"metro":9,"tram":26,"train":51,"bus":50,"bateau":10} · 851 Ko · 1 s
+01-02T08:46:22 ✅ Darmstadt : {"metro":9,"tram":26,"train":58,"bus":35,"bateau":5} · 670 Ko · 1 s
+01-02T08:46:26 ✅ Heilbronn : {"tram":3,"train":25,"bus":32} · 418 Ko · 0 s

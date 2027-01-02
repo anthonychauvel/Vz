@@ -1,6 +1,3 @@
-01-02T10:34:40 ⬇️ staffordshire 31 Mo, 22 s
-01-02T10:35:13 ✅ Chester : {"tram":1,"train":25,"bus":42,"bateau":3} · 566 Ko · 0 s
-01-02T10:35:15 ✅ Wolverhampton : {"tram":3,"train":14,"bus":59,"bateau":1} · 744 Ko · 0 s
 01-02T10:35:19 ✅ Wigan : {"tram":11,"train":34,"bus":26,"bateau":3} · 443 Ko · 0 s
 01-02T10:35:22 ✅ Warrington : {"tram":10,"train":37,"bus":16,"bateau":3} · 375 Ko · 0 s
 01-02T10:35:25 ✅ Telford : {"tram":1,"train":14,"bus":5} · 123 Ko · 0 s
@@ -398,3 +395,6 @@
 01-02T18:44:12 ✅ Rishikesh : {"bateau":1} · 1 Ko · 0 s
 01-02T18:49:08 ⬇️ western-zone 226 Mo, 294 s
 01-02T18:49:39 ✅ Panaji : {"train":3,"bateau":14} · 16 Ko · 0 s
+01-02T18:50:57 ⬇️ pakistan 160 Mo, 77 s
+01-02T18:51:28 ❌ Amritsar : aucune ligne
+01-02T18:51:28 ✅ Karachi : {"train":4,"bateau":5} · 7 Ko · 0 s

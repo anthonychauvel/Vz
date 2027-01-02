@@ -45,7 +45,7 @@ button{cursor:pointer;touch-action:manipulation}
 .lignes{display:flex;flex-wrap:wrap;gap:4px;max-height:148px;overflow:auto}.lignes button{min-width:44px;min-height:44px;padding:4px;border:0;background:none}
 .lg{display:inline-block;min-width:30px;padding:3px 7px;border-radius:7px;font-weight:700;font-size:14px;text-align:center}
 #iti{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#iti label{font-size:13px;font-weight:600}#iti select{display:block;width:100%;height:46px;margin-top:3px;padding:0 8px;border:1.5px solid #b9c3d6;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:16px}#iti .act{grid-column:1/-1}
-#fiche .petit{margin:10px 0 0;font-size:13px}.lien{min-height:32px;padding:0 4px;border:0;background:none;color:#1d4ed8;text-decoration:underline;font-size:13px}
+#fiche .petit{margin:10px 0 0;font-size:13px}.lien{min-height:32px;padding:0 4px;border:0;background:none;color:#1d4ed8;text-decoration:underline;font-size:13px;white-space:nowrap}
 .arrets{max-height:170px;overflow:auto;margin:0 0 12px;padding-left:28px;font-size:14px;line-height:1.7}
 .iti{display:grid;gap:8px;margin-bottom:10px}.iti>*{display:flex;gap:12px;align-items:flex-start;width:100%;padding:10px;border:1.5px solid #d6ddea;border-radius:12px;background:#fff;color:inherit;text-align:left;font-size:14px;line-height:1.6}.iti b{min-width:52px}.iti small{display:block;color:#55607a}
 .iti>button.top{border-color:#1d4ed8;background:#eff5ff}.iti>*>span{flex:1}.iti em{align-self:center;padding:2px 8px;border-radius:8px;background:#1d4ed8;color:#fff;font-style:normal;font-size:12px}

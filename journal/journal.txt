@@ -1,9 +1,3 @@
-01-02T08:15:41 ⬇️ kent 55 Mo, 34 s
-01-02T08:16:14 ✅ Calais : {"train":10,"bus":25,"bateau":5} · 284 Ko · 0 s
-01-02T08:16:26 ⬇️ limburg 101 Mo, 12 s
-01-02T08:17:00 ✅ Liège : {"tram":1,"train":18,"bus":51,"bateau":2} · 771 Ko · 0 s
-01-02T08:17:12 ⬇️ zeeland 45 Mo, 12 s
-01-02T08:17:47 ✅ Malines : {"metro":4,"tram":27,"train":32,"bus":50,"bateau":17} · 739 Ko · 1 s
 01-02T08:26:11 ⬇️ britain-and-ireland 2669 Mo, 503 s
 01-02T08:26:52 ✅ Ostende : {"tram":1,"train":15,"bus":20,"bateau":5} · 202 Ko · 0 s
 01-02T08:27:32 ⬇️ koeln-regbez 226 Mo, 38 s
@@ -398,3 +392,9 @@
 01-02T16:03:55 ✅ Olomouc : {"tram":7,"train":5,"bus":10} · 70 Ko · 0 s
 01-02T16:04:01 ✅ Tychy : {"tram":24,"train":30,"bus":40} · 617 Ko · 1 s
 01-02T16:04:21 ⬇️ liberecky 47 Mo, 20 s
+01-02T16:06:12 ⬇️ stredocesky 183 Mo, 80 s
+01-02T16:07:37 ⬇️ dolnoslaskie 184 Mo, 55 s
+01-02T16:08:41 ⬇️ kralovehradecky 61 Mo, 33 s
+01-02T16:09:16 ✅ Liberec : {"tram":4,"train":12,"bus":57,"bateau":2} · 547 Ko · 0 s
+01-02T16:09:21 ✅ Most : {"tram":4,"train":20,"bus":14,"bateau":3} · 239 Ko · 0 s
+01-02T16:09:24 ✅ Wałbrzych : {"train":6,"bus":12,"bateau":1} · 163 Ko · 0 s

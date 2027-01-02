@@ -1,14 +1,3 @@
-01-02T05:41:22    … overpass.private.coffee 0 s http 504
-01-02T05:41:28    … overpass.private.coffee 1 s http 504
-01-02T05:41:41    … overpass.kumi.systems 1 s http 504
-01-02T05:41:41    … overpass-api.de 0 s fetch failed
-01-02T05:42:19    … overpass.private.coffee 0 s http 504
-01-02T05:42:26    … overpass.private.coffee 1 s http 504
-01-02T05:42:38    … overpass.kumi.systems 1 s http 504
-01-02T05:42:38 ✅ Murcia : {"tram":2,"bus":58} (incomplet) · 685 Ko · 80 s
-01-02T05:47:48    … overpass-api.de 2 s fetch failed
-01-02T05:47:55    … overpass.private.coffee 1 s http 504
-01-02T05:49:10 ✅ Szczecin : {"tram":11,"train":5,"bus":50,"bateau":4} · 410 Ko · 84 s
 01-02T05:51:01 ✅ Bochum : {"metro":19,"tram":36,"train":52,"bus":41,"bateau":21} · 923 Ko · 102 s
 01-02T05:51:17    … overpass.kumi.systems 0 s http 504
 01-02T05:51:29    … overpass.kumi.systems 0 s http 504
@@ -398,3 +387,14 @@
 01-02T09:50:52 ✅ Coimbra : {"train":20,"bus":80} · 693 Ko · 0 s
 01-02T09:50:54 ✅ Aveiro : {"train":21,"bus":20,"bateau":2} · 221 Ko · 0 s
 01-02T09:50:57 ✅ Braga : {"tram":2,"train":18,"bus":41} · 276 Ko · 0 s
+01-02T09:51:01 ✅ Guimarães : {"tram":7,"train":37,"bus":10} · 263 Ko · 0 s
+01-02T09:51:02 ✅ Faro : {"train":8,"bus":12,"bateau":12} · 139 Ko · 0 s
+01-02T09:51:03 ✅ Lagos : {"train":6,"bus":15} · 141 Ko · 0 s
+01-02T09:51:05 ✅ Albufeira : {"train":8,"bus":10,"bateau":2} · 142 Ko · 0 s
+01-02T09:51:07 ✅ Tavira : {"train":8,"bus":2,"bateau":16} · 65 Ko · 0 s
+01-02T09:51:09 ✅ Nazaré : {"tram":1,"train":12,"bus":5,"bateau":1} · 101 Ko · 0 s
+01-02T09:51:10 ✅ Óbidos : {"tram":1,"train":12,"bus":5,"bateau":1} · 90 Ko · 0 s
+01-02T09:51:12 ✅ Funchal : {"bus":67,"bateau":1} · 1057 Ko · 0 s
+01-02T09:51:47 ⬇️ asturias 37 Mo, 36 s
+01-02T09:52:19 ✅ Oviedo : {"train":14,"bus":39} · 314 Ko · 0 s
+01-02T09:52:21 ✅ Gijón : {"train":14,"bus":24} · 243 Ko · 0 s

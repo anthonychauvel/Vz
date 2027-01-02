@@ -1,10 +1,3 @@
-01-02T07:43:33 ✅ Cergy-Pontoise : {"metro":16,"tram":14,"train":33,"bus":42,"bateau":17} · 831 Ko · 1 s
-01-02T07:43:41 ✅ Saint-Quentin-en-Yvelines : {"metro":17,"tram":14,"train":21,"bus":36,"bateau":13} · 700 Ko · 1 s
-01-02T07:43:48 ✅ Noisy-le-Grand : {"metro":18,"tram":16,"train":24,"bus":31,"bateau":21,"cable":1} · 686 Ko · 1 s
-01-02T07:44:02 ⬇️ aragon 97 Mo, 14 s
-01-02T07:44:35 ✅ Lourdes : {"train":6,"bus":10} · 208 Ko · 0 s
-01-02T07:46:35 ⬇️ cataluna 276 Mo, 120 s
-01-02T07:47:08 ✅ Perpignan : {"train":33,"bus":51,"bateau":1} · 811 Ko · 0 s
 01-02T07:47:11 ✅ Collioure : {"train":35,"bus":6,"bateau":1} · 241 Ko · 0 s
 01-02T07:47:13 ✅ Gérone : {"train":3,"bus":35,"bateau":2} · 355 Ko · 0 s
 01-02T07:47:16 ✅ Figueres : {"train":14,"bus":17,"bateau":1} · 175 Ko · 0 s
@@ -398,3 +391,10 @@
 01-02T11:56:22 ✅ Voss : {"train":1,"bus":7,"bateau":3} · 61 Ko · 0 s
 01-02T12:09:12 ⬇️ finland 783 Mo, 769 s
 01-02T12:09:43 ✅ Rovaniemi : {"bus":4} · 26 Ko · 0 s
+01-02T12:10:37 ⬇️ iceland 65 Mo, 53 s
+01-02T12:11:08 ✅ Akureyri : {"bus":11,"bateau":1} · 61 Ko · 0 s
+01-02T12:11:08 ✅ Húsavík : {"bus":2,"bateau":1} · 8 Ko · 0 s
+01-02T12:11:09 ✅ Keflavík : {"bus":7} · 47 Ko · 0 s
+01-02T12:11:09 ✅ Vík : {"bus":1} · 5 Ko · 0 s
+01-02T12:13:39 ⬇️ estonia 126 Mo, 150 s
+01-02T12:14:10 ✅ Tartu : {"train":4,"bus":47} · 207 Ko · 0 s

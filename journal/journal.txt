@@ -1,9 +1,3 @@
-01-02T08:43:37 ⬇️ hessen 350 Mo, 46 s
-01-02T08:44:30 ⬇️ stuttgart-regbez 214 Mo, 22 s
-01-02T08:45:20 ⬇️ unterfranken 105 Mo, 20 s
-01-02T08:45:57 ✅ Heidelberg : {"tram":24,"train":35,"bus":47,"bateau":2} · 645 Ko · 1 s
-01-02T08:46:04 ✅ Mannheim : {"tram":23,"train":34,"bus":49,"bateau":3} · 540 Ko · 1 s
-01-02T08:46:10 ✅ Mayence : {"metro":10,"tram":27,"train":57,"bus":72,"bateau":11} · 1191 Ko · 1 s
 01-02T08:46:16 ✅ Wiesbaden : {"metro":9,"tram":26,"train":51,"bus":50,"bateau":10} · 851 Ko · 1 s
 01-02T08:46:22 ✅ Darmstadt : {"metro":9,"tram":26,"train":58,"bus":35,"bateau":5} · 670 Ko · 1 s
 01-02T08:46:26 ✅ Heilbronn : {"tram":3,"train":25,"bus":32} · 418 Ko · 0 s
@@ -398,3 +392,9 @@
 01-02T16:33:44 ✅ Plitvice : {"train":1,"bus":8,"bateau":1} · 44 Ko · 0 s
 01-02T16:36:03 ⬇️ serbia 246 Mo, 139 s
 01-02T16:36:37 ✅ Osijek : {"tram":2,"train":8,"bus":10,"bateau":2} · 100 Ko · 0 s
+01-02T16:36:44 ⬇️ montenegro 35 Mo, 5 s
+01-02T16:37:16 ✅ Kotor : {"train":6,"bus":4,"bateau":2} · 22 Ko · 0 s
+01-02T16:37:17 ✅ Budva : {"train":6,"bus":5,"bateau":3} · 33 Ko · 0 s
+01-02T16:37:19 ✅ Herceg Novi : {"bus":3,"bateau":6} · 13 Ko · 0 s
+01-02T16:37:27 ⬇️ albania 55 Mo, 8 s
+01-02T16:37:59 ✅ Podgorica : {"train":6,"bus":7,"bateau":1} · 45 Ko · 0 s

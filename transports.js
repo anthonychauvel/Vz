@@ -43,7 +43,7 @@ const lis = async (f, ms, D = DEPOTS) => { for (const d of D) try { const r = aw
 const SOM = {}, sommaire = (n, D) => SOM[n] = SOM[n] || lis('index.json', 6000, D).then(S => { if (!S || !S.villes) { setTimeout(() => delete SOM[n], 60000); return null; } return S; });
 // la copie de l’appli d’abord ; une ville toute neuve n’est parfois encore que chez le robot
 export async function prete(ville, g) { let v = null; for (const [n, D] of [[0, DEPOTS.slice(0, 1)], [1, DEPOTS.slice(1)]]) { const S = await sommaire(n, D), x = S && S.villes.map(x => [metres(x.p, ville.p), x]).sort((a, b) => a[0] - b[0])[0]; if (x && x[0] <= 9000) { v = x; break; } } if (!v) return null; if (g && g.robot === v[1].d) return g;
-  const F = await lis(v[1].f + '.json?' + v[1].d, 20000); if (!F || !F.L || !F.L.length) return null; return range_(ville, { bac: 1, v2: 1, robot: v[1].d, centre: v[1].p, ville: ville.nom, date: v[1].d.split('-').reverse().join('/'), incomplet: 0, L: F.L }); }
+  const F = await lis(v[1].f + '.json?' + v[1].d, 20000); if (!F || !F.L || !F.L.length) return null; return range_(ville, { bac: 1, v2: 1, robot: v[1].d, centre: v[1].p, ville: ville.nom, date: v[1].d.split('-').reverse().join('/'), incomplet: 0, L: jauge(F).L }); }
 // le robot prend les bus du centre ; ceux qui passent près d’un lieu plus éloigné s’ajoutent ensuite, sans faire attendre
 export async function complete(ville, B, lieux) { const P = lieux.filter(p => metres(p, B.centre) > 2400), cle = P.map(p => p.map(x => x.toFixed(3))).join(' '); if (!P.length || B.plus === cle) return B; const k = 13 / 111.32, o = k / Math.cos(ville.p[1] * Math.PI / 180), bb = [ville.p[1] - k, ville.p[0] - o, ville.p[1] + k, ville.p[0] + o].map(v => v.toFixed(4)).join(',');
   const E = (await overpass(`[out:json][timeout:60];(${P.map(p => `relation["route"~"^(bus|trolleybus)$"](around:300,${p[1].toFixed(5)},${p[0].toFixed(5)});`).join('')})->.r;.r out body geom(${bb});(node(r.r)(${bb});way(r.r:"platform")(${bb}););out tags center qt;`, 70000)).elements, vu = new Set(B.L.map(l => l.t + '|' + l.ref));
@@ -51,7 +51,9 @@ export async function complete(ville, B, lieux) { const P = lieux.filter(p => me
 // grandes excursions (Montserrat, Versailles, Pompéi…) : lignes depuis la ville, déjà trouvées par le robot
 let EX = null; export const regionalPret = async (c, p) => { EX = EX || lis('excursions.json', 8000).then(x => { if (!x) setTimeout(() => EX = null, 60000); return x; }); const x = ((await EX) || []).filter(e => metres(e.p, p) < 900 && metres(e.c, c) < 7000)[0]; return x && x.E ? { E: x.E } : null; };
 let LI = null; export const liaisonPrete = async code => { LI = LI || lis('liaisons.json', 6000).then(x => { if (!x) setTimeout(() => LI = null, 60000); return x; }); const x = await LI, L = x && x[code]; return L && L.length > 5 ? L : null; };
-export async function garde(ville) { try { const r = await (await caches.open(BASE)).match(CLE(ville.nom)); return r ? await r.json() : null; } catch (e) { return null; } }
+// un « tram » dont les arrêts sont à plus de 850 m est un petit train de banlieue (Circumvesuviana, RER léger…) : il roule plus vite
+const jauge = B => { for (const l of B.L) if (l.t === 'tram') { const d = l.D.reduce((x, y) => y.s.length > x.s.length ? y : x); if (d.s.length > 5 && lng(d.s, 0, d.s.length - 1) / (d.s.length - 1) > 975) l.t = 'train'; } return B; };
+export async function garde(ville) { try { const r = await (await caches.open(BASE)).match(CLE(ville.nom)); return r ? jauge(await r.json()) : null; } catch (e) { return null; } }
 
 /* ───────── itinéraire simple : à pied + une ligne, ou deux avec un changement. Durées estimées, sans horaires. ───────── */
 const VIT = { metro: 520, tram: 260, bus: 220, train: 750, bateau: 260, cable: 300 }, ATT = { metro: 4, tram: 6, bus: 9, train: 12, bateau: 15, cable: 8 }, PIED = 72;   // m/min ; attente moyenne en min
@@ -102,6 +104,7 @@ export async function regional(la, lo) { const c = p => p[1].toFixed(5) + ',' + 
     const s = av ? e.d.s.slice(i, e.k + 1) : e.d.s.slice(e.k, i + 1).reverse(); return { l: { t: e.l.t, ref: e.l.ref, c: e.l.c, op: e.l.op, iv: e.l.iv }, dir: av ? e.d.a : e.d.de, dirR: av ? e.d.de : e.d.a, s, L: av ? portion(e.d, i, e.k) : portion(e.d, e.k, i).slice().reverse() }; }) }; }
 // un morceau de ligne prêt à jouer, de l’arrêt i jusqu’au bout
 export const depuisR = (e, i) => { const s = e.s.slice(i), d = { g: [e.L], s: e.s }; return { l: e.l, de: s[0], a: s[s.length - 1], dir: e.dir, dirR: e.dirR, n: s.length - 1, m: lng(s, 0, s.length - 1), L: i ? portion(d, i, e.s.length - 1) : e.L }; };
+export const minE = e => att(e.l) + lng(e.d.s, e.i, e.k) / VIT[e.l.t];
 export const minutesR = E => E.reduce((s, e, i) => s + (i ? 4 : 0) + att(e.l) + e.m / (VIT[e.l.t] * (e.l.t === 'train' && e.m < 9000 ? .4 : 1)), 0), attente = att;
 
 // un chemin sur les voies, de a à b : les tronçons d’une ligne sont souvent dans le désordre ou à plusieurs branches, un graphe s’en moque

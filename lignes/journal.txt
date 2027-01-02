@@ -1,15 +1,3 @@
-01-01T21:29:22    … overpass.kumi.systems 0 s http 504
-01-01T21:29:54    … overpass-api.de 2 s fetch failed
-01-01T21:30:25    … overpass.private.coffee 0 s http 504
-01-01T21:31:03    … overpass.kumi.systems 0 s http 504
-01-01T21:31:42    … overpass.kumi.systems 33 s http 504
-01-01T21:31:54    … overpass-api.de 1 s fetch failed
-01-01T21:32:24    … overpass.private.coffee 0 s http 504
-01-01T21:32:55    … overpass.kumi.systems 0 s http 504
-01-01T21:33:25    … overpass-api.de 1 s fetch failed
-01-01T21:33:25 ✅ Florence : {"train":2,"bus":78} (incomplet) · 471 Ko · 377 s
-01-01T21:33:32    … overpass.private.coffee 0 s http 504
-01-01T21:33:38    … overpass.private.coffee 0 s http 504
 01-01T21:33:51    … overpass.kumi.systems 0 s http 504
 01-01T21:34:21    … overpass-api.de 1 s fetch failed
 01-01T21:34:51    … overpass.private.coffee 0 s http 504
@@ -398,3 +386,15 @@
 01-01T23:48:18 ✅ New York : {"metro":33,"tram":4,"train":25,"bus":69,"bateau":80,"cable":1} · 850 Ko · 1 s
 01-01T23:48:24 ✅ The Bronx : {"metro":33,"tram":4,"train":26,"bus":12,"bateau":80,"cable":1} · 549 Ko · 1 s
 01-01T23:48:29 ✅ Staten Island : {"metro":33,"tram":4,"train":19,"bus":14,"bateau":82,"cable":1} · 508 Ko · 1 s
+01-01T23:48:39 ⬇️ us/district-of-columbia 21 Mo, 8 s
+01-01T23:49:08 ⬇️ us/maryland 219 Mo, 30 s
+01-01T23:49:54 ⬇️ us/virginia 431 Mo, 46 s
+01-01T23:49:59 ✅ Washington : {"metro":6,"train":7,"bus":64,"bateau":9} · 541 Ko · 1 s
+01-01T23:50:01 ✅ Baltimore : {"metro":1,"tram":1,"train":4,"bus":51,"bateau":3} · 431 Ko · 0 s
+01-01T23:51:02 ⬇️ us/massachusetts 313 Mo, 61 s
+01-01T23:51:05 ✅ Boston : {"metro":3,"tram":5,"train":15,"bus":40,"bateau":33} · 327 Ko · 0 s
+01-01T23:53:45 ⬇️ us/illinois 368 Mo, 160 s
+01-02T00:04:21 ⬇️ us-midwest 2570 Mo, 635 s
+01-02T00:05:22 ⬇️ us/indiana 205 Mo, 61 s
+01-02T00:05:27 ✅ Chicago : {"metro":8,"tram":1,"train":19,"bus":54,"bateau":7} · 515 Ko · 0 s
+01-02T00:05:29 ✅ Indianapolis : {"bus":22} · 78 Ko · 0 s
